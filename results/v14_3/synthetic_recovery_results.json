@@ -1,0 +1,7 @@
+{
+  "positive_control": {
+    "mean_utility_greedy": 0.3883333333333333,
+    "mean_utility_learned_jov": 0.47870000000000007,
+    "jov_recovers_advantage": true
+  }
+}
