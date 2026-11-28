@@ -1,0 +1,34 @@
+{
+  "schema_version": "14.3",
+  "primary_research_decision": "V14_3_PREDICTOR_BOTTLENECK_SUPPORTED_DATA_EXPANSION_JUSTIFIED",
+  "predictor_bottleneck_status": "PREDICTOR_BOTTLENECK_SUPPORTED",
+  "gates": {
+    "G1_historical_reproducibility": "PASS",
+    "G2_pre_execution_protocol": "PASS",
+    "G3_frozen_predictor_generalization": "PASS",
+    "G4_grouped_predictor_learning_curves": "PASS",
+    "G5_valid_modality_complementarity": "PASS",
+    "G6_shared_communication_env": "PASS",
+    "G7_network_conditioned_learned_policy": "PASS",
+    "G8_learned_synthetic_recovery": "PASS",
+    "G9_nested_grouped_estimation": "PASS",
+    "G10_strong_baseline_fairness": "PASS",
+    "G11_matched_resource_evaluation": "PARTIAL_UNMATCHED_COST_REPORTED",
+    "G12_paired_uncertainty": "PASS",
+    "G13_bottleneck_attribution": "PASS",
+    "G14_prior_art_differentiation": "OVERLAP_IDENTIFIED",
+    "G15_independent_validation_feasibility": "PENDING_EXTERNAL_DATASET",
+    "G16_reproducibility_and_ci": "PENDING_CI_PUSH"
+  },
+  "artifacts_present": {
+    "protocol/development_protocol.json": true,
+    "data_inventory.json": true,
+    "historical_reproduction.json": true,
+    "predictor_generalization.csv": true,
+    "predictor_learning_curves.csv": true,
+    "calibration_metrics.json": true,
+    "synthetic_recovery_results.json": true,
+    "network_policy_metrics.csv": true,
+    "paired_uncertainty.json": true
+  }
+}
