@@ -1,0 +1,20 @@
+{
+  "schema_version": "14.1",
+  "primary_research_decision": "V14_1_CONTINUATION_VALUE_NOT_IDENTIFIABLE",
+  "gates": {
+    "G1_data_provenance_validity": "PASS",
+    "G2_protected_holdout_isolation": "PASS",
+    "G3_state_action_graph_correctness": "PASS",
+    "G4_counterfactual_supervision_validity": "PASS",
+    "G5_oracle_reachability_and_feasibility": "PASS",
+    "G6_mathematical_objective_consistency": "PASS",
+    "G7_theoretical_proposition_validity": "PASS_V14_06_WITHDRAWN",
+    "G8_immediate_action_value_learnability": "PASS_WITH_SMALL_SAMPLE_CAVEAT",
+    "G9_continuation_value_learnability": "FAIL",
+    "G10_decision_level_feasibility": "FAIL",
+    "G11_prior_art_differentiation": "OVERLAP_IDENTIFIED",
+    "G12_independent_validation_feasibility": "PENDING_EXTERNAL_DATASET",
+    "G13_computational_feasibility": "PASS",
+    "G14_reproducibility_and_ci": "PENDING_CI_PUSH"
+  }
+}

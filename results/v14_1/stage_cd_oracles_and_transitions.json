@@ -1,0 +1,123 @@
+{
+  "splits": [
+    "val",
+    "cal"
+  ],
+  "num_utterances": 500,
+  "num_video_clusters": 75,
+  "seed": 42,
+  "valid_transition_counts": {
+    "T->TA": {
+      "valid": 2176,
+      "invalid": 1324,
+      "rescue": 165,
+      "harm": 160,
+      "preserve_correct": 987,
+      "remain_wrong": 864
+    },
+    "T->TV": {
+      "valid": 2436,
+      "invalid": 1064,
+      "rescue": 211,
+      "harm": 260,
+      "preserve_correct": 961,
+      "remain_wrong": 1004
+    },
+    "T->TAV_PAR": {
+      "valid": 1373,
+      "invalid": 2127,
+      "rescue": 141,
+      "harm": 145,
+      "preserve_correct": 568,
+      "remain_wrong": 519
+    },
+    "TA->TAV": {
+      "valid": 1373,
+      "invalid": 2127,
+      "rescue": 123,
+      "harm": 124,
+      "preserve_correct": 586,
+      "remain_wrong": 540
+    },
+    "TV->TAV": {
+      "valid": 1373,
+      "invalid": 2127,
+      "rescue": 141,
+      "harm": 108,
+      "preserve_correct": 568,
+      "remain_wrong": 556
+    }
+  },
+  "oracle_associated_macro_f1": {
+    "CLEAN_MULTIMODAL": {
+      "static_T_sq_f1": 0.5348738119395243,
+      "static_TAV_sq_f1": 0.5128501400560225,
+      "oracle_assoc_unrestricted_f1": 0.8619151125738234,
+      "oracle_assoc_availability_f1": 0.8619151125738234,
+      "oracle_assoc_fixed_order_T_TA_TAV_f1": 0.6602829921591248,
+      "oracle_assoc_seq_flexible_order_f1": 0.6874816113495757,
+      "oracle_assoc_joint_seq_par_nominal_f1": 0.6874816113495757,
+      "oracle_assoc_joint_seq_par_rtt20_dl30_f1": 0.6874816113495757
+    },
+    "TEXT_EMBEDDING_NOISE": {
+      "static_T_sq_f1": 0.4485418341547532,
+      "static_TAV_sq_f1": 0.4798953084202299,
+      "oracle_assoc_unrestricted_f1": 0.8305325450942255,
+      "oracle_assoc_availability_f1": 0.8305325450942255,
+      "oracle_assoc_fixed_order_T_TA_TAV_f1": 0.5790954275360117,
+      "oracle_assoc_seq_flexible_order_f1": 0.6045807427329052,
+      "oracle_assoc_joint_seq_par_nominal_f1": 0.6045807427329052,
+      "oracle_assoc_joint_seq_par_rtt20_dl30_f1": 0.6045807427329052
+    },
+    "AUDIO_FEATURE_MASKING": {
+      "static_T_sq_f1": 0.5348738119395243,
+      "static_TAV_sq_f1": 0.5074281159763842,
+      "oracle_assoc_unrestricted_f1": 0.8581984141877103,
+      "oracle_assoc_availability_f1": 0.7455769063767708,
+      "oracle_assoc_fixed_order_T_TA_TAV_f1": 0.5348738119395243,
+      "oracle_assoc_seq_flexible_order_f1": 0.621951653832456,
+      "oracle_assoc_joint_seq_par_nominal_f1": 0.621951653832456,
+      "oracle_assoc_joint_seq_par_rtt20_dl30_f1": 0.621951653832456
+    },
+    "VISUAL_ZERO_MASK": {
+      "static_T_sq_f1": 0.5348738119395243,
+      "static_TAV_sq_f1": 0.48527457659877743,
+      "oracle_assoc_unrestricted_f1": 0.8770917678812417,
+      "oracle_assoc_availability_f1": 0.7417265991064618,
+      "oracle_assoc_fixed_order_T_TA_TAV_f1": 0.6135000550474475,
+      "oracle_assoc_seq_flexible_order_f1": 0.6135000550474475,
+      "oracle_assoc_joint_seq_par_nominal_f1": 0.6135000550474475,
+      "oracle_assoc_joint_seq_par_rtt20_dl30_f1": 0.6135000550474475
+    },
+    "COMPOUND_FAULT": {
+      "static_T_sq_f1": 0.41326873414790205,
+      "static_TAV_sq_f1": 0.4476929164398989,
+      "oracle_assoc_unrestricted_f1": 0.8113117105245644,
+      "oracle_assoc_availability_f1": 0.6654317517678289,
+      "oracle_assoc_fixed_order_T_TA_TAV_f1": 0.41326873414790205,
+      "oracle_assoc_seq_flexible_order_f1": 0.4809173587975431,
+      "oracle_assoc_joint_seq_par_nominal_f1": 0.4809173587975431,
+      "oracle_assoc_joint_seq_par_rtt20_dl30_f1": 0.4809173587975431
+    },
+    "INTERMITTENT_MISSINGNESS": {
+      "static_T_sq_f1": 0.5348738119395243,
+      "static_TAV_sq_f1": 0.5128501400560225,
+      "oracle_assoc_unrestricted_f1": 0.8619151125738234,
+      "oracle_assoc_availability_f1": 0.754987104400708,
+      "oracle_assoc_fixed_order_T_TA_TAV_f1": 0.5941702644208892,
+      "oracle_assoc_seq_flexible_order_f1": 0.6237017387639412,
+      "oracle_assoc_joint_seq_par_nominal_f1": 0.6237017387639412,
+      "oracle_assoc_joint_seq_par_rtt20_dl30_f1": 0.6237017387639412
+    },
+    "HETEROGENEOUS_DEADLINE_STRESS": {
+      "static_T_sq_f1": 0.5348738119395243,
+      "static_TAV_sq_f1": 0.5128501400560225,
+      "oracle_assoc_unrestricted_f1": 0.8619151125738234,
+      "oracle_assoc_availability_f1": 0.8619151125738234,
+      "oracle_assoc_fixed_order_T_TA_TAV_f1": 0.6026613359432785,
+      "oracle_assoc_seq_flexible_order_f1": 0.6090191034735846,
+      "oracle_assoc_joint_seq_par_nominal_f1": 0.6090191034735846,
+      "oracle_assoc_joint_seq_par_rtt20_dl30_f1": 0.6090191034735846
+    }
+  }
+}

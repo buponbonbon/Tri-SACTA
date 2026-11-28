@@ -1,0 +1,23 @@
+{
+  "rescue_harm_identity": {
+    "R": 0.12,
+    "H": 0.07,
+    "E_diff": 0.04999999999999999,
+    "R_minus_H": 0.04999999999999999,
+    "exact_match": true
+  },
+  "v14_06_counterexample": {
+    "proposition": "V14_06_iff_sequential_vs_parallel",
+    "status": "WITHDRAWN_FALSIFIED_BY_COUNTEREXAMPLE",
+    "deadline_ms": 25.0,
+    "seq_TAV_feasible": false,
+    "par_TAV_feasible": true
+  },
+  "bellman_vs_bruteforce": {
+    "v_stop_after_A_minus_cA": 0.6,
+    "v_seq_adaptive": 0.6749999999999999,
+    "v_precommitted_TAV": 0.58,
+    "VoF": 0.09499999999999997,
+    "VoF_nonnegative": true
+  }
+}
