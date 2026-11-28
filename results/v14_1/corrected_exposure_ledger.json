@@ -1,0 +1,13 @@
+{
+  "schema_version": "14.1",
+  "note": "Reconciled physical feature-cache inventory vs raw mosei.pkl. Corrects V14-07's erroneous 16,327 cached-train claim.",
+  "raw_mosei_pkl_train_available_in_principle": 16327,
+  "cached_and_used_splits": {
+    "train": {"utterances": 1000, "video_clusters": 112, "role": "PREDICTOR_TRAINING_EXPOSED"},
+    "val": {"utterances": 250, "video_clusters": 29, "role": "V12_V14_1_DEVELOPMENT_EXPOSED"},
+    "cal": {"utterances": 250, "video_clusters": 46, "role": "V12_V14_1_CALIBRATION_AND_DEV_EXPOSED"},
+    "test_0_500": {"utterances": 500, "video_clusters": 58, "role": "HISTORICAL_V1_V13_1_EXPOSED"},
+    "eligible_holdout_500_4631": {"utterances": 4131, "video_clusters": 617, "role": "PHASE_II_V13_2_EXPOSED_PROHIBITED_FOR_V14_V15"}
+  },
+  "v14_1_allowed_splits": ["train", "val", "cal"]
+}
