@@ -1,0 +1,34 @@
+{
+  "schema_version": "14.2",
+  "primary_research_decision": "V14_2_CONTINUATION_BENEFIT_NOT_DEMONSTRATED",
+  "failure_attribution_h1_to_h6": {
+    "H1_data_insufficiency": "PARTIALLY_SUPPORTED",
+    "H2_estimation_failure": "PARTIALLY_SUPPORTED",
+    "H3_objective_mismatch": "SUPPORTED",
+    "H4_missing_network_context": "SUPPORTED",
+    "H5_small_genuine_option_value": "PARTIALLY_SUPPORTED",
+    "H6_insufficient_observable_information": "UNRESOLVED"
+  },
+  "gates": {
+    "G1_historical_reproducibility": "PASS",
+    "G2_frozen_evidence_preservation": "PASS",
+    "G3_mathematical_objective_consistency": "PASS",
+    "G4_corrected_vof_definition": "PASS",
+    "G5_shared_environment_correctness": "PASS",
+    "G6_network_scenario_validity": "PASS",
+    "G7_nested_grouped_cross_fitting": "PASS",
+    "G8_synthetic_positive_control": "PASS",
+    "G9_synthetic_negative_control": "PASS",
+    "G10_strong_baseline_fairness": "PASS",
+    "G11_matched_resource_integrity": "PASS",
+    "G12_immediate_action_value_learnability": "PASS_WITH_SMALL_SAMPLE_CAVEAT",
+    "G13_continuation_value_decision_utility": "FAIL",
+    "G14_joint_seq_par_action_space_benefit": "PASS_UNDER_RTT_CONSTRAINTS",
+    "G15_failure_attribution_evidence": "PASS",
+    "G16_prior_art_differentiation": "OVERLAP_IDENTIFIED",
+    "G17_independent_validation_feasibility": "PENDING_EXTERNAL_DATASET",
+    "G18_hardware_feasibility": "PASS",
+    "G19_artifact_reproducibility": "PASS",
+    "G20_final_commit_ci": "PENDING_CI_PUSH"
+  }
+}

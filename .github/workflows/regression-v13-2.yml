@@ -5,7 +5,7 @@ on:
     branches:
       - "research/v13.2-final-systems-validation-release-candidate"
       - "research/v13.2-phase3-network-aware-systems-evaluation"
-      - "research/v14-*"
+      - "research/v14*"
   pull_request:
     branches:
       - "main"
@@ -27,7 +27,7 @@ jobs:
           pip check
       - name: Run V13.2 Synthetic Evaluator, Runtime Safety, and Adversarial Verifier Tests
         run: |
-          python -m unittest -v tests/test_v13_2_evaluator_regression.py tests/test_v13_2_runtime_safety.py tests/test_v13_2_verifier_adversarial.py tests/test_v13_2_phase2_pipeline.py tests/test_phase3_audit_integrity.py tests/test_phase3_network_emulation.py tests/test_phase3_rectified_transport.py tests/test_v14_1_formal_and_synthetic.py
+          python -m unittest -v tests/test_v13_2_evaluator_regression.py tests/test_v13_2_runtime_safety.py tests/test_v13_2_verifier_adversarial.py tests/test_v13_2_phase2_pipeline.py tests/test_phase3_audit_integrity.py tests/test_phase3_network_emulation.py tests/test_phase3_rectified_transport.py tests/test_v14_1_formal_and_synthetic.py tests/test_v14_2_formal_and_controls.py
       - name: Run Dry-Run Synthetic Gated Preflight
         run: |
           python scripts/v13_2_run_phase2_holdout.py --dry-run-dev --synthetic

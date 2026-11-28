@@ -1,0 +1,31 @@
+{
+  "corrected_vof": {
+    "v_adaptive": 0.675,
+    "v_best_precommitted": 0.6,
+    "corrected_VoF": 0.075,
+    "historical_v14_1_VoF": 0.095
+  },
+  "valid_v14_06_counterexample": {
+    "assumptions_hold": true,
+    "u_parallel": 0.675,
+    "u_sequential": 0.5075,
+    "parallel_strictly_better": true
+  },
+  "bellman_vs_enumeration": {
+    "num_trees": 20,
+    "max_abs_diff": 0.0,
+    "exact_match": true
+  },
+  "synthetic_controls": {
+    "positive_control": {
+      "greedy_val": 0.6,
+      "lookahead_val": 0.63,
+      "lookahead_wins": true
+    },
+    "negative_control": {
+      "greedy_val": 0.6,
+      "lookahead_val": 0.6,
+      "equal": true
+    }
+  }
+}
