@@ -1,0 +1,38 @@
+{
+  "train": {
+    "utterances": 1000,
+    "video_clusters": 112,
+    "class_dist": {
+      "neg": 390,
+      "neu": 238,
+      "pos": 372
+    }
+  },
+  "val": {
+    "utterances": 250,
+    "video_clusters": 29,
+    "class_dist": {
+      "neg": 100,
+      "neu": 65,
+      "pos": 85
+    }
+  },
+  "cal": {
+    "utterances": 250,
+    "video_clusters": 46,
+    "class_dist": {
+      "neg": 43,
+      "neu": 66,
+      "pos": 141
+    }
+  },
+  "test": {
+    "utterances": 500,
+    "video_clusters": 58,
+    "class_dist": {
+      "neg": 213,
+      "neu": 117,
+      "pos": 170
+    }
+  }
+}

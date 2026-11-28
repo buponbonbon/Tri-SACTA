@@ -1,0 +1,188 @@
+{
+  "insample_vs_dev": {
+    "train_acc_T": 0.716,
+    "val_cal_acc_T": 0.542,
+    "train_acc_TAV": 0.752,
+    "val_cal_acc_TAV": 0.528
+  },
+  "cost_sensitivity_nested": {
+    "0.0": {
+      "B9_JointGreedy": {
+        "sq_f1": 0.5295829634359701,
+        "acc": 0.544,
+        "cost": 2.3973999999999998
+      },
+      "B10_JointCont": {
+        "sq_f1": 0.5271173271173271,
+        "acc": 0.542,
+        "cost": 2.3981999999999997
+      },
+      "disagreement_rate": 0.01,
+      "cont_target_frac_pos": 0.2545,
+      "cont_target_mean": 0.0069567651199176905
+    },
+    "0.0025": {
+      "B9_JointGreedy": {
+        "sq_f1": 0.535674840575899,
+        "acc": 0.55,
+        "cost": 2.3171999999999997
+      },
+      "B10_JointCont": {
+        "sq_f1": 0.5341254593350294,
+        "acc": 0.548,
+        "cost": 2.3337999999999997
+      },
+      "disagreement_rate": 0.01,
+      "cont_target_frac_pos": 0.2355,
+      "cont_target_mean": 0.006160988661460578
+    },
+    "0.005": {
+      "B9_JointGreedy": {
+        "sq_f1": 0.5207807667857093,
+        "acc": 0.536,
+        "cost": 2.2041999999999997
+      },
+      "B10_JointCont": {
+        "sq_f1": 0.5282159500571529,
+        "acc": 0.542,
+        "cost": 2.2485999999999997
+      },
+      "disagreement_rate": 0.018,
+      "cont_target_frac_pos": 0.218,
+      "cont_target_mean": 0.005426882548257708
+    },
+    "0.01": {
+      "B9_JointGreedy": {
+        "sq_f1": 0.5363928946100854,
+        "acc": 0.55,
+        "cost": 1.8961999999999999
+      },
+      "B10_JointCont": {
+        "sq_f1": 0.5413808083857549,
+        "acc": 0.556,
+        "cost": 2.0362
+      },
+      "disagreement_rate": 0.026,
+      "cont_target_frac_pos": 0.1765,
+      "cont_target_mean": 0.004157122608274221
+    },
+    "0.02": {
+      "B9_JointGreedy": {
+        "sq_f1": 0.5234271105238847,
+        "acc": 0.534,
+        "cost": 1.3611999999999997
+      },
+      "B10_JointCont": {
+        "sq_f1": 0.5253575941090446,
+        "acc": 0.536,
+        "cost": 1.54
+      },
+      "disagreement_rate": 0.044,
+      "cont_target_frac_pos": 0.1135,
+      "cont_target_mean": 0.0023042598441243172
+    },
+    "0.04": {
+      "B9_JointGreedy": {
+        "sq_f1": 0.5348738119395243,
+        "acc": 0.542,
+        "cost": 1.035
+      },
+      "B10_JointCont": {
+        "sq_f1": 0.5348738119395243,
+        "acc": 0.542,
+        "cost": 1.04
+      },
+      "disagreement_rate": 0.0,
+      "cont_target_frac_pos": 0.0345,
+      "cont_target_mean": 0.0005569719430059194
+    },
+    "0.08": {
+      "B9_JointGreedy": {
+        "sq_f1": 0.5348738119395243,
+        "acc": 0.542,
+        "cost": 1.0
+      },
+      "B10_JointCont": {
+        "sq_f1": 0.5348738119395243,
+        "acc": 0.542,
+        "cost": 1.0
+      },
+      "disagreement_rate": 0.0,
+      "cont_target_frac_pos": 0.0005,
+      "cont_target_mean": 9.305477142333984e-07
+    }
+  },
+  "same_scenario_network_oracles_D30ms": {
+    "RTT_0ms_D30ms": {
+      "seq_only_subs": [
+        "T",
+        "TA",
+        "TAV",
+        "TV"
+      ],
+      "joint_subs": [
+        "T",
+        "TA",
+        "TAV",
+        "TV"
+      ],
+      "oracle_seq_only_acc": 0.7,
+      "oracle_joint_acc": 0.7,
+      "parallel_headroom_acc": 0.0
+    },
+    "RTT_10ms_D30ms": {
+      "seq_only_subs": [
+        "T",
+        "TA",
+        "TV"
+      ],
+      "joint_subs": [
+        "T",
+        "TA",
+        "TAV",
+        "TV"
+      ],
+      "oracle_seq_only_acc": 0.674,
+      "oracle_joint_acc": 0.7,
+      "parallel_headroom_acc": 0.025999999999999912
+    },
+    "RTT_20ms_D30ms": {
+      "seq_only_subs": [
+        "T",
+        "TA",
+        "TV"
+      ],
+      "joint_subs": [
+        "T",
+        "TA",
+        "TAV",
+        "TV"
+      ],
+      "oracle_seq_only_acc": 0.674,
+      "oracle_joint_acc": 0.7,
+      "parallel_headroom_acc": 0.025999999999999912
+    },
+    "RTT_30ms_D30ms": {
+      "seq_only_subs": [
+        "T"
+      ],
+      "joint_subs": [
+        "T"
+      ],
+      "oracle_seq_only_acc": 0.542,
+      "oracle_joint_acc": 0.542,
+      "parallel_headroom_acc": 0.0
+    },
+    "RTT_80ms_D30ms": {
+      "seq_only_subs": [
+        "T"
+      ],
+      "joint_subs": [
+        "T"
+      ],
+      "oracle_seq_only_acc": 0.542,
+      "oracle_joint_acc": 0.542,
+      "parallel_headroom_acc": 0.0
+    }
+  }
+}

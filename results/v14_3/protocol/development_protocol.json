@@ -1,0 +1,49 @@
+{
+  "schema_version": "14.3",
+  "population": {
+    "val_cal_utterances": 500,
+    "val_cal_videos": 75,
+    "train_utterances": 1000,
+    "train_videos": 112
+  },
+  "seeds": [
+    42,
+    100,
+    2026
+  ],
+  "learning_curve_fractions": [
+    0.2,
+    0.4,
+    0.6,
+    0.8,
+    1.0
+  ],
+  "workloads": [
+    "CLEAN_MULTIMODAL",
+    "TEXT_EMBEDDING_NOISE",
+    "AUDIO_FEATURE_MASKING",
+    "INTERMITTENT_MISSINGNESS",
+    "HETEROGENEOUS_DEADLINE_STRESS"
+  ],
+  "rtt_ms": [
+    0.0,
+    10.0,
+    20.0,
+    30.0,
+    80.0
+  ],
+  "deadlines_ms": [
+    15.0,
+    30.0,
+    50.0
+  ],
+  "resource_targets": [
+    1.0,
+    1.5,
+    2.0,
+    2.5
+  ],
+  "resource_match_tolerance": 0.05,
+  "bootstrap_B": 1000,
+  "bootstrap_seed": 1320
+}
