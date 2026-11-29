@@ -1,0 +1,37 @@
+{
+  "schema_version": "15.0",
+  "scaling_stages": {
+    "S0": 1000,
+    "S1": 2000,
+    "S2": 4000
+  },
+  "group_selection_seed": 1500,
+  "seeds": [
+    42,
+    100,
+    2026
+  ],
+  "training_protocol": {
+    "batch_size": 32,
+    "epochs": 35,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "class_weighted": true
+  },
+  "architectures": [
+    "TrackA_Independent",
+    "TrackB_LateFusion",
+    "TrackC_SharedBase",
+    "TrackC_SharedAcqAware"
+  ],
+  "eval_population": {
+    "splits": [
+      "val",
+      "cal"
+    ],
+    "utterances": 500,
+    "videos": 75
+  },
+  "bootstrap_B": 1000,
+  "bootstrap_seed": 1320
+}
