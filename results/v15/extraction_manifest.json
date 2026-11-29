@@ -1,0 +1,20 @@
+{
+  "raw_train_total": 16265,
+  "stages": {
+    "S1": {
+      "utterances": 2010,
+      "video_clusters": 261,
+      "text_sha256": "c83cf7883685d9d13240894a82c2ffc8ccf55aa6a77e5bcb28e588c067c9c683",
+      "audio_sha256": "8aa0f66e5f7dc25e3954349a141df46a1addf569ca8c67370ac75a067063e920",
+      "visual_sha256": "c90cb855928a0a29b90a73ab21d8f6652ffeebfaea101a2fdde27af84c5dd2c4"
+    },
+    "S2": {
+      "utterances": 4014,
+      "video_clusters": 525,
+      "text_sha256": "3e8d0584719fddc76ecdcd73ecca5a291f4f2fd5403744efee6f8d004ae8ca2f",
+      "audio_sha256": "9e06b2c47abef0fe5092b908a232388233ed8a2a287e5230734389d21e1a65f3",
+      "visual_sha256": "1ae3d57c851a3037f7d36a86dc227d18643585ccf5e70116cf7e5ded902d4338"
+    }
+  },
+  "elapsed_s": 47.84
+}
