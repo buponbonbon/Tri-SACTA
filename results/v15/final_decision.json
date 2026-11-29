@@ -1,0 +1,27 @@
+{
+  "schema_version": "15.0",
+  "primary_research_decision": "V15_DATA_SCALING_SUPPORTED_PREDICTOR_FOUNDATION_IMPROVED",
+  "novelty_status": "OVERLAP_IDENTIFIED",
+  "gates": {
+    "G1_frozen_evidence_preserved": "PASS",
+    "G2_dataset_provenance_verified": "PASS",
+    "G3_pre_execution_protocol": "PASS",
+    "G4_feature_extraction_compatibility": "PASS",
+    "G5_data_expansion_S1_S2_executed": "PASS",
+    "G6_fair_historical_baseline_reconstructed": "PASS",
+    "G7_multi_stage_learning_curves": "PASS",
+    "G8_matched_data_architecture_comparison": "PASS",
+    "G9_rescue_harm_complementarity_analysis": "PASS",
+    "G10_acquisition_aware_objective_analyzed": "PASS_SUPPRESSED_RESCUE_DISCLOSED",
+    "G11_unacquired_modality_invariance": "PASS",
+    "G12_oof_supervision": "PASS",
+    "G13_corrected_jov_feasibility": "PASS_NO_GAIN_OVER_GREEDY",
+    "G14_predictor_policy_factorial": "PASS",
+    "G15_resource_matched_evaluation": "PARTIAL_NATIVE_OPERATING_POINTS",
+    "G16_statistical_estimands": "PASS",
+    "G17_hardware_feasibility": "PASS",
+    "G18_prior_art_differentiation": "OVERLAP_IDENTIFIED",
+    "G19_independent_validation_pathway": "PENDING_EXTERNAL_DATASET",
+    "G20_reproducibility_and_ci": "PENDING_CI_PUSH"
+  }
+}
