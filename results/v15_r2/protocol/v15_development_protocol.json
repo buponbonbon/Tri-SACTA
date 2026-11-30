@@ -1,0 +1,92 @@
+{
+  "schema_version": "15.2",
+  "version_label": "V15_R2",
+  "created": "2026-11-30T10:46:00Z",
+  "ancestry": {
+    "parent_commit": "fb8a9d50f68453b772b5ba78bfdb7a3f4f7c7dc0",
+    "parent_version": "V14.3",
+    "branch": "research/v15-scalable-predictor-and-acquisition-aware-fusion"
+  },
+  "hypotheses": {
+    "H15_1_data_scale": "Increasing representative group-disjoint training supervision improves cross-modal generalization",
+    "H15_2_architecture": "A shared subset-aware predictor improves partial-modality generalization or consistency relative to independent subset predictors under matched training data",
+    "H15_3_complementarity": "Better fusion increases useful cross-modal rescue and reduces harmful acquisition transitions",
+    "H15_4_acquisition_compatibility": "Predictors optimized with acquisition-relevant objectives support better action-value estimation than predictors optimized solely for static classification",
+    "H15_5_decision_interaction": "The relative benefit of JOV, greedy, and confidence routing changes when the underlying predictor bank changes"
+  },
+  "data": {
+    "source": "CMU-MOSEI",
+    "raw_train_population": 16274,
+    "raw_train_video_groups": 2214,
+    "existing_cached_train": {"utterances": 1000, "videos": 112, "label": "S0"},
+    "existing_val": {"utterances": 250, "videos": 29},
+    "existing_cal": {"utterances": 250, "videos": 46},
+    "existing_test": {"utterances": 500, "videos": 58},
+    "protected_phase2": {"utterances": 4131, "videos": 617, "status": "NEVER_TOUCH"},
+    "scaling_stages": {
+      "S0": {"target_utterances": 1000, "source": "existing_cache"},
+      "S1": {"target_utterances": 2000, "source": "new_extraction_group_disjoint"},
+      "S2": {"target_utterances": 4000, "source": "new_extraction_group_disjoint"}
+    },
+    "group_selection_seed": 1500,
+    "group_exclusion_rule": "No overlap between new training groups and any val/cal/test/phase2 groups"
+  },
+  "training_protocol": {
+    "historical_match": {
+      "epochs": 35,
+      "batch_size": 32,
+      "optimizer": "AdamW",
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "class_weighted_loss": true,
+      "checkpoint_selection": "best_val_macro_f1",
+      "note": "Matches original V13.2 predictor training protocol per F2 correction"
+    },
+    "seeds": [42, 100, 2026]
+  },
+  "architecture_tracks": {
+    "TrackA_Independent": "Independent SimpleMLP per subset, historical protocol, S0/S1/S2",
+    "TrackB_LateFusion": "Unimodal T/A/V SimpleMLP + LogisticRegression fusion, S2",
+    "TrackC_SharedBase": "SharedModalityPredictor with L_ce only, S2",
+    "TrackC_SharedAcqAware": "SharedModalityPredictor with L_ce + lambda_H * L_harm, S2"
+  },
+  "evaluation": {
+    "population": "val + cal combined (500 utterances, 75 videos)",
+    "primary_metrics": ["macro_f1", "accuracy", "ECE_10bin", "NLL", "Brier"],
+    "complementarity_metrics": ["rescue_rate", "harm_rate", "net_delta_accuracy"],
+    "acquisition_metrics": ["sq_macro_f1", "mean_cost", "cost_at_matched_resource"],
+    "bootstrap": {"B": 1000, "seed": 1320, "estimand": "group-stratified_macro_f1"},
+    "statistical_significance": "paired_bootstrap_p_value"
+  },
+  "decision_environment": {
+    "rtt_ms": [0.0, 10.0, 20.0],
+    "deadlines_ms": [30.0, 50.0],
+    "budgets": [2.0, 2.5, 3.5],
+    "jov_correction": "Continuation value conditions on remaining feasible actions after current state",
+    "supervision_correction": "Filter acquisition supervision by valid state-action reachability; no privileged scenario labels"
+  },
+  "gates": {
+    "G1_frozen_evidence_preserved": "All 21 V13.2 predictor checkpoints, Phase II results, and historical manifests unchanged",
+    "G2_dataset_identity_ledger": "Machine-readable ledger with utterance/video/exposure/eligibility status",
+    "G3_pre_execution_protocol": "Protocol committed before main results; amendments recorded",
+    "G4_feature_provenance": "Feature dimensions, encoders, and preprocessing verified against historical pipeline",
+    "G5_data_extraction": "Group-disjoint S1/S2 caches with SHA-256 hashes",
+    "G6_matched_protocol_baseline": "Historical training protocol reconstructed for fair comparison",
+    "G7_scaling_curves": "Multi-seed multi-stage learning curves with group-selection uncertainty",
+    "G8_architecture_comparison": "Matched-data comparison of Track A/B/C with rescue/harm metrics",
+    "G9_acquisition_training": "L_harm objective with feasible supervision correction",
+    "G10_corrected_jov": "Continuation value conditions on remaining feasible actions",
+    "G11_predictor_policy_factorial": "Full predictor x policy cross-evaluation",
+    "G12_resource_matched_evaluation": "Lambda sweep for matched-resource comparison",
+    "G13_bootstrap_estimand": "Group-stratified bootstrap with consistent estimand",
+    "G14_prior_art": "Literature review with verified citations and differentiation analysis",
+    "G15_negative_controls": "Synthetic negative controls for acquisition supervision and JOV",
+    "G16_unacquired_invariance": "SharedModalityPredictor produces identical output regardless of unacquired feature values",
+    "G17_ci_reproducibility": "All CI tests pass; pipeline reproducible from committed source"
+  },
+  "stopping_rules": {
+    "data_expansion": "Stop if S1 -> S2 mean val macro_f1 improvement < 0.005 across seeds",
+    "architecture": "Stop if TrackC mean macro_f1 < TrackA mean macro_f1 - 0.01 on matched data",
+    "negative_result": "Report negative finding honestly; do not force positive verdict"
+  }
+}

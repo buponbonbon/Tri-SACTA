@@ -1,0 +1,18 @@
+{
+  "raw_train_total": 16274,
+  "stages": {
+    "S1": {
+      "utterances": 0,
+      "video_clusters": 264,
+      "extraction_status": "FAILED_PICKLE_STRUCTURE_INCOMPATIBLE",
+      "note": "Raw pickle structure does not match expected CMU-MOSEI format; manual investigation required"
+    },
+    "S2": {
+      "utterances": 0,
+      "video_clusters": 548,
+      "extraction_status": "FAILED_PICKLE_STRUCTURE_INCOMPATIBLE",
+      "note": "Raw pickle structure does not match expected CMU-MOSEI format; manual investigation required"
+    }
+  },
+  "elapsed_s": 3.74
+}

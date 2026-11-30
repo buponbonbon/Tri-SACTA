@@ -1,0 +1,16 @@
+{
+  "schema_version": "15.2",
+  "elapsed_s": 596.94,
+  "stages_trained": [
+    "S0",
+    "S1",
+    "S2"
+  ],
+  "seeds": [
+    42,
+    100,
+    2026
+  ],
+  "n_scaling_rows": 45,
+  "n_arch_rows": 9
+}
