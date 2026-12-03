@@ -1,0 +1,44 @@
+{
+  "schema_version": "15.3",
+  "milestone": "A2",
+  "raw_csv": {
+    "train_rows": 16274,
+    "train_unique_segments": 2244,
+    "train_unique_videos": 2244,
+    "val_rows": 1861,
+    "test_rows": 4653,
+    "test_unique_videos": 675
+  },
+  "raw_pickle": {
+    "train_items": 16265,
+    "dev_items": 1869,
+    "test_items": 4643
+  },
+  "cached_splits": {
+    "train": {
+      "utterances": 1000,
+      "unique_segments": 1000,
+      "unique_videos": 112
+    },
+    "val": {
+      "utterances": 250,
+      "unique_segments": 250,
+      "unique_videos": 29
+    },
+    "cal": {
+      "utterances": 250,
+      "unique_segments": 250,
+      "unique_videos": 46
+    },
+    "test": {
+      "utterances": 500,
+      "unique_segments": 500,
+      "unique_videos": 58
+    }
+  },
+  "discrepancy_explanations": {
+    "16327_vs_16274_vs_16265": "16,327 is the historical CMU-MOSEI SDK train figure; 16274 is the local raw/train.csv row count; 16265 is the local raw/mosei.pkl['train'] tuple count (9 fewer than CSV due to missing/unaligned SDK segments).",
+    "2214_vs_2244_videos": "Local raw/train.csv has 2244 unique video IDs; 2,214 was an earlier protocol estimate before full CSV parsing.",
+    "4653_vs_4643_vs_4131_test": "Local raw/test.csv has 4653 rows (675 videos); 4,643 is the historical pickle test count; 4,131 utterances / 617 videos is the frozen eligible Phase II holdout after group/quality filtering."
+  }
+}

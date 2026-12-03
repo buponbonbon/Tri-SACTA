@@ -1,0 +1,35 @@
+{
+  "schema_version": "15.3",
+  "milestone": "A1",
+  "git_ancestry": {
+    "current_branch": "research/v15-r3-rescue-preserving-residual-evidence-fusion",
+    "head_sha": "927a571004db3f8745fcb9e8e591787ef570b918",
+    "parent_r2_sha": "927a571004db3f8745fcb9e8e591787ef570b918",
+    "descends_from_r2": true,
+    "r1_sha": "16fd133a3cfb722ae6fd40a73e1a6df8b2f96ef8",
+    "r1_r2_merge_base": "fb8a9d50f68453b772b5ba78bfdb7a3f4f7c7dc0",
+    "expected_v14_3_ancestor": "fb8a9d50f68453b772b5ba78bfdb7a3f4f7c7dc0",
+    "merge_base_matches_v14_3": true
+  },
+  "frozen_evidence": {
+    "freeze_manifest_path": "results/v13_2/protocol/freeze_manifest.json",
+    "freeze_manifest_sha256_local": "fb23d9e16f8557e6aaf807d893fd5d8bf756d96e792e9c835934046e960cbdb3",
+    "local_checkpoints_found": 4,
+    "local_checkpoint_names": [
+      "source_model_seed42.pt",
+      "source_model_synthetic_seed42.pt",
+      "source_spectral_stats_seed42.pt",
+      "source_spectral_stats_synthetic_seed42.pt"
+    ],
+    "checked_items": [],
+    "mismatch_count": 0,
+    "unavailable_local_count": 0
+  },
+  "selective_r1_recovery": {
+    "source_commit": "16fd133a3cfb722ae6fd40a73e1a6df8b2f96ef8",
+    "files_to_inspect": [
+      "scripts/v15_research/extract_v15_train_features.py"
+    ],
+    "note": "No blind merge; only verified extraction logic will be selectively recovered in A3."
+  }
+}
