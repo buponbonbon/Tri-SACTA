@@ -1,0 +1,23 @@
+{
+  "schema_version": "15.4",
+  "version": "V15_R4",
+  "primary_decision": "V15_R4_RESIDUAL_FUSION_SUPPORTED_PREDICTOR_LEVEL_ONLY",
+  "novelty_status": "OVERLAP_IDENTIFIED_PREDICTOR_LEVEL_ONLY",
+  "external_validation_status": "EXTERNAL_VALIDATION_PENDING",
+  "real_transport_status": "REAL_TRANSPORT_NOT_RUN",
+  "hardware": "NVIDIA GeForce RTX 2050 (CUDA)",
+  "m3_m6_elapsed_s": 4155.74,
+  "predictor_means_3seeds": {
+    "E0_IndependentMLP": {"T_f1": 0.5028, "TAV_f1": 0.4634, "rescue": 0.0813, "harm": 0.1213},
+    "E1_LateFusion_OOF": {"T_f1": 0.5028, "TAV_f1": 0.4969, "rescue": 0.0640, "harm": 0.0787},
+    "E2_SharedCE": {"T_f1": 0.4704, "TAV_f1": 0.4420, "rescue": 0.0973, "harm": 0.1240},
+    "E4_SharedR2Harm": {"T_f1": 0.4907, "TAV_f1": 0.4894, "rescue": 0.0960, "harm": 0.1080},
+    "E5_SharedWCE": {"T_f1": 0.4870, "TAV_f1": 0.4738, "rescue": 0.0880, "harm": 0.1040},
+    "E8_GatedResidualCE": {"T_f1": 0.4873, "TAV_f1": 0.5007, "rescue": 0.0733, "harm": 0.0693},
+    "E9_GatedResidualR2": {"T_f1": 0.4986, "TAV_f1": 0.5183, "rescue": 0.0853, "harm": 0.0760}
+  },
+  "policy_findings": {
+    "jov_vs_greedy": "NO_GAIN (P7_DeployableJOV identical to P6_Greedy across all banks)",
+    "best_overall_sq_f1": "E0_IndependentMLP + P0_LocalOnly (0.5110 at cost 1.0)"
+  }
+}
