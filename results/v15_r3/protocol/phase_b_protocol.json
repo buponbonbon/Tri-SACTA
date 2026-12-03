@@ -1,0 +1,31 @@
+{
+  "schema_version": "15.3",
+  "phase": "B",
+  "created": "2026-12-03T13:00:00Z",
+  "verified_populations": {
+    "S2_train": {"utterances": 4014, "videos": 525, "source": "data/processed/v15/train_s2"},
+    "val": {"utterances": 250, "videos": 29, "role": "model_selection"},
+    "cal": {"utterances": 250, "videos": 46, "role": "development_evaluation"}
+  },
+  "seeds": [42, 100, 2026],
+  "training_schedule": {
+    "epochs": 35,
+    "batch_size": 32,
+    "optimizer": "AdamW",
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "class_weighted_ce": true
+  },
+  "principal_configurations": [
+    {"id": "E0", "arch": "IndependentMLP", "objective": "CE"},
+    {"id": "E2", "arch": "SharedMaskedPooling", "objective": "CE"},
+    {"id": "E3", "arch": "SharedMaskedPooling", "objective": "R1_Harm"},
+    {"id": "E4", "arch": "SharedMaskedPooling", "objective": "R2_Harm"},
+    {"id": "E5", "arch": "SharedMaskedPooling", "objective": "CorrectnessWeighted_CE"},
+    {"id": "E7", "arch": "ResidualEvidenceFusion", "objective": "CE"},
+    {"id": "E8", "arch": "GatedResidualEvidenceFusion", "objective": "CE"},
+    {"id": "E9", "arch": "GatedResidualEvidenceFusion", "objective": "R2_Harm"}
+  ],
+  "metrics": ["macro_f1", "accuracy", "rescue", "harm", "net_delta_acc"],
+  "bootstrap": {"B": 2000, "seed": 1320, "unit": "video_group"}
+}

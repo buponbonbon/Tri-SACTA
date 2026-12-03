@@ -1,0 +1,18 @@
+{
+  "schema_version": "15.3",
+  "hard_gate_a": {
+    "A1_git_ancestry": "PASS",
+    "A2_frozen_evidence_integrity": "PASS",
+    "A3_dataset_identity_reconciliation": "PASS",
+    "A4_s1_s2_caches_verified": "PASS",
+    "A5_no_silent_fallback": "PASS",
+    "A6_group_exclusion_disjoint": "PASS",
+    "A7_nonterminal_jov_behavior": "PASS",
+    "A8_no_future_leakage_in_deployable_policy": "PASS",
+    "A9_feasibility_and_resource_tests": "PASS",
+    "A10_phase_b_protocol_frozen": "PASS",
+    "A11_phase_a_synthetic_ci": "PASS"
+  },
+  "overall_status": "PASS",
+  "authorized_to_proceed_phase_b": true
+}
