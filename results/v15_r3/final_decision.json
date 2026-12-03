@@ -1,0 +1,25 @@
+{
+  "schema_version": "15.3",
+  "elapsed_s": 1075.41,
+  "primary_decision": "V15_R3_RESIDUAL_FUSION_SUPPORTED_PREDICTOR_LEVEL_ONLY",
+  "e0_mean_tav_f1": 0.4755459265212121,
+  "best_candidate": "E4_SharedR2Harm",
+  "best_candidate_mean_tav_f1": 0.4935289170656281,
+  "paired_bootstrap": {
+    "E9_vs_E0_seed42": {
+      "mean_diff": -0.02948273242506106,
+      "ci_025": -0.07145628946964393,
+      "ci_975": 0.015429486487084062
+    },
+    "E4_vs_E5_seed42": {
+      "mean_diff": 0.019277001167628004,
+      "ci_025": -0.01617067935718952,
+      "ci_975": 0.05028444718989071
+    },
+    "E8_vs_E2_seed42": {
+      "mean_diff": -0.02684387969914241,
+      "ci_025": -0.08787048476822772,
+      "ci_975": 0.039753433435589305
+    }
+  }
+}
