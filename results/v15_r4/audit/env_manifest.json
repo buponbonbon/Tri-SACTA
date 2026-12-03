@@ -1,0 +1,12 @@
+{
+  "schema_version": "15.4",
+  "timestamp_utc": "2026-12-03T06:45:26.127675+00:00",
+  "python": "3.10.11",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "torch": "2.5.1+cu121",
+  "cuda_available": true,
+  "device": "NVIDIA GeForce RTX 2050",
+  "git_branch": "research/v15-r4-final-scientific-closure",
+  "git_head": "00bf50b94da2bb846986d60680358de99e78e67c",
+  "r3_is_ancestor": true
+}

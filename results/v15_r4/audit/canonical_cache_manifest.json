@@ -1,0 +1,85 @@
+{
+  "schema_version": "15.4",
+  "splits": {
+    "S0": {
+      "cache_dir": "data/cmu_mosei/features_cache/train",
+      "utterances": 1000,
+      "videos": 112,
+      "file_hashes": {
+        "text.pt": "626f2cf800332a266f398b31d85f425702306bf3ffa7ffd46a6980431b476f11",
+        "audio.pt": "44a9fde3dd4077c82476febad30d888cbb58a6a938424d695478b6abdd43c628",
+        "visual.pt": "f1c12869cce46e0f573c7644aeecbd999140e078c553dcc753d4f52427541d47",
+        "meta.pt": "0c342f9fd9beab5582a772819a7f6a5547d5be9591b9743298868ee00535d832"
+      },
+      "class_counts": [
+        390,
+        238,
+        372
+      ]
+    },
+    "S1": {
+      "cache_dir": "data/processed/v15/train_s1",
+      "utterances": 2010,
+      "videos": 261,
+      "file_hashes": {
+        "text.pt": "c83cf7883685d9d13240894a82c2ffc8ccf55aa6a77e5bcb28e588c067c9c683",
+        "audio.pt": "8aa0f66e5f7dc25e3954349a141df46a1addf569ca8c67370ac75a067063e920",
+        "visual.pt": "c90cb855928a0a29b90a73ab21d8f6652ffeebfaea101a2fdde27af84c5dd2c4",
+        "meta.pt": "8ff5b226243e2548eae5e0a642eb159e4c20f689c66c0ef4e3d2fb39198b9b9d"
+      },
+      "class_counts": [
+        705,
+        461,
+        844
+      ]
+    },
+    "S2": {
+      "cache_dir": "data/processed/v15/train_s2",
+      "utterances": 4014,
+      "videos": 525,
+      "file_hashes": {
+        "text.pt": "3e8d0584719fddc76ecdcd73ecca5a291f4f2fd5403744efee6f8d004ae8ca2f",
+        "audio.pt": "9e06b2c47abef0fe5092b908a232388233ed8a2a287e5230734389d21e1a65f3",
+        "visual.pt": "1ae3d57c851a3037f7d36a86dc227d18643585ccf5e70116cf7e5ded902d4338",
+        "meta.pt": "6679d34efe2779184bccd50e3a57c6d355b878f85b66a4a98e6ab2b9dad5e8ad"
+      },
+      "class_counts": [
+        1358,
+        910,
+        1746
+      ]
+    },
+    "val": {
+      "cache_dir": "data/cmu_mosei/features_cache/val",
+      "utterances": 250,
+      "videos": 29,
+      "file_hashes": {
+        "text.pt": "6d10e938fbcabdbb0ea96c7cb7d4ea803899e6be9b58e0d40fbe395379135882",
+        "audio.pt": "ed9d9ce4b62ece67e5e66521ce7e98429e665b3faef506dc9da2cc2cecb93d5b",
+        "visual.pt": "f130eccfc5ff7056824bee31a9f6453eda7137cf7509b1d84bff18328c30517a",
+        "meta.pt": "0966687ee9f0e112e4dd436d5040ebf706d32e90c6ca56bdf640b9998b356b9b"
+      },
+      "class_counts": [
+        100,
+        65,
+        85
+      ]
+    },
+    "cal": {
+      "cache_dir": "data/cmu_mosei/features_cache/cal",
+      "utterances": 250,
+      "videos": 46,
+      "file_hashes": {
+        "text.pt": "90b9818f9decbcd312bdf97f4463c93246ffc68d940a653e6872d26efa5c0ed1",
+        "audio.pt": "de8d73fe8e25c223885b09fa6a4755438910348b94c19ba0ed41e7d27f3b9039",
+        "visual.pt": "8effc2a7ba92fec7f6a85324185cd4e91b14477438eacc4f515cff895d80e5ff",
+        "meta.pt": "1b65514483c418b9367df1e519c594c198c45d45c7cdf8f2fbe0a018020dd4e9"
+      },
+      "class_counts": [
+        43,
+        66,
+        141
+      ]
+    }
+  }
+}

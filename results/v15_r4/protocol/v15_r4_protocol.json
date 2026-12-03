@@ -1,0 +1,53 @@
+{
+  "schema_version": "15.4",
+  "version": "V15_R4",
+  "created_utc": "2026-12-03T06:45:00Z",
+  "parent_commit": "00bf50b94da2bb846986d60680358de99e78e67c",
+  "branch": "research/v15-r4-final-scientific-closure",
+  "primary_unit": "video_group",
+  "seeds": [42, 100, 2026],
+  "main_train_stage": "S2",
+  "scaling_stages": ["S0", "S1", "S2"],
+  "training_schedule": {
+    "epochs": 35,
+    "batch_size": 32,
+    "optimizer": "AdamW",
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "class_weighted_ce": true
+  },
+  "configs": [
+    "E0_IndependentMLP",
+    "E1_LateFusion_OOF",
+    "E2_SharedCE",
+    "E3_SharedR1Harm",
+    "E4_SharedR2Harm",
+    "E5_SharedWCE",
+    "E6_SharedExtraDestCE",
+    "E7_ResidualCE",
+    "E8_GatedResidualCE",
+    "E9_GatedResidualR2",
+    "NEG_COPY"
+  ],
+  "primary_contrasts": [
+    "E4-E0", "E4-E2", "E4-E5", "E4-E6",
+    "E7-E2", "E8-E7", "E8-E2", "E9-E8", "E9-E0", "E1-E0"
+  ],
+  "thresholds": {
+    "superiority_min_observed": 0.005,
+    "noninferiority_margin": -0.010,
+    "rescue_preservation_margin": -0.010,
+    "resource_match_tol_cost": 0.03
+  },
+  "bootstrap": {
+    "B": 2000,
+    "seed": 1320,
+    "unit": "video_group"
+  },
+  "policy_grid": {
+    "rtt_ms": [0.0, 10.0, 20.0],
+    "deadlines_ms": [30.0, 50.0],
+    "budgets": [2.0, 2.5, 3.5],
+    "workloads": ["CLEAN", "AUDIO_MASKED", "VISUAL_MASKED", "NOISE_TEXT"]
+  }
+}

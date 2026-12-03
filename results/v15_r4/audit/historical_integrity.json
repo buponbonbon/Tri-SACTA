@@ -1,0 +1,7 @@
+{
+  "freeze_manifest_sha256": "fb23d9e16f8557e6aaf807d893fd5d8bf756d96e792e9c835934046e960cbdb3",
+  "expected_freeze_sha256": "fb23d9e16f8557e6aaf807d893fd5d8bf756d96e792e9c835934046e960cbdb3",
+  "freeze_manifest_match": true,
+  "local_frozen_checkpoints_status": "UNAVAILABLE_LOCAL_FULL_21_BANK_ISOLATED_FROM_R4",
+  "protected_phase2_status": "PROTECTED_NEVER_ACCESSED"
+}
