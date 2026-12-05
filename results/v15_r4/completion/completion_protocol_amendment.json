@@ -1,0 +1,10 @@
+{
+  "schema_version": "15.4.1",
+  "amendment_type": "RETROSPECTIVE_COMPLETION_AMENDMENT",
+  "created_utc": "2026-12-05T18:38:30Z",
+  "pinned_r4_audit_sha": "d404fee8378a7a0979b975acd5ff2b6185512970",
+  "note": "Retrospective completion amendment for remaining R4 work on exposed development cal (250 utterances / 46 videos). No protected Phase II or historical test inference.",
+  "lambda_grid": [0.0, 0.005, 0.01, 0.02, 0.04, 0.08, 0.16, 0.32],
+  "resource_match_tol_cost": 0.03,
+  "bootstrap": {"B": 2000, "seed": 1320, "unit": "video_group"}
+}
