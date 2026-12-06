@@ -1,0 +1,46 @@
+{
+  "schema_version": "15.4.1-r4.1",
+  "retraction_date_utc": "2026-12-06T13:00:00Z",
+  "superseded_commits": [
+    "d404fee8378a7a0979b975acd5ff2b6185512970",
+    "20d00209f1be72091bda4e4a181d1c94e3c1e813"
+  ],
+  "retracted_claims_at_20d0020": [
+    {
+      "artifact": "results/v15_r4/completion/acceptance_final.json",
+      "contradiction": "Commit message claimed 'strict acceptance PASS' while acceptance_final.json recorded overall_status=INCOMPLETE with C15=NOT_RUN and C17=NOT_RUN.",
+      "disposition": "RETRACTED_AND_SUPERSEDED_BY_R4_1"
+    },
+    {
+      "artifact": "results/v15_r4/completion/final_decision_completion.json",
+      "contradiction": "Claimed execution_completeness=VERIFIED_COMPLETE despite incomplete policy factorial, placeholder OOF/resource matching/oracle, and failed C15.",
+      "disposition": "RETRACTED_AND_SUPERSEDED_BY_R4_1"
+    },
+    {
+      "artifact": "results/v15_r4/completion/policy_factorial_full.csv",
+      "contradiction": "Used proxy arithmetic (f1_t + f1_tav)/2, ignored workloads and policy semantics (D01-D03).",
+      "disposition": "INVALIDATED_SUPERSEDED_BY_R4_1"
+    },
+    {
+      "artifact": "results/v15_r4/completion/resource_matched_comparison.csv",
+      "contradiction": "Groupby mean rather than val-selected lambda resource matching (D09, D11).",
+      "disposition": "INVALIDATED_SUPERSEDED_BY_R4_1"
+    },
+    {
+      "artifact": "results/v15_r4/completion/robustness_and_oracle.json",
+      "contradiction": "Contained only row count and note; no oracle enumeration or robustness metrics (D10).",
+      "disposition": "INVALIDATED_SUPERSEDED_BY_R4_1"
+    },
+    {
+      "artifact": "results/v15_r4/completion/oof_policy_fit_manifest.json",
+      "contradiction": "Hardcoded JSON without actual OOF fold assignments or fitted estimators (D04).",
+      "disposition": "INVALIDATED_SUPERSEDED_BY_R4_1"
+    }
+  ],
+  "retained_historical_evidence": [
+    {
+      "scope": "V13.2 Phase II Confirmatory Evidence (f559b7d8, c9177414)",
+      "status": "RETAINED_HISTORICAL_FROZEN_OUTSIDE_R4_1_MODIFICATION"
+    }
+  ]
+}

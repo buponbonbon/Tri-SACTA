@@ -1,0 +1,28 @@
+{
+  "schema_version": "15.4.1-r4.1",
+  "run_id": "v15_r4_1_20261206T1258Z",
+  "timestamp_utc": "2026-12-06T13:00:00Z",
+  "branch": "research/v15-r4-final-scientific-closure",
+  "pinned_r4_audit_sha": "20d00209f1be72091bda4e4a181d1c94e3c1e813",
+  "earlier_r4_sha": "d404fee8378a7a0979b975acd5ff2b6185512970",
+  "r3_sha": "00bf50b94da2bb846986d60680358de99e78e67c",
+  "environment": {
+    "os": "Windows-10-10.0.26300-SP0",
+    "python": "3.10.11",
+    "torch": "2.5.1+cu121",
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 2050",
+    "free_disk_gb": 124.28
+  },
+  "protected_boundary": {
+    "phase2_pool": "4131 utterances / 617 videos (NEVER ACCESSED / NEVER INFERRED)",
+    "historical_test_split": "500 utterances / 58 videos (QUARANTINED / NOT USED IN R4.1)"
+  },
+  "allowed_development_splits": {
+    "S0": {"utterances": 1000, "videos": 112, "path": "data/cmu_mosei/features_cache/train"},
+    "S1": {"utterances": 2010, "videos": 261, "path": "data/processed/v15/train_s1"},
+    "S2": {"utterances": 4014, "videos": 525, "path": "data/processed/v15/train_s2"},
+    "val": {"utterances": 250, "videos": 29, "path": "data/cmu_mosei/features_cache/val"},
+    "cal": {"utterances": 250, "videos": 46, "path": "data/cmu_mosei/features_cache/cal"}
+  }
+}
