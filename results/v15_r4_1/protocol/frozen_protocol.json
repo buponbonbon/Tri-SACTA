@@ -1,0 +1,73 @@
+{
+  "schema_version": "15.4.1-r4.1",
+  "created_utc": "2026-12-06T13:02:00Z",
+  "protocol_type": "PROSPECTIVE_REPAIR_PROTOCOL",
+  "pinned_canonical_cache_manifest": "results/v15_r4/audit/canonical_cache_manifest.json",
+  "splits": {
+    "S0": {"utterances": 1000, "videos": 112, "text_sha256": "626f2cf800332a266f398b31d85f425702306bf3ffa7ffd46a6980431b476f11", "meta_sha256": "0c342f9fd9beab5582a772819a7f6a5547d5be9591b9743298868ee00535d832"},
+    "S1": {"utterances": 2010, "videos": 261, "text_sha256": "c83cf7883685d9d13240894a82c2ffc8ccf55aa6a77e5bcb28e588c067c9c683", "meta_sha256": "8ff5b226243e2548eae5e0a642eb159e4c20f689c66c0ef4e3d2fb39198b9b9d"},
+    "S2": {"utterances": 4014, "videos": 525, "text_sha256": "3e8d0584719fddc76ecdcd73ecca5a291f4f2fd5403744efee6f8d004ae8ca2f", "meta_sha256": "6679d34efe2779184bccd50e3a57c6d355b878f85b66a4a98e6ab2b9dad5e8ad"},
+    "val": {"utterances": 250, "videos": 29, "text_sha256": "6d10e938fbcabdbb0ea96c7cb7d4ea803899e6be9b58e0d40fbe395379135882", "meta_sha256": "0966687ee9f0e112e4dd436d5040ebf706d32e90c6ca56bdf640b9998b356b9b"},
+    "cal": {"utterances": 250, "videos": 46, "text_sha256": "90b9818f9decbcd312bdf97f4463c93246ffc68d940a653e6872d26efa5c0ed1", "meta_sha256": "1b65514483c418b9367df1e519c594c198c45d45c7cdf8f2fbe0a018020dd4e9"}
+  },
+  "seeds": [42, 100, 2026],
+  "subsets": ["T", "A", "V", "TA", "TV", "AV", "TAV"],
+  "training": {
+    "epochs": 35,
+    "batch_size": 32,
+    "optimizer": "AdamW",
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "class_weighted_ce": true,
+    "aux_lambda_r2_r1": 0.1
+  },
+  "configs": [
+    "E0_IndependentMLP",
+    "E1_LateFusion_OOF",
+    "E2_SharedCE",
+    "E3_SharedR1Harm",
+    "E4_SharedR2Harm",
+    "E5_SharedWCE",
+    "E6_SharedExtraDestCE",
+    "E7_ResidualCE",
+    "E8_GatedResidualCE",
+    "E9_GatedResidualR2"
+  ],
+  "supplementary_configs": ["E1_MEAN", "NEG_COPY"],
+  "scaling_configs": ["E0_IndependentMLP", "E2_SharedCE", "E8_GatedResidualCE", "E9_GatedResidualR2"],
+  "contrasts": [
+    "E4-E0", "E4-E2", "E4-E5", "E4-E6",
+    "E7-E2", "E8-E7", "E8-E2", "E9-E8", "E9-E0", "E1-E0"
+  ],
+  "policies": [
+    "P0", "P1a", "P1b", "P2a", "P2b",
+    "P3a", "P3b", "P3c", "P4a", "P4b",
+    "P5", "P6", "P7", "P8"
+  ],
+  "workloads": [
+    "CLEAN", "AUDIO_MASKED", "VISUAL_MASKED", "NOISE_TEXT",
+    "MISSING_TEXT", "BLACKOUT", "AUDIO_DEGRADED", "VISUAL_DEGRADED"
+  ],
+  "workload_perturbations": {
+    "NOISE_TEXT": {"type": "additive_gaussian", "std_scale": 0.75, "seed_offset": 1001},
+    "AUDIO_DEGRADED": {"type": "attenuation_plus_noise", "scale": 0.25, "std_scale": 1.0, "seed_offset": 2002},
+    "VISUAL_DEGRADED": {"type": "attenuation_plus_noise", "scale": 0.25, "std_scale": 1.0, "seed_offset": 3003}
+  },
+  "resource_grid": {
+    "rtt_ms": [0.0, 10.0, 20.0],
+    "deadlines_ms": [30.0, 50.0],
+    "budgets": [2.0, 2.5, 3.5]
+  },
+  "lambda_grid": [0.0, 0.005, 0.01, 0.02, 0.04, 0.08, 0.16, 0.32],
+  "primary_lambda": 0.02,
+  "jov_gamma": 0.9,
+  "nominal_costs": {"T": 1.0, "A": 1.2, "V": 1.3, "ACQUIRE_A": 1.2, "ACQUIRE_V": 1.3, "ACQUIRE_AV_PAR": 2.5},
+  "nominal_latency_ms": {"T": 1.0, "ACQUIRE_A": 5.0, "ACQUIRE_V": 8.0, "ACQUIRE_AV_PAR": 8.0},
+  "thresholds": {
+    "superiority_min_observed": 0.005,
+    "noninferiority_margin": -0.010,
+    "rescue_preservation_margin": -0.010,
+    "resource_match_tol_cost": 0.03
+  },
+  "bootstrap": {"B": 2000, "seed": 1320, "unit": "video_group"}
+}
