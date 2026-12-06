@@ -44,11 +44,9 @@ class SharedModalityPredictorR4(nn.Module):
         )
 
     def _encode_masked(self, x: torch.Tensor, mask: torch.Tensor, enc: nn.Module) -> torch.Tensor:
-        out = torch.zeros(x.size(0), self.hidden_dim, device=x.device, dtype=x.dtype)
-        active = mask.bool()
-        if active.any():
-            out[active] = enc(x[active])
-        return out
+        m_f = mask.unsqueeze(-1).to(dtype=x.dtype)
+        safe_x = torch.where(mask.bool().unsqueeze(-1), x, torch.zeros_like(x))
+        return enc(safe_x) * m_f
 
     def forward(self, x_t, x_a, x_v, mt, ma, mv) -> torch.Tensor:
         ht = self._encode_masked(x_t, mt, self.enc_t)
@@ -86,11 +84,9 @@ class ResidualEvidenceFusionR4(nn.Module):
         )
 
     def _encode_masked(self, x: torch.Tensor, mask: torch.Tensor, enc: nn.Module) -> torch.Tensor:
-        out = torch.zeros(x.size(0), self.hidden_dim, device=x.device, dtype=x.dtype)
-        active = mask.bool()
-        if active.any():
-            out[active] = enc(x[active])
-        return out
+        m_f = mask.unsqueeze(-1).to(dtype=x.dtype)
+        safe_x = torch.where(mask.bool().unsqueeze(-1), x, torch.zeros_like(x))
+        return enc(safe_x) * m_f
 
     def forward(self, x_t, x_a, x_v, mt, ma, mv) -> torch.Tensor:
         ht = self._encode_masked(x_t, mt, self.enc_t)

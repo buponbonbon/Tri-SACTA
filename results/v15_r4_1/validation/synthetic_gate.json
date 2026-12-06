@@ -1,0 +1,7 @@
+{
+  "exit_code": 0,
+  "passed": true,
+  "stochastic_tree_jov_beats_greedy": true,
+  "stdout": "",
+  "stderr": "test_empty_run_dir_fails_strict (tests.test_v15r41_synthetic_and_verifier.TestAdversarialVerifierMutations) ... ok\ntest_forged_empty_policy_csv_fails (tests.test_v15r41_synthetic_and_verifier.TestAdversarialVerifierMutations) ... ok\ntest_blackout_sq_f1_zero (tests.test_v15r41_synthetic_and_verifier.TestStochasticTreeJOV) ... ok\ntest_exact_and_learned_jov_beats_greedy (tests.test_v15r41_synthetic_and_verifier.TestStochasticTreeJOV) ... ok\ntest_oracle_two_step_path (tests.test_v15r41_synthetic_and_verifier.TestStochasticTreeJOV) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.112s\n\nOK\n"
+}

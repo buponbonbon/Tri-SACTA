@@ -1,0 +1,34 @@
+{
+  "version": "V15_R4_1",
+  "run_id": "v15_r4_1_20261206T1258Z",
+  "supersedes": [
+    "d404fee8378a7a0979b975acd5ff2b6185512970",
+    "20d00209f1be72091bda4e4a181d1c94e3c1e813"
+  ],
+  "execution_acceptance": "PASS",
+  "development_cycle": "CLOSED",
+  "scientific_disposition": "V15_COMPLETED_NO_ROBUST_ACQUISITION_BENEFIT_PREDICTOR_EFFECT_EXPLORATORY_ONLY",
+  "axes": {
+    "input_integrity": "VERIFIED_COMPLETE",
+    "historical_integrity": "LIMITED_HISTORICAL_VERIFICATION",
+    "protected_boundary": "VERIFIED_CLEAN_NO_PHASE2_ACCESS",
+    "predictor_benefit": "EXPLORATORY_ONLY_NOT_ROBUST_ACROSS_CONTROLS",
+    "residual_specificity": "E7_VS_E2_OBS_+0.0212_CI_-0.0252_TO_+0.0816_INCONCLUSIVE",
+    "gate_specificity": "E8_VS_E7_OBS_-0.0229_CI_-0.0543_TO_+0.0127_NO_GAIN",
+    "harm_objective_specificity": "SUBSUMED_BY_EXTRA_DEST_CE_E4_VS_E6_-0.0055_CI_-0.0320_TO_+0.0168",
+    "rescue_preservation": "E9_MEAN_RESCUE_0.0840_VS_E0_0.0813_LOWER_HARM_0.0760_VS_0.1213",
+    "learned_jov_incremental_value": "NO_ROBUST_INCREMENTAL_BENEFIT_OVER_GREEDY_AT_MATCHED_COST_DELTA_0.0",
+    "oracle_headroom": "SUBSTANTIAL_UNCAPTURED_HEADROOM_P8_0.4896_VS_P6_0.4292_P7_0.4289",
+    "novelty": "OVERLAP_IDENTIFIED_WITH_GMU_DYNMM_POSITIVE_CONGRUENT_TRAINING_A2MT",
+    "real_transport": "REAL_TRANSPORT_NOT_RUN",
+    "external_validation": "EXTERNAL_VALIDATION_PENDING"
+  },
+  "publication_readiness": "NOT_READY_DEVELOPMENT_CLOSURE_ONLY",
+  "mandatory_incomplete": [],
+  "limitations": [
+    "Evaluated only on exposed CMU-MOSEI development cal split (n=250 utterances, 46 videos); protected Phase II (4131/617) and historical test (500/58) quarantined.",
+    "Costs and latencies are simulated nominal units, not measured WAN/TCP transport bytes or wall-clock time.",
+    "Historical V13.2 21 checkpoints unavailable locally as full byte set (freeze manifest SHA-256 verified; R4.1 isolated cleanly)."
+  ],
+  "next_version_required_for_closure": false
+}

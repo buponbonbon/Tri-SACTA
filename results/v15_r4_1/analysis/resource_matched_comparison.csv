@@ -1,0 +1,4 @@
+bank,contrast,val_selected_param,p6_cal_cost,p7_cal_cost,cal_cost_diff,in_tolerance,p6_cal_sq_f1,p7_cal_sq_f1,delta_sq_f1
+E0_IndependentMLP,P7_vs_P6,0.08,1.0,1.0,0.0,True,0.5109681754908079,0.5109681754908079,0.0
+E4_SharedR2Harm,P7_vs_P6,0.04,1.0,1.0,0.0,True,0.5127817367582522,0.5127817367582522,0.0
+E9_GatedResidualR2,P7_vs_P6,0.08,1.0,1.0,0.0,True,0.5153773128176279,0.5153773128176279,0.0

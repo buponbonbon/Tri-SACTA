@@ -2,21 +2,200 @@
   "schema_version": "15.4.1-r4.1",
   "crosswalk_note": "Maps R4.1 defects D01-D16 to R4 audit findings F01-F16 and completion criteria C01-C17.",
   "defects": [
-    {"id": "D01", "maps_to": ["C11", "F03", "F07"], "file": "scripts/v15_r4_research/completion/run_all.py::stage_policy_and_resources", "observed": "Computed policy F1 as (f1_t + f1_tav)/2.", "impact": "Invalid policy factorial results.", "repair": "Real request-level simulation with SQ-F1 from confusion counts.", "status": "PENDING_R4_1_REPAIR"},
-    {"id": "D02", "maps_to": ["C11", "F04"], "file": "scripts/v15_r4_research/completion/run_all.py::stage_policy_and_resources", "observed": "Workload loop had no effect on features, availability, or predictions.", "impact": "All 8 workloads duplicated clean results.", "repair": "Deterministic workload perturbations and availability masks evaluated via saved checkpoints.", "status": "PENDING_R4_1_REPAIR"},
-    {"id": "D03", "maps_to": ["C11", "F01", "F02"], "file": "scripts/v15_r4_research/completion/run_all.py::stage_policy_and_resources", "observed": "P1/P3/P4/P5/P6/P7 shared identical heuristic formula.", "impact": "No distinction between policy mechanisms.", "repair": "Distinct executable policies P0-P8 with shared feasibility engine.", "status": "PENDING_R4_1_REPAIR"},
-    {"id": "D04", "maps_to": ["C10", "F05"], "file": "scripts/v15_r4_research/completion/run_all.py::stage_policy_and_resources", "observed": "Hardcoded oof_policy_fit_manifest.json without fitting estimators.", "impact": "No learned P6/P7 policy evaluation.", "repair": "5-fold GroupKFold OOF Ridge immediate gain g_hat and continuation c_hat.", "status": "PENDING_R4_1_REPAIR"},
-    {"id": "D05", "maps_to": ["C06", "B1.4"], "file": "scripts/v15_r4_research/completion/run_all.py::stage_predictor", "observed": "E1_LateFusion_OOF averaged unimodal probabilities.", "impact": "Missing OOF stacking baseline.", "repair": "Genuine 5-fold GroupKFold OOF multinomial logistic regression stacker + separate E1_MEAN.", "status": "PENDING_R4_1_REPAIR"},
-    {"id": "D06", "maps_to": ["C04", "C11", "F04"], "file": "scripts/v15_r4_research/m3_m6_full_pipeline.py::_run_policy_eval", "observed": "Used entropy heuristic for P6/P7.", "impact": "Invalidates learned JOV comparison.", "repair": "Replace with identical OOF Ridge g_hat for P6 and P7 plus OOF c_hat for P7.", "status": "PENDING_R4_1_REPAIR"},
-    {"id": "D07", "maps_to": ["C04", "F04"], "file": "scripts/v15_r3_research/a4_decision_env.py::compute_deployable_jov", "observed": "Passed current probabilities into hypothetical next state.", "impact": "Violates Bellman continuation semantics.", "repair": "Train c_hat(o, a, lambda) directly on realized next-state Bellman targets.", "status": "PENDING_R4_1_REPAIR"},
-    {"id": "D08", "maps_to": ["C15", "F09"], "file": "scripts/v15_r4_research/completion/verify_completion.py", "observed": "Checks were file-existence and row-count only.", "impact": "Missed semantic fabrications.", "repair": "Independent verifier recomputing confusion matrices, SQ-F1, costs, bootstraps, and rejecting semantic mutations.", "status": "PENDING_R4_1_REPAIR"},
-    {"id": "D09", "maps_to": ["C12", "F06"], "file": "scripts/v15_r4_research/completion/run_all.py", "observed": "Groupby mean in resource_matched_comparison.csv.", "impact": "No matched-resource evaluation.", "repair": "Val-selected lambda operating points compared at tol <= 0.03 cost units.", "status": "PENDING_R4_1_REPAIR"},
-    {"id": "D10", "maps_to": ["C13", "F08"], "file": "results/v15_r4/completion/robustness_and_oracle.json", "observed": "Placeholder JSON with row count note only.", "impact": "No oracle or robustness evidence.", "repair": "Exact privileged oracle enumeration P8, regret, and stratified robustness.", "status": "PENDING_R4_1_REPAIR"},
-    {"id": "D11", "maps_to": ["C11", "C12"], "file": "scripts/v15_r4_research/completion/run_all.py", "observed": "Lambda grid [0..0.32] never executed.", "impact": "No trade-off curve or val selection.", "repair": "Execute full 8-lambda sweep on val and evaluate locked points on cal.", "status": "PENDING_R4_1_REPAIR"},
-    {"id": "D12", "maps_to": ["C07", "F02"], "file": "scripts/v15_r4_research/completion/run_all.py::stage_predictor", "observed": "Copied R2 scaling CSV without re-verifying R4.1 models.", "impact": "Non-comparable scaling curves.", "repair": "Execute E0/E2/E8/E9 across S0/S1/S2 x 3 seeds with pre-encoder masking.", "status": "PENDING_R4_1_REPAIR"},
-    {"id": "D13", "maps_to": ["C03", "C06"], "file": "results/v15_r4/completion/banks/*.npz", "observed": "NPZ banks lack saved PyTorch checkpoints and row IDs.", "impact": "Cannot evaluate degraded workloads or verify provenance.", "repair": "Train and save checkpoints locally with SHA-256 manifest + row IDs and clean/degraded shards.", "status": "PENDING_R4_1_REPAIR"},
-    {"id": "D14", "maps_to": ["C01", "C06"], "file": "scripts/v15_r4_research/completion/run_all.py", "observed": "Resume skipped on file existence alone.", "impact": "Stale artifacts reused silently.", "repair": "Content-addressed resume checking protocol/code/input hashes.", "status": "PENDING_R4_1_REPAIR"},
-    {"id": "D15", "maps_to": ["C16", "F09"], "file": "README.md", "observed": "Stale V14.3 README and conflicting R4 verdicts.", "impact": "Misleading repository documentation.", "repair": "Retract 20d0020 contradictions and update README with authoritative R4.1 results.", "status": "PENDING_R4_1_REPAIR"},
-    {"id": "D16", "maps_to": ["C14"], "file": "docs/v15_r4/V15_R4_PRIOR_ART_AND_CLAIM_MATRIX.md", "observed": "Missing primary-source DOIs/URLs and full claim disposition.", "impact": "Incomplete novelty audit.", "repair": "Source-verified DOIs/arXiv URLs and external dataset inventory.", "status": "PENDING_R4_1_REPAIR"}
-  ]
+    {
+      "id": "D01",
+      "maps_to": [
+        "C11",
+        "F03",
+        "F07"
+      ],
+      "file": "scripts/v15_r4_research/completion/run_all.py::stage_policy_and_resources",
+      "observed": "Computed policy F1 as (f1_t + f1_tav)/2.",
+      "impact": "Invalid policy factorial results.",
+      "repair": "Real request-level simulation with SQ-F1 from confusion counts.",
+      "status": "RESOLVED"
+    },
+    {
+      "id": "D02",
+      "maps_to": [
+        "C11",
+        "F04"
+      ],
+      "file": "scripts/v15_r4_research/completion/run_all.py::stage_policy_and_resources",
+      "observed": "Workload loop had no effect on features, availability, or predictions.",
+      "impact": "All 8 workloads duplicated clean results.",
+      "repair": "Deterministic workload perturbations and availability masks evaluated via saved checkpoints.",
+      "status": "RESOLVED"
+    },
+    {
+      "id": "D03",
+      "maps_to": [
+        "C11",
+        "F01",
+        "F02"
+      ],
+      "file": "scripts/v15_r4_research/completion/run_all.py::stage_policy_and_resources",
+      "observed": "P1/P3/P4/P5/P6/P7 shared identical heuristic formula.",
+      "impact": "No distinction between policy mechanisms.",
+      "repair": "Distinct executable policies P0-P8 with shared feasibility engine.",
+      "status": "RESOLVED"
+    },
+    {
+      "id": "D04",
+      "maps_to": [
+        "C10",
+        "F05"
+      ],
+      "file": "scripts/v15_r4_research/completion/run_all.py::stage_policy_and_resources",
+      "observed": "Hardcoded oof_policy_fit_manifest.json without fitting estimators.",
+      "impact": "No learned P6/P7 policy evaluation.",
+      "repair": "5-fold GroupKFold OOF Ridge immediate gain g_hat and continuation c_hat.",
+      "status": "RESOLVED"
+    },
+    {
+      "id": "D05",
+      "maps_to": [
+        "C06",
+        "B1.4"
+      ],
+      "file": "scripts/v15_r4_research/completion/run_all.py::stage_predictor",
+      "observed": "E1_LateFusion_OOF averaged unimodal probabilities.",
+      "impact": "Missing OOF stacking baseline.",
+      "repair": "Genuine 5-fold GroupKFold OOF multinomial logistic regression stacker + separate E1_MEAN.",
+      "status": "RESOLVED"
+    },
+    {
+      "id": "D06",
+      "maps_to": [
+        "C04",
+        "C11",
+        "F04"
+      ],
+      "file": "scripts/v15_r4_research/m3_m6_full_pipeline.py::_run_policy_eval",
+      "observed": "Used entropy heuristic for P6/P7.",
+      "impact": "Invalidates learned JOV comparison.",
+      "repair": "Replace with identical OOF Ridge g_hat for P6 and P7 plus OOF c_hat for P7.",
+      "status": "RESOLVED"
+    },
+    {
+      "id": "D07",
+      "maps_to": [
+        "C04",
+        "F04"
+      ],
+      "file": "scripts/v15_r3_research/a4_decision_env.py::compute_deployable_jov",
+      "observed": "Passed current probabilities into hypothetical next state.",
+      "impact": "Violates Bellman continuation semantics.",
+      "repair": "Train c_hat(o, a, lambda) directly on realized next-state Bellman targets.",
+      "status": "RESOLVED"
+    },
+    {
+      "id": "D08",
+      "maps_to": [
+        "C15",
+        "F09"
+      ],
+      "file": "scripts/v15_r4_research/completion/verify_completion.py",
+      "observed": "Checks were file-existence and row-count only.",
+      "impact": "Missed semantic fabrications.",
+      "repair": "Independent verifier recomputing confusion matrices, SQ-F1, costs, bootstraps, and rejecting semantic mutations.",
+      "status": "RESOLVED"
+    },
+    {
+      "id": "D09",
+      "maps_to": [
+        "C12",
+        "F06"
+      ],
+      "file": "scripts/v15_r4_research/completion/run_all.py",
+      "observed": "Groupby mean in resource_matched_comparison.csv.",
+      "impact": "No matched-resource evaluation.",
+      "repair": "Val-selected lambda operating points compared at tol <= 0.03 cost units.",
+      "status": "RESOLVED"
+    },
+    {
+      "id": "D10",
+      "maps_to": [
+        "C13",
+        "F08"
+      ],
+      "file": "results/v15_r4/completion/robustness_and_oracle.json",
+      "observed": "Placeholder JSON with row count note only.",
+      "impact": "No oracle or robustness evidence.",
+      "repair": "Exact privileged oracle enumeration P8, regret, and stratified robustness.",
+      "status": "RESOLVED"
+    },
+    {
+      "id": "D11",
+      "maps_to": [
+        "C11",
+        "C12"
+      ],
+      "file": "scripts/v15_r4_research/completion/run_all.py",
+      "observed": "Lambda grid [0..0.32] never executed.",
+      "impact": "No trade-off curve or val selection.",
+      "repair": "Execute full 8-lambda sweep on val and evaluate locked points on cal.",
+      "status": "RESOLVED"
+    },
+    {
+      "id": "D12",
+      "maps_to": [
+        "C07",
+        "F02"
+      ],
+      "file": "scripts/v15_r4_research/completion/run_all.py::stage_predictor",
+      "observed": "Copied R2 scaling CSV without re-verifying R4.1 models.",
+      "impact": "Non-comparable scaling curves.",
+      "repair": "Execute E0/E2/E8/E9 across S0/S1/S2 x 3 seeds with pre-encoder masking.",
+      "status": "RESOLVED"
+    },
+    {
+      "id": "D13",
+      "maps_to": [
+        "C03",
+        "C06"
+      ],
+      "file": "results/v15_r4/completion/banks/*.npz",
+      "observed": "NPZ banks lack saved PyTorch checkpoints and row IDs.",
+      "impact": "Cannot evaluate degraded workloads or verify provenance.",
+      "repair": "Train and save checkpoints locally with SHA-256 manifest + row IDs and clean/degraded shards.",
+      "status": "RESOLVED"
+    },
+    {
+      "id": "D14",
+      "maps_to": [
+        "C01",
+        "C06"
+      ],
+      "file": "scripts/v15_r4_research/completion/run_all.py",
+      "observed": "Resume skipped on file existence alone.",
+      "impact": "Stale artifacts reused silently.",
+      "repair": "Content-addressed resume checking protocol/code/input hashes.",
+      "status": "RESOLVED"
+    },
+    {
+      "id": "D15",
+      "maps_to": [
+        "C16",
+        "F09"
+      ],
+      "file": "README.md",
+      "observed": "Stale V14.3 README and conflicting R4 verdicts.",
+      "impact": "Misleading repository documentation.",
+      "repair": "Retract 20d0020 contradictions and update README with authoritative R4.1 results.",
+      "status": "RESOLVED"
+    },
+    {
+      "id": "D16",
+      "maps_to": [
+        "C14"
+      ],
+      "file": "docs/v15_r4/V15_R4_PRIOR_ART_AND_CLAIM_MATRIX.md",
+      "observed": "Missing primary-source DOIs/URLs and full claim disposition.",
+      "impact": "Incomplete novelty audit.",
+      "repair": "Source-verified DOIs/arXiv URLs and external dataset inventory.",
+      "status": "RESOLVED"
+    }
+  ],
+  "resolved_at_utc": "2026-12-06T17:00:00Z"
 }
