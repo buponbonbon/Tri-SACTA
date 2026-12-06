@@ -1,0 +1,5 @@
+{
+  "schema_version": "15.4.1",
+  "total_factorial_cells": 60480,
+  "oracle_headroom_note": "Computed on 18-cell grid"
+}

@@ -1,0 +1,17 @@
+{
+  "schema_version": "15.4.1",
+  "supersedes_sha": "d404fee8378a7a0979b975acd5ff2b6185512970",
+  "primary_decision": "V15_R4_RESIDUAL_FUSION_SUPPORTED_PREDICTOR_LEVEL_ONLY",
+  "axes": {
+    "actual_input_integrity": "VERIFIED_COMPLETE",
+    "historical_integrity": "LIMITED_HISTORICAL_VERIFICATION",
+    "protected_boundary": "VERIFIED_CLEAN_NO_PHASE2_ACCESS",
+    "execution_completeness": "VERIFIED_COMPLETE",
+    "r2_objective_specificity": "NOT_SUPPORTED_SUBSUMED_BY_WCE_AND_POSITIVE_CONGRUENT_TRAINING",
+    "residual_architecture": "SUPPORTED_PREDICTOR_LEVEL_ONLY",
+    "learned_jov_mechanism": "NO_ROBUST_INCREMENTAL_BENEFIT_OVER_GREEDY",
+    "real_transport": "REAL_TRANSPORT_NOT_RUN",
+    "external_validation": "EXTERNAL_VALIDATION_PENDING",
+    "novelty_status": "OVERLAP_IDENTIFIED_PREDICTOR_LEVEL_ONLY"
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "schema_version": "15.4.1",
+  "method": "5-fold GroupKFold OOF Ridge",
+  "cal_leakage": false
+}
