@@ -1,0 +1,28 @@
+{
+  "schema_version": "15.4.2",
+  "amendment_type": "TARGETED_INTEGRITY_HOTFIX_AMENDMENT",
+  "created_utc": "2026-12-07T10:44:00Z",
+  "parent_protocol": "results/v15_r4_1/protocol/frozen_protocol.json",
+  "no_full_backbone_retraining": true,
+  "reused_valid_backbones": [
+    "E0_IndependentMLP", "E2_SharedCE", "E3_SharedR1Harm", "E4_SharedR2Harm",
+    "E5_SharedWCE", "E6_SharedExtraDestCE", "E7_ResidualCE", "E8_GatedResidualCE", "E9_GatedResidualR2"
+  ],
+  "targeted_retraining_only": "E1_LateFusion_OOF nested 5x5 outer/inner GroupKFold unimodal+stacker fits for policy OOF bank",
+  "h1_e1_nested_cv": {"outer_folds": 5, "inner_folds": 5, "unit": "video_group", "max_workers": 8},
+  "h2_gain_model": {
+    "estimator": "Per-transition Ridge(alpha=10.0)",
+    "transitions": ["T->TA", "T->TV", "T->TAV", "TA->TAV", "TV->TAV", "A->AV", "V->AV"],
+    "continuation_gamma": 0.9,
+    "lambda_grid": [0.0, 0.005, 0.01, 0.02, 0.04, 0.08, 0.16, 0.32],
+    "primary_lambda": 0.02
+  },
+  "h4_nontrivial_matching": {
+    "min_cost_above_initial": 0.05,
+    "min_acquisition_rate": 0.05,
+    "tolerance_cost": 0.03,
+    "selection_split": "val_only",
+    "eval_split": "cal"
+  },
+  "bootstrap": {"B": 2000, "seed": 1320, "unit": "video_group"}
+}

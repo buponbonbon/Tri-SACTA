@@ -1,0 +1,14 @@
+{
+  "schema_version": "15.4.2",
+  "pinned_audit_sha": "955129846fc7620fb22fe1ccbb5759ff2a240e2b",
+  "evidence_sha": "e615d4675f4a626eebf8b11b24636748720f95c0",
+  "defects": [
+    {"id": "H01", "source": "scripts/v15_r4_1_research/run.py::_fit_oof_ridge_estimators (542-583)", "issue": "Immediate gain trained only on T actions under RTT=0,D=50,B=3.5 then applied to TA/TV/A/V.", "fix": "Train per-transition Ridge gain models g_hat(s->d) across all 7 legal transitions and context-aware feasible continuation c_hat.", "status": "PENDING_R4_2"},
+    {"id": "H02", "source": "scripts/v15_r4_1_research/run.py::_worker_train_pair (339-354, 383-397)", "issue": "E1 policy OOF reused full-S2 stacker payload[1] inside outer OOF folds.", "fix": "Genuine nested 5-outer x 5-inner GroupKFold stackers per outer fold H for E1 policy OOF (preserving clean E1 val/cal inference checkpoints).", "status": "PENDING_R4_2"},
+    {"id": "H03", "source": "scripts/v15_r4_1_research/run.py::stage_policies_and_matching (744-782)", "issue": "Resource matching selected trivial cost=1.0 points for P6 and P7 on seed42/CLEAN/1 cell.", "fix": "Nontrivial val-only Pareto target matching (val_cost >= init_cost + 0.05 & acq_rate >= 0.05) across all 3 seeds, workloads, and resource grid within tol <= 0.03.", "status": "PENDING_R4_2"},
+    {"id": "H04", "source": "docs/v15_r4_1/V15_FINAL_CLOSURE.md & final_decision.json", "issue": "Reported E9 rescue/harm as 0.084/0.076 instead of exact T->TAV 3-seed means 0.0906667/0.0920.", "fix": "Programmatic generation of all tables, means, deltas, and CIs directly from verified CSV/NPZ artifacts.", "status": "PENDING_R4_2"},
+    {"id": "H05", "source": "scripts/v15_r4_1_research/verify.py", "issue": "C03 checked only text/meta; C06/C09/C10/C11/C12/C15/C17 had shallow/self-reported checks.", "fix": "Independent R4.2 verifier checking all 4 cache hashes, local checkpoints, primitive confusion/SQ-F1/path replay, bootstrap recomputation, and semantic mutation tests.", "status": "PENDING_R4_2"},
+    {"id": "H06", "source": "scripts/v15_r4_1_research/run.py::_execute_slice", "issue": "Saved aggregated CSVs only; reported prediction disagreement instead of action/path disagreement; P4b used hardcoded probabilities 0.5/0.25.", "fix": "Save compact compressed NPZ primitive outcomes, compute both action/path disagreement and prediction disagreement separately, fit P4b acquisition rate on val.", "status": "PENDING_R4_2"},
+    {"id": "H07", "source": "tests/test_v15r41_synthetic_and_verifier.py & .github/workflows/", "issue": "Synthetic test fit toy Ridge manually rather than production gain/continuation fitter; no dedicated V15 CI workflow.", "fix": "Test production fit_per_transition_estimators + rollout; add dedicated .github/workflows/v15-scientific-integrity-ci.yml.", "status": "PENDING_R4_2"}
+  ]
+}
