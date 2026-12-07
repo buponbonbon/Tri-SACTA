@@ -63,10 +63,18 @@ def verify_run(run_dir: str, cal_labels: np.ndarray | None = None, cal_groups: n
             cal_labels = np.where(rs < 0, 0, np.where(rs == 0, 1, 2)).astype(np.int64)
             cal_groups = np.array([m["video_id"] for m in meta])
 
-    # C01: Frozen amendment + H0 defect register
+    # C01: Frozen amendment + H0 defect register (all H01-H07 must be RESOLVED)
     am_p = os.path.join(run_dir, "protocol", "frozen_amendment.json")
     dr_p = os.path.join(run_dir, "audit", "defect_register.json")
-    crit["C01"] = "VERIFIED_COMPLETE" if (os.path.isfile(am_p) and os.path.isfile(dr_p)) else "NOT_RUN"
+    if os.path.isfile(am_p) and os.path.isfile(dr_p):
+        with open(dr_p, "r", encoding="utf-8") as f:
+            dr_d = json.load(f).get("defects", [])
+        all_resolved = len(dr_d) >= 7 and all(d.get("status") == "RESOLVED" for d in dr_d)
+        crit["C01"] = "VERIFIED_COMPLETE" if all_resolved else "FAILED"
+        if not all_resolved:
+            errors["C01"] = "Unresolved defects remain in defect_register.json"
+    else:
+        crit["C01"] = "NOT_RUN"
 
     # C02: Historical integrity (explicitly limited local V13.2 checkpoints)
     hist_p = os.path.join(REPO_ROOT, "results", "v15_r4", "audit", "historical_integrity.json")
@@ -145,6 +153,19 @@ def verify_run(run_dir: str, cal_labels: np.ndarray | None = None, cal_groups: n
         with open(bs_p, "r", encoding="utf-8") as f:
             bd = json.load(f)
         ok_b = all(k in bd and bd[k]["ci_025"] <= bd[k]["bootstrap_mean"] <= bd[k]["ci_975"] and len(bd[k].get("per_seed_observed", {})) == 3 for k in CONTRASTS)
+        if ok_b and check_checkpoints:
+            banks_dir = os.path.join(REPO_ROOT, "results", "v15_r4_1", "predictors", "probs")
+            for pair in [("E9_GatedResidualR2", "E0_IndependentMLP", "E9-E0"), ("E4_SharedR2Harm", "E6_SharedExtraDestCE", "E4-E6")]:
+                ca, cb, ck = pair
+                diffs = []
+                for s in SEEDS:
+                    pa = np.argmax(np.load(os.path.join(banks_dir, f"cal_{ca}_seed{s}.npz"))["CLEAN_TAV"], axis=-1)
+                    pb = np.argmax(np.load(os.path.join(banks_dir, f"cal_{cb}_seed{s}.npz"))["CLEAN_TAV"], axis=-1)
+                    d_obs = _indep_sq_f1(cal_labels, pa) - _indep_sq_f1(cal_labels, pb)
+                    diffs.append(abs(d_obs - float(bd[ck]["per_seed_observed"][str(s)])))
+                if max(diffs) >= 1e-6:
+                    ok_b = False
+                    errors["C09"] = f"Bootstrap recomputation mismatch on {ck}: max_diff={max(diffs)}"
         crit["C09"] = "VERIFIED_COMPLETE" if ok_b else "FAILED"
     else:
         crit["C09"] = "NOT_RUN"
@@ -196,7 +217,7 @@ def verify_run(run_dir: str, cal_labels: np.ndarray | None = None, cal_groups: n
         ls = pd.read_csv(ls_p)
         fake_trivial = ((rm.get("in_tolerance", pd.Series([False])) == True) & (rm.get("p6_cal_cost", pd.Series([0])) <= 1.01)).any()
         has_lams = len(ls) >= 9 * 8 * 2
-        crit["C12"] = "VERIFIED_COMPLETE" if (has_lams and not fake_trivial and len(rm) == 9) else "FAILED"
+        crit["C12"] = "VERIFIED_COMPLETE" if (has_lams and not fake_trivial and len(rm) == 27) else "FAILED"
         if fake_trivial:
             errors["C12"] = "Trivial cost=1.0 marked as matched nontrivial"
     else:
@@ -212,8 +233,10 @@ def verify_run(run_dir: str, cal_labels: np.ndarray | None = None, cal_groups: n
     else:
         crit["C13"] = "NOT_RUN"
 
-    # C14: Prior art & external inventory
-    crit["C14"] = "VERIFIED_COMPLETE" if os.path.isfile(os.path.join(REPO_ROOT, "docs", "v15_r4_1", "V15_R4_1_PRIOR_ART_AND_EXTERNAL.md")) else "NOT_RUN"
+    # C14: Prior art, external validation & R4.2 handover inventory
+    pa_r41 = os.path.join(REPO_ROOT, "docs", "v15_r4_1", "V15_R4_1_PRIOR_ART_AND_EXTERNAL.md")
+    pa_r42 = os.path.join(REPO_ROOT, "docs", "v15_r4_2", "V15_R4_2_PRIOR_ART_AND_HANDOVER.md")
+    crit["C14"] = "VERIFIED_COMPLETE" if (os.path.isfile(pa_r41) and os.path.isfile(pa_r42)) else "NOT_RUN"
 
     # C15: Local regression + adversarial verification log
     tl_p = os.path.join(run_dir, "validation", "test_log.txt")
@@ -224,10 +247,13 @@ def verify_run(run_dir: str, cal_labels: np.ndarray | None = None, cal_groups: n
     else:
         crit["C15"] = "NOT_RUN"
 
-    # C16: Consistent final decision & closure doc
+    # C16: Consistent final decision, closure, claim-evidence matrix, reproduction docs & manifest
     dec_p = os.path.join(run_dir, "closure", "final_decision.json")
+    man_p = os.path.join(run_dir, "closure", "artifact_manifest.json")
     doc_p = os.path.join(REPO_ROOT, "docs", "v15_r4_2", "V15_FINAL_CLOSURE.md")
-    if os.path.isfile(dec_p) and os.path.isfile(doc_p):
+    mat_p = os.path.join(REPO_ROOT, "docs", "v15_r4_2", "V15_CLAIM_EVIDENCE_MATRIX.md")
+    rep_p = os.path.join(REPO_ROOT, "docs", "v15_r4_2", "V15_REPRODUCTION.md")
+    if all(os.path.isfile(x) for x in [dec_p, man_p, doc_p, mat_p, rep_p]):
         with open(dec_p, "r", encoding="utf-8") as f:
             dd = json.load(f)
         crit["C16"] = "VERIFIED_COMPLETE" if dd.get("version") == "V15_R4_2" else "FAILED"

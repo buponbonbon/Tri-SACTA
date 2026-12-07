@@ -1,0 +1,8 @@
+{
+  "command": "python -m unittest -v tests/test_v15r42_integrity_and_mutations.py",
+  "exit_code": 0,
+  "elapsed_s": 7.328,
+  "production_jov_beats_greedy": true,
+  "stdout": "",
+  "stderr": "test_production_fitter_recovers_jov_over_greedy (tests.test_v15r42_integrity_and_mutations.TestProductionMechanismRecovery) ... ok\ntest_empty_run_dir_fails (tests.test_v15r42_integrity_and_mutations.TestSemanticVerifierMutations) ... ok\ntest_pending_defect_register_rejected (tests.test_v15r42_integrity_and_mutations.TestSemanticVerifierMutations) ... ok\ntest_stale_e9_claim_rejected (tests.test_v15r42_integrity_and_mutations.TestSemanticVerifierMutations) ... ok\ntest_trivial_cost1_matching_rejected (tests.test_v15r42_integrity_and_mutations.TestSemanticVerifierMutations) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.089s\n\nOK\n"
+}

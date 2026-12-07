@@ -1,0 +1,916 @@
+{
+  "schema_version": "15.4.2",
+  "legal_edges": [
+    "T->TA (ACQUIRE_A)",
+    "T->TV (ACQUIRE_V)",
+    "T->TAV (ACQUIRE_AV_PAR)",
+    "TA->TAV (ACQUIRE_V)",
+    "TV->TAV (ACQUIRE_A)",
+    "A->AV (ACQUIRE_V)",
+    "V->AV (ACQUIRE_A)"
+  ],
+  "e1_nested_cv": true,
+  "fixed_bank_disclosure": "E0,E2-E9 use verified fixed S2 OOF bank for base probs + 5-fold second-stage cross-fitting for continuation.",
+  "support_by_bank_seed": {
+    "E0_IndependentMLP_seed2026": {
+      "T->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": 0.00622820109128952
+      },
+      "T->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": 0.0022421525791287422
+      },
+      "T->ACQUIRE_AV_PAR": {
+        "support_n": 4014,
+        "mean_target": -0.011210761964321136
+      },
+      "TA->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": -0.017438963055610657
+      },
+      "TV->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": -0.013452914543449879
+      },
+      "A->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": 0.029147982597351074
+      },
+      "V->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": 0.04658694565296173
+      }
+    },
+    "E1_LateFusion_OOF_seed42": {
+      "T->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": 0.025909317657351494
+      },
+      "T->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": 0.023418037220835686
+      },
+      "T->ACQUIRE_AV_PAR": {
+        "support_n": 4014,
+        "mean_target": 0.02765321359038353
+      },
+      "TA->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": 0.0017438963986933231
+      },
+      "TV->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": 0.004235176835209131
+      },
+      "A->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": 0.05206776410341263
+      },
+      "V->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": 0.05829596519470215
+      }
+    },
+    "E0_IndependentMLP_seed42": {
+      "T->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": 0.002491280436515808
+      },
+      "T->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": 0.010463378392159939
+      },
+      "T->ACQUIRE_AV_PAR": {
+        "support_n": 4014,
+        "mean_target": 0.023168908432126045
+      },
+      "TA->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": 0.020677627995610237
+      },
+      "TV->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": 0.012705530971288681
+      },
+      "A->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": 0.012954658828675747
+      },
+      "V->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": 0.02516193315386772
+      }
+    },
+    "E0_IndependentMLP_seed100": {
+      "T->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": 0.013452914543449879
+      },
+      "T->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": 0.010712506249547005
+      },
+      "T->ACQUIRE_AV_PAR": {
+        "support_n": 4014,
+        "mean_target": 0.008719481527805328
+      },
+      "TA->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": -0.00473343301564455
+      },
+      "TV->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": -0.0019930244889110327
+      },
+      "A->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": 0.020677627995610237
+      },
+      "V->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": 0.02142501249909401
+      }
+    },
+    "E2_SharedCE_seed100": {
+      "T->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": 0.012207274325191975
+      },
+      "T->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": 0.01868460327386856
+      },
+      "T->ACQUIRE_AV_PAR": {
+        "support_n": 4014,
+        "mean_target": 0.025660188868641853
+      },
+      "TA->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": 0.013452914543449879
+      },
+      "TV->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": 0.0069755855947732925
+      },
+      "A->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": 0.026158444583415985
+      },
+      "V->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": 0.020926756784319878
+      }
+    },
+    "E1_LateFusion_OOF_seed2026": {
+      "T->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": 0.03911310434341431
+      },
+      "T->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": 0.03363228589296341
+      },
+      "T->ACQUIRE_AV_PAR": {
+        "support_n": 4014,
+        "mean_target": 0.03687095269560814
+      },
+      "TA->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": -0.0022421525791287422
+      },
+      "TV->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": 0.0032386647071689367
+      },
+      "A->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": 0.054060786962509155
+      },
+      "V->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": 0.06278026849031448
+      }
+    },
+    "E1_LateFusion_OOF_seed100": {
+      "T->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": 0.04708520323038101
+      },
+      "T->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": 0.0488290973007679
+      },
+      "T->ACQUIRE_AV_PAR": {
+        "support_n": 4014,
+        "mean_target": 0.048081714659929276
+      },
+      "TA->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": 0.0009965122444555163
+      },
+      "TV->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": -0.0007473841542378068
+      },
+      "A->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": 0.06502242386341095
+      },
+      "V->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": 0.05655206739902496
+      }
+    },
+    "E2_SharedCE_seed42": {
+      "T->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": 0.009715993888676167
+      },
+      "T->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": 0.008221225813031197
+      },
+      "T->ACQUIRE_AV_PAR": {
+        "support_n": 4014,
+        "mean_target": 0.0064773294143378735
+      },
+      "TA->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": -0.0032386647071689367
+      },
+      "TV->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": -0.0017438963986933231
+      },
+      "A->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": 0.0009965122444555163
+      },
+      "V->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": 0.019182860851287842
+      }
+    },
+    "E2_SharedCE_seed2026": {
+      "T->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": 0.0014947683084756136
+      },
+      "T->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": 0.012207274325191975
+      },
+      "T->ACQUIRE_AV_PAR": {
+        "support_n": 4014,
+        "mean_target": 0.009715993888676167
+      },
+      "TA->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": 0.008221225813031197
+      },
+      "TV->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": -0.002491280436515808
+      },
+      "A->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": 0.04384653642773628
+      },
+      "V->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": 0.005979073233902454
+      }
+    },
+    "E3_SharedR1Harm_seed100": {
+      "T->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": 0.004982560873031616
+      },
+      "T->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": 0.003736920887604356
+      },
+      "T->ACQUIRE_AV_PAR": {
+        "support_n": 4014,
+        "mean_target": 0.00797209795564413
+      },
+      "TA->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": 0.002989536616951227
+      },
+      "TV->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": 0.004235176835209131
+      },
+      "A->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": 0.0
+      },
+      "V->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": 0.008470353670418262
+      }
+    },
+    "E4_SharedR2Harm_seed42": {
+      "T->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": 0.00622820109128952
+      },
+      "T->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": 0.012207274325191975
+      },
+      "T->ACQUIRE_AV_PAR": {
+        "support_n": 4014,
+        "mean_target": 0.010214250534772873
+      },
+      "TA->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": 0.003986048977822065
+      },
+      "TV->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": -0.0019930244889110327
+      },
+      "A->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": 0.04559043422341347
+      },
+      "V->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": 0.014947683550417423
+      }
+    },
+    "E4_SharedR2Harm_seed2026": {
+      "T->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": 0.008221225813031197
+      },
+      "T->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": 0.012705530971288681
+      },
+      "T->ACQUIRE_AV_PAR": {
+        "support_n": 4014,
+        "mean_target": 0.013452914543449879
+      },
+      "TA->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": 0.005231689196079969
+      },
+      "TV->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": 0.0007473841542378068
+      },
+      "A->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": 0.04235176742076874
+      },
+      "V->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": 0.01569506712257862
+      }
+    },
+    "E3_SharedR1Harm_seed2026": {
+      "T->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": 0.013951171189546585
+      },
+      "T->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": 0.016442451626062393
+      },
+      "T->ACQUIRE_AV_PAR": {
+        "support_n": 4014,
+        "mean_target": 0.022421523928642273
+      },
+      "TA->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": 0.008470353670418262
+      },
+      "TV->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": 0.005979073233902454
+      },
+      "A->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": 0.007224713452160358
+      },
+      "V->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": 0.02217239700257778
+      }
+    },
+    "E3_SharedR1Harm_seed42": {
+      "T->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": 0.008719481527805328
+      },
+      "T->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": 0.02441454865038395
+      },
+      "T->ACQUIRE_AV_PAR": {
+        "support_n": 4014,
+        "mean_target": 0.02790234237909317
+      },
+      "TA->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": 0.019182860851287842
+      },
+      "TV->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": 0.0034877927973866463
+      },
+      "A->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": 0.03114100731909275
+      },
+      "V->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": 0.01519681140780449
+      }
+    },
+    "E4_SharedR2Harm_seed100": {
+      "T->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": 0.012954658828675747
+      },
+      "T->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": 0.019182860851287842
+      },
+      "T->ACQUIRE_AV_PAR": {
+        "support_n": 4014,
+        "mean_target": 0.02790234237909317
+      },
+      "TA->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": 0.014947683550417423
+      },
+      "TV->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": 0.008719481527805328
+      },
+      "A->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": 0.02740408480167389
+      },
+      "V->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": 0.01519681140780449
+      }
+    },
+    "E5_SharedWCE_seed42": {
+      "T->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": 0.014947683550417423
+      },
+      "T->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": 0.012954658828675747
+      },
+      "T->ACQUIRE_AV_PAR": {
+        "support_n": 4014,
+        "mean_target": 0.023168908432126045
+      },
+      "TA->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": 0.008221225813031197
+      },
+      "TV->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": 0.010214250534772873
+      },
+      "A->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": 0.019182860851287842
+      },
+      "V->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": 0.03139013424515724
+      }
+    },
+    "E6_SharedExtraDestCE_seed100": {
+      "T->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": 0.003986048977822065
+      },
+      "T->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": 0.008968610316514969
+      },
+      "T->ACQUIRE_AV_PAR": {
+        "support_n": 4014,
+        "mean_target": 0.011958146467804909
+      },
+      "TA->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": 0.00797209795564413
+      },
+      "TV->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": 0.002989536616951227
+      },
+      "A->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": 0.057299453765153885
+      },
+      "V->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": 0.01594419591128826
+      }
+    },
+    "E6_SharedExtraDestCE_seed42": {
+      "T->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": 0.02192326821386814
+      },
+      "T->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": 0.02765321359038353
+      },
+      "T->ACQUIRE_AV_PAR": {
+        "support_n": 4014,
+        "mean_target": 0.03188839182257652
+      },
+      "TA->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": 0.009965121746063232
+      },
+      "TV->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": 0.004235176835209131
+      },
+      "A->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": 0.0034877927973866463
+      },
+      "V->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": 0.02516193315386772
+      }
+    },
+    "E5_SharedWCE_seed2026": {
+      "T->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": 0.016193322837352753
+      },
+      "T->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": 0.02516193315386772
+      },
+      "T->ACQUIRE_AV_PAR": {
+        "support_n": 4014,
+        "mean_target": 0.02491280436515808
+      },
+      "TA->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": 0.008719481527805328
+      },
+      "TV->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": -0.0002491280611138791
+      },
+      "A->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": 0.026905829086899757
+      },
+      "V->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": 0.016691578552126884
+      }
+    },
+    "E6_SharedExtraDestCE_seed2026": {
+      "T->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": 0.0069755855947732925
+      },
+      "T->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": 0.019182860851287842
+      },
+      "T->ACQUIRE_AV_PAR": {
+        "support_n": 4014,
+        "mean_target": 0.017438963055610657
+      },
+      "TA->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": 0.010463378392159939
+      },
+      "TV->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": -0.0017438963986933231
+      },
+      "A->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": 0.019930243492126465
+      },
+      "V->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": 0.02466367743909359
+      }
+    },
+    "E7_ResidualCE_seed42": {
+      "T->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": 0.013452914543449879
+      },
+      "T->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": 0.017438963055610657
+      },
+      "T->ACQUIRE_AV_PAR": {
+        "support_n": 4014,
+        "mean_target": 0.029147982597351074
+      },
+      "TA->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": 0.01569506712257862
+      },
+      "TV->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": 0.011709018610417843
+      },
+      "A->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": 0.008221225813031197
+      },
+      "V->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": 0.026905829086899757
+      }
+    },
+    "E5_SharedWCE_seed100": {
+      "T->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": 0.019681116566061974
+      },
+      "T->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": 0.04235176742076874
+      },
+      "T->ACQUIRE_AV_PAR": {
+        "support_n": 4014,
+        "mean_target": 0.04010961577296257
+      },
+      "TA->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": 0.020428501069545746
+      },
+      "TV->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": -0.0022421525791287422
+      },
+      "A->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": 0.024165421724319458
+      },
+      "V->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": 0.01519681140780449
+      }
+    },
+    "E7_ResidualCE_seed2026": {
+      "T->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": -0.011459890753030777
+      },
+      "T->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": 0.0004982561222277582
+      },
+      "T->ACQUIRE_AV_PAR": {
+        "support_n": 4014,
+        "mean_target": 0.00797209795564413
+      },
+      "TA->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": 0.019431987777352333
+      },
+      "TV->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": 0.007473841775208712
+      },
+      "A->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": 0.020926756784319878
+      },
+      "V->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": 0.010463378392159939
+      }
+    },
+    "E7_ResidualCE_seed100": {
+      "T->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": 0.00473343301564455
+      },
+      "T->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": -0.0002491280611138791
+      },
+      "T->ACQUIRE_AV_PAR": {
+        "support_n": 4014,
+        "mean_target": 0.016940707340836525
+      },
+      "TA->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": 0.012207274325191975
+      },
+      "TV->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": 0.017189836129546165
+      },
+      "A->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": 0.0057299453765153885
+      },
+      "V->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": 0.013951171189546585
+      }
+    },
+    "E9_GatedResidualR2_seed42": {
+      "T->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": -0.008470353670418262
+      },
+      "T->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": -0.0064773294143378735
+      },
+      "T->ACQUIRE_AV_PAR": {
+        "support_n": 4014,
+        "mean_target": 0.01096163410693407
+      },
+      "TA->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": 0.019431987777352333
+      },
+      "TV->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": 0.017438963055610657
+      },
+      "A->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": 0.010712506249547005
+      },
+      "V->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": 0.02142501249909401
+      }
+    },
+    "E8_GatedResidualCE_seed100": {
+      "T->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": -0.002989536616951227
+      },
+      "T->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": 0.0014947683084756136
+      },
+      "T->ACQUIRE_AV_PAR": {
+        "support_n": 4014,
+        "mean_target": 0.009217738173902035
+      },
+      "TA->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": 0.012207274325191975
+      },
+      "TV->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": 0.0077229696325957775
+      },
+      "A->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": -0.00622820109128952
+      },
+      "V->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": 0.017438963055610657
+      }
+    },
+    "E8_GatedResidualCE_seed42": {
+      "T->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": -0.00473343301564455
+      },
+      "T->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": 0.0032386647071689367
+      },
+      "T->ACQUIRE_AV_PAR": {
+        "support_n": 4014,
+        "mean_target": 0.003986048977822065
+      },
+      "TA->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": 0.008719481527805328
+      },
+      "TV->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": 0.0007473841542378068
+      },
+      "A->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": 0.005480817053467035
+      },
+      "V->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": 0.019182860851287842
+      }
+    },
+    "E9_GatedResidualR2_seed100": {
+      "T->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": -0.0034877927973866463
+      },
+      "T->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": -0.0014947683084756136
+      },
+      "T->ACQUIRE_AV_PAR": {
+        "support_n": 4014,
+        "mean_target": 0.013452914543449879
+      },
+      "TA->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": 0.016940707340836525
+      },
+      "TV->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": 0.014947683550417423
+      },
+      "A->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": -0.011210761964321136
+      },
+      "V->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": 0.020428501069545746
+      }
+    },
+    "E8_GatedResidualCE_seed2026": {
+      "T->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": 0.00473343301564455
+      },
+      "T->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": 0.010463378392159939
+      },
+      "T->ACQUIRE_AV_PAR": {
+        "support_n": 4014,
+        "mean_target": 0.022421523928642273
+      },
+      "TA->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": 0.017688091844320297
+      },
+      "TV->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": 0.011958146467804909
+      },
+      "A->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": 0.013951171189546585
+      },
+      "V->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": 0.02167414128780365
+      }
+    },
+    "E9_GatedResidualR2_seed2026": {
+      "T->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": 0.0
+      },
+      "T->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": 0.008968610316514969
+      },
+      "T->ACQUIRE_AV_PAR": {
+        "support_n": 4014,
+        "mean_target": 0.01569506712257862
+      },
+      "TA->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": 0.01569506712257862
+      },
+      "TV->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": 0.006726457271724939
+      },
+      "A->ACQUIRE_V": {
+        "support_n": 4014,
+        "mean_target": -0.00622820109128952
+      },
+      "V->ACQUIRE_A": {
+        "support_n": 4014,
+        "mean_target": 0.009965121746063232
+      }
+    }
+  }
+}

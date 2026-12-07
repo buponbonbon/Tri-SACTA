@@ -1,0 +1,26 @@
+{
+  "schema_version": "15.4.2",
+  "run_dir": "results/v15_r4_2",
+  "execution_acceptance": "PASS",
+  "incomplete_mandatory_c01_c16": [],
+  "criteria": {
+    "C01": "VERIFIED_COMPLETE",
+    "C02": "LIMITED_HISTORICAL_VERIFICATION",
+    "C03": "VERIFIED_COMPLETE",
+    "C04": "VERIFIED_COMPLETE",
+    "C05": "VERIFIED_COMPLETE",
+    "C06": "VERIFIED_COMPLETE",
+    "C07": "VERIFIED_COMPLETE",
+    "C08": "VERIFIED_COMPLETE",
+    "C09": "VERIFIED_COMPLETE",
+    "C10": "VERIFIED_COMPLETE",
+    "C11": "VERIFIED_COMPLETE",
+    "C12": "VERIFIED_COMPLETE",
+    "C13": "VERIFIED_COMPLETE",
+    "C14": "VERIFIED_COMPLETE",
+    "C15": "VERIFIED_COMPLETE",
+    "C16": "VERIFIED_COMPLETE",
+    "C17": "NOT_RUN"
+  },
+  "errors": {}
+}

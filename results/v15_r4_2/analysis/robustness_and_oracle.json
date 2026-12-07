@@ -1,0 +1,43 @@
+{
+  "schema_version": "15.4.2",
+  "total_cells": 60480,
+  "oracle_mean_utility": 0.4895537342048354,
+  "p6_mean_utility": 0.43052459495762985,
+  "p7_mean_utility": 0.43044533992393147,
+  "action_path_disagreement_rate": 0.0023777777777777777,
+  "prediction_disagreement_rate": 0.00046666666666666666,
+  "by_workload": {
+    "AUDIO_DEGRADED": {
+      "mean_sq_f1": 0.48535277154824236,
+      "mean_coverage": 1.0
+    },
+    "AUDIO_MASKED": {
+      "mean_sq_f1": 0.4828160158789408,
+      "mean_coverage": 1.0
+    },
+    "BLACKOUT": {
+      "mean_sq_f1": 0.0,
+      "mean_coverage": 0.0
+    },
+    "CLEAN": {
+      "mean_sq_f1": 0.4811803184366329,
+      "mean_coverage": 1.0
+    },
+    "MISSING_TEXT": {
+      "mean_sq_f1": 0.32355916000066187,
+      "mean_coverage": 1.0
+    },
+    "NOISE_TEXT": {
+      "mean_sq_f1": 0.4810960076560938,
+      "mean_coverage": 1.0
+    },
+    "VISUAL_DEGRADED": {
+      "mean_sq_f1": 0.47473761644528756,
+      "mean_coverage": 1.0
+    },
+    "VISUAL_MASKED": {
+      "mean_sq_f1": 0.47785975384946916,
+      "mean_coverage": 1.0
+    }
+  }
+}

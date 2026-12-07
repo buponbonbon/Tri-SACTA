@@ -2,13 +2,91 @@
   "schema_version": "15.4.2",
   "pinned_audit_sha": "955129846fc7620fb22fe1ccbb5759ff2a240e2b",
   "evidence_sha": "e615d4675f4a626eebf8b11b24636748720f95c0",
+  "resolved_at": "2026-12-07T11:05:00Z",
   "defects": [
-    {"id": "H01", "source": "scripts/v15_r4_1_research/run.py::_fit_oof_ridge_estimators (542-583)", "issue": "Immediate gain trained only on T actions under RTT=0,D=50,B=3.5 then applied to TA/TV/A/V.", "fix": "Train per-transition Ridge gain models g_hat(s->d) across all 7 legal transitions and context-aware feasible continuation c_hat.", "status": "PENDING_R4_2"},
-    {"id": "H02", "source": "scripts/v15_r4_1_research/run.py::_worker_train_pair (339-354, 383-397)", "issue": "E1 policy OOF reused full-S2 stacker payload[1] inside outer OOF folds.", "fix": "Genuine nested 5-outer x 5-inner GroupKFold stackers per outer fold H for E1 policy OOF (preserving clean E1 val/cal inference checkpoints).", "status": "PENDING_R4_2"},
-    {"id": "H03", "source": "scripts/v15_r4_1_research/run.py::stage_policies_and_matching (744-782)", "issue": "Resource matching selected trivial cost=1.0 points for P6 and P7 on seed42/CLEAN/1 cell.", "fix": "Nontrivial val-only Pareto target matching (val_cost >= init_cost + 0.05 & acq_rate >= 0.05) across all 3 seeds, workloads, and resource grid within tol <= 0.03.", "status": "PENDING_R4_2"},
-    {"id": "H04", "source": "docs/v15_r4_1/V15_FINAL_CLOSURE.md & final_decision.json", "issue": "Reported E9 rescue/harm as 0.084/0.076 instead of exact T->TAV 3-seed means 0.0906667/0.0920.", "fix": "Programmatic generation of all tables, means, deltas, and CIs directly from verified CSV/NPZ artifacts.", "status": "PENDING_R4_2"},
-    {"id": "H05", "source": "scripts/v15_r4_1_research/verify.py", "issue": "C03 checked only text/meta; C06/C09/C10/C11/C12/C15/C17 had shallow/self-reported checks.", "fix": "Independent R4.2 verifier checking all 4 cache hashes, local checkpoints, primitive confusion/SQ-F1/path replay, bootstrap recomputation, and semantic mutation tests.", "status": "PENDING_R4_2"},
-    {"id": "H06", "source": "scripts/v15_r4_1_research/run.py::_execute_slice", "issue": "Saved aggregated CSVs only; reported prediction disagreement instead of action/path disagreement; P4b used hardcoded probabilities 0.5/0.25.", "fix": "Save compact compressed NPZ primitive outcomes, compute both action/path disagreement and prediction disagreement separately, fit P4b acquisition rate on val.", "status": "PENDING_R4_2"},
-    {"id": "H07", "source": "tests/test_v15r41_synthetic_and_verifier.py & .github/workflows/", "issue": "Synthetic test fit toy Ridge manually rather than production gain/continuation fitter; no dedicated V15 CI workflow.", "fix": "Test production fit_per_transition_estimators + rollout; add dedicated .github/workflows/v15-scientific-integrity-ci.yml.", "status": "PENDING_R4_2"}
+    {
+      "id": "H01",
+      "source": "scripts/v15_r4_1_research/run.py::_fit_oof_ridge_estimators (542-583)",
+      "issue": "Immediate gain trained only on T actions under RTT=0,D=50,B=3.5 then applied to TA/TV/A/V.",
+      "fix": "Trained per-transition Ridge gain models g_hat(s->d) across all 7 legal transitions and cross-fitted context-aware feasible continuation c_hat in h2_per_transition_gain.py across all 30 bank x seed pairs.",
+      "evidence": [
+        "scripts/v15_r4_2_research/h2_per_transition_gain.py",
+        "results/v15_r4_2/oof/per_transition_gain_manifest.json"
+      ],
+      "status": "RESOLVED"
+    },
+    {
+      "id": "H02",
+      "source": "scripts/v15_r4_1_research/run.py::_worker_train_pair (339-354, 383-397)",
+      "issue": "E1 policy OOF reused full-S2 stacker payload[1] inside outer OOF folds.",
+      "fix": "Rebuilt E1_LateFusion_OOF policy OOF bank via true 5-outer x 5-inner nested GroupKFold stackers per outer fold H (15 outer folds, zero video_id overlap across all 15 folds, preserving clean R4.1 E1 val/cal inference checkpoints).",
+      "evidence": [
+        "scripts/v15_r4_2_research/h1_e1_nested_oof.py",
+        "results/v15_r4_2/oof/e1_nested_provenance.json",
+        "results/v15_r4_2/oof/s2_nested_oof_E1_LateFusion_OOF_seed42.npz",
+        "results/v15_r4_2/oof/s2_nested_oof_E1_LateFusion_OOF_seed100.npz",
+        "results/v15_r4_2/oof/s2_nested_oof_E1_LateFusion_OOF_seed2026.npz"
+      ],
+      "status": "RESOLVED"
+    },
+    {
+      "id": "H03",
+      "source": "scripts/v15_r4_1_research/run.py::stage_policies_and_matching (744-782)",
+      "issue": "Resource matching selected trivial cost=1.0 points for P6 and P7 on seed42/CLEAN/1 cell.",
+      "fix": "Implemented nontrivial val-only target matching (val_cost >= 1.05 & acq_rate >= 0.05) across E0, E4, E9 x 3 seeds x 3 RTTs (27 cells); 17/27 MATCHED within cal cost tol <= 0.03 (costs 1.2504-2.7764, mean delta_sq_f1 = -0.000027) and 10/27 honestly marked OUT_OF_TOLERANCE_VAL.",
+      "evidence": [
+        "results/v15_r4_2/analysis/nontrivial_resource_matched.csv",
+        "results/v15_r4_2/policies/lambda_sweep_3seed.csv"
+      ],
+      "status": "RESOLVED"
+    },
+    {
+      "id": "H04",
+      "source": "docs/v15_r4_1/V15_FINAL_CLOSURE.md & final_decision.json",
+      "issue": "Reported E9 rescue/harm as 0.084/0.076 instead of exact T->TAV 3-seed means 0.090667/0.092000.",
+      "fix": "Issued V15_R4_2_CORRECTION_NOTICE.md and programmatically generated all transition, predictor, bootstrap, and policy summaries from verified CSV/NPZ artifacts.",
+      "evidence": [
+        "docs/v15_r4_2/V15_R4_2_CORRECTION_NOTICE.md",
+        "results/v15_r4_2/analysis/exact_t_to_tav_summary.json",
+        "results/v15_r4_2/predictors/transition_metrics.csv"
+      ],
+      "status": "RESOLVED"
+    },
+    {
+      "id": "H05",
+      "source": "scripts/v15_r4_1_research/verify.py",
+      "issue": "C03 checked only text/meta; C06/C09/C10/C11/C12/C15/C17 had shallow/self-reported checks.",
+      "fix": "Created standalone independent verifier checking all 4 file hashes per active split, local R4.1 checkpoints, primitive NPZ SQ-F1 recomputation, cal probability bootstrap recomputation, nontrivial cost>1.05 matching, unresolved defect rejection, and strict C01-C16 gating.",
+      "evidence": [
+        "scripts/v15_r4_2_research/verify.py",
+        "results/v15_r4_2/validation/acceptance_report.json"
+      ],
+      "status": "RESOLVED"
+    },
+    {
+      "id": "H06",
+      "source": "scripts/v15_r4_1_research/run.py::_execute_slice",
+      "issue": "Saved aggregated CSVs only; reported prediction disagreement instead of action/path disagreement; P4b used hardcoded probabilities.",
+      "fix": "Saved compressed lossless primitive shards (30/30 NPZ covering all 60,480 cells), separated action_path_disagreement_rate (0.002378) from prediction_disagreement_rate (0.000467), and fit P4b acquisition rate on val.",
+      "evidence": [
+        "results/v15_r4_2/policies/primitives/",
+        "results/v15_r4_2/policies/policy_factorial_full.csv",
+        "results/v15_r4_2/analysis/robustness_and_oracle.json"
+      ],
+      "status": "RESOLVED"
+    },
+    {
+      "id": "H07",
+      "source": "tests/test_v15r41_synthetic_and_verifier.py & .github/workflows/",
+      "issue": "Synthetic test fit toy Ridge manually rather than production gain/continuation fitter; no dedicated V15 CI workflow.",
+      "fix": "Tested production fit_per_transition_estimators + _execute_slice_r42 with strict P7 > P6 recovery on unseen synthetic tree data plus 4 adversarial mutation tests; added dedicated .github/workflows/v15-scientific-integrity-ci.yml.",
+      "evidence": [
+        "tests/test_v15r42_integrity_and_mutations.py",
+        ".github/workflows/v15-scientific-integrity-ci.yml",
+        "results/v15_r4_2/validation/synthetic_gate.json",
+        "results/v15_r4_2/validation/test_log.txt"
+      ],
+      "status": "RESOLVED"
+    }
   ]
 }

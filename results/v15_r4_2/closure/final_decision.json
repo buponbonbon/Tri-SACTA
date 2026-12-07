@@ -1,0 +1,28 @@
+{
+  "version": "V15_R4_2",
+  "run_id": "v15_r4_2_20261207T1044Z",
+  "supersedes": [
+    "955129846fc7620fb22fe1ccbb5759ff2a240e2b",
+    "e615d4675f4a626eebf8b11b24636748720f95c0"
+  ],
+  "execution_acceptance": "PASS",
+  "development_cycle": "CLOSED_PENDING_C17_REMOTE_VERIFICATION",
+  "freeze_label": "FREEZE_V15_LOCAL_PENDING_REMOTE_CI",
+  "scientific_disposition": "V15_COMPLETED_NO_ROBUST_ACQUISITION_BENEFIT_PREDICTOR_EFFECT_EXPLORATORY_ONLY",
+  "axes": {
+    "input_integrity": "VERIFIED_COMPLETE_ALL_4_FILES_5_SPLITS",
+    "historical_integrity": "LIMITED_HISTORICAL_VERIFICATION",
+    "protected_boundary": "VERIFIED_CLEAN_NO_PHASE2_OR_TEST_ACCESS",
+    "predictor_benefit": "EXPLORATORY_ONLY_E6_0.4886_E9_0.4863_VS_E0_0.4634",
+    "e9_t_to_tav_exact_3seed": {"rescue": 0.090667, "harm": 0.092, "net_delta_acc": -0.001333},
+    "e1_nested_oof": "VERIFIED_5x5_GROUPKFOLD_ALL_15_OUTER_FOLDS_ZERO_OVERLAP",
+    "learned_jov_nontrivial_matching": "NO_INCREMENTAL_GAIN_17_OF_27_MATCHED_MEAN_DELTA_-0.000027",
+    "action_vs_prediction_disagreement": {"action_path_disagreement": 0.002378, "prediction_disagreement": 0.000467},
+    "oracle_headroom": "P8_0.4896_VS_P6_0.4305_P7_0.4304",
+    "novelty": "OVERLAP_IDENTIFIED_GMU_DYNMM_A2MT_PCT_DEFER_8PLUS_TARGET_TO_V16",
+    "real_transport": "REAL_TRANSPORT_NOT_RUN",
+    "external_validation": "EXTERNAL_VALIDATION_PENDING"
+  },
+  "publication_readiness": "NOT_READY_DEVELOPMENT_CLOSURE_ONLY",
+  "next_version_required_for_closure": false
+}

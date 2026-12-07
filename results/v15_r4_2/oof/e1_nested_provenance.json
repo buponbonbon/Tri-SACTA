@@ -1,0 +1,161 @@
+{
+  "schema_version": "15.4.2",
+  "method": "True 5-outer x 5-inner nested GroupKFold E1_LateFusion_OOF",
+  "outer_folds": 5,
+  "inner_folds": 5,
+  "total_outer_fold_records": 15,
+  "all_zero_overlap": true,
+  "elapsed_s": 349.26,
+  "folds": [
+    {
+      "seed": 42,
+      "outer_fold": 0,
+      "train_n": 3211,
+      "held_out_n": 803,
+      "train_group_hash": "32239ea73f9aed5def5b9d274fdce21ca93b52fbaa4624dc7d754967804ae2af",
+      "held_out_group_hash": "0950ea1a0cd586a107f97e518ecaea10b60e6623d8bb11e2d1008c3817677e19",
+      "overlap_count": 0,
+      "stacker_tav_coef_norm": 4.2406720551065895
+    },
+    {
+      "seed": 42,
+      "outer_fold": 1,
+      "train_n": 3211,
+      "held_out_n": 803,
+      "train_group_hash": "13fa20c47931f468bca879437b7ece160e37729f997557c053a884ce38208ff3",
+      "held_out_group_hash": "e327c375410cf65b6ce0b65fa10feee19456e70d0ae3d65c93a04bd51b52bd05",
+      "overlap_count": 0,
+      "stacker_tav_coef_norm": 4.52803177506052
+    },
+    {
+      "seed": 42,
+      "outer_fold": 2,
+      "train_n": 3211,
+      "held_out_n": 803,
+      "train_group_hash": "3f3fb36c454942266590ec373b4ee77b25ab197695c8ba3caa7eb371cdeca1d6",
+      "held_out_group_hash": "07319b927ec9cbddf2096abebae996e806f1a338f3b10bcb214b10bd8a53e2ab",
+      "overlap_count": 0,
+      "stacker_tav_coef_norm": 4.396653080640604
+    },
+    {
+      "seed": 42,
+      "outer_fold": 3,
+      "train_n": 3211,
+      "held_out_n": 803,
+      "train_group_hash": "3ec314067d96e8ff6dc84458643349d252e558779c3d0a44726107a4c2be1f97",
+      "held_out_group_hash": "f49dc913506a400a89f64bc15989f9bc7cc78446a9a8a13c46c8b433bd75d99a",
+      "overlap_count": 0,
+      "stacker_tav_coef_norm": 4.397259063691672
+    },
+    {
+      "seed": 42,
+      "outer_fold": 4,
+      "train_n": 3212,
+      "held_out_n": 802,
+      "train_group_hash": "559bcb05251f3cb4ca453aa007270ae46a92016a83d01944a20bdf558e2c03e1",
+      "held_out_group_hash": "f4980464e52cd0f2ba5d6aab5c21928970e095ba6be6a29b5a94d5d88323fc01",
+      "overlap_count": 0,
+      "stacker_tav_coef_norm": 4.071605055504389
+    },
+    {
+      "seed": 100,
+      "outer_fold": 0,
+      "train_n": 3211,
+      "held_out_n": 803,
+      "train_group_hash": "32239ea73f9aed5def5b9d274fdce21ca93b52fbaa4624dc7d754967804ae2af",
+      "held_out_group_hash": "0950ea1a0cd586a107f97e518ecaea10b60e6623d8bb11e2d1008c3817677e19",
+      "overlap_count": 0,
+      "stacker_tav_coef_norm": 3.9074499894095323
+    },
+    {
+      "seed": 100,
+      "outer_fold": 1,
+      "train_n": 3211,
+      "held_out_n": 803,
+      "train_group_hash": "13fa20c47931f468bca879437b7ece160e37729f997557c053a884ce38208ff3",
+      "held_out_group_hash": "e327c375410cf65b6ce0b65fa10feee19456e70d0ae3d65c93a04bd51b52bd05",
+      "overlap_count": 0,
+      "stacker_tav_coef_norm": 4.783206735951876
+    },
+    {
+      "seed": 100,
+      "outer_fold": 2,
+      "train_n": 3211,
+      "held_out_n": 803,
+      "train_group_hash": "3f3fb36c454942266590ec373b4ee77b25ab197695c8ba3caa7eb371cdeca1d6",
+      "held_out_group_hash": "07319b927ec9cbddf2096abebae996e806f1a338f3b10bcb214b10bd8a53e2ab",
+      "overlap_count": 0,
+      "stacker_tav_coef_norm": 4.356820105883576
+    },
+    {
+      "seed": 100,
+      "outer_fold": 3,
+      "train_n": 3211,
+      "held_out_n": 803,
+      "train_group_hash": "3ec314067d96e8ff6dc84458643349d252e558779c3d0a44726107a4c2be1f97",
+      "held_out_group_hash": "f49dc913506a400a89f64bc15989f9bc7cc78446a9a8a13c46c8b433bd75d99a",
+      "overlap_count": 0,
+      "stacker_tav_coef_norm": 4.294621659118418
+    },
+    {
+      "seed": 100,
+      "outer_fold": 4,
+      "train_n": 3212,
+      "held_out_n": 802,
+      "train_group_hash": "559bcb05251f3cb4ca453aa007270ae46a92016a83d01944a20bdf558e2c03e1",
+      "held_out_group_hash": "f4980464e52cd0f2ba5d6aab5c21928970e095ba6be6a29b5a94d5d88323fc01",
+      "overlap_count": 0,
+      "stacker_tav_coef_norm": 3.9966975048766855
+    },
+    {
+      "seed": 2026,
+      "outer_fold": 0,
+      "train_n": 3211,
+      "held_out_n": 803,
+      "train_group_hash": "32239ea73f9aed5def5b9d274fdce21ca93b52fbaa4624dc7d754967804ae2af",
+      "held_out_group_hash": "0950ea1a0cd586a107f97e518ecaea10b60e6623d8bb11e2d1008c3817677e19",
+      "overlap_count": 0,
+      "stacker_tav_coef_norm": 4.326139122492624
+    },
+    {
+      "seed": 2026,
+      "outer_fold": 1,
+      "train_n": 3211,
+      "held_out_n": 803,
+      "train_group_hash": "13fa20c47931f468bca879437b7ece160e37729f997557c053a884ce38208ff3",
+      "held_out_group_hash": "e327c375410cf65b6ce0b65fa10feee19456e70d0ae3d65c93a04bd51b52bd05",
+      "overlap_count": 0,
+      "stacker_tav_coef_norm": 4.491694434142348
+    },
+    {
+      "seed": 2026,
+      "outer_fold": 2,
+      "train_n": 3211,
+      "held_out_n": 803,
+      "train_group_hash": "3f3fb36c454942266590ec373b4ee77b25ab197695c8ba3caa7eb371cdeca1d6",
+      "held_out_group_hash": "07319b927ec9cbddf2096abebae996e806f1a338f3b10bcb214b10bd8a53e2ab",
+      "overlap_count": 0,
+      "stacker_tav_coef_norm": 4.229837850151623
+    },
+    {
+      "seed": 2026,
+      "outer_fold": 3,
+      "train_n": 3211,
+      "held_out_n": 803,
+      "train_group_hash": "3ec314067d96e8ff6dc84458643349d252e558779c3d0a44726107a4c2be1f97",
+      "held_out_group_hash": "f49dc913506a400a89f64bc15989f9bc7cc78446a9a8a13c46c8b433bd75d99a",
+      "overlap_count": 0,
+      "stacker_tav_coef_norm": 4.51680264454023
+    },
+    {
+      "seed": 2026,
+      "outer_fold": 4,
+      "train_n": 3212,
+      "held_out_n": 802,
+      "train_group_hash": "559bcb05251f3cb4ca453aa007270ae46a92016a83d01944a20bdf558e2c03e1",
+      "held_out_group_hash": "f4980464e52cd0f2ba5d6aab5c21928970e095ba6be6a29b5a94d5d88323fc01",
+      "overlap_count": 0,
+      "stacker_tav_coef_norm": 4.110749222570766
+    }
+  ]
+}

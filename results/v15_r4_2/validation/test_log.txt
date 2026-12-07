@@ -1,0 +1,235 @@
+﻿test_10_hard_budget_not_exceeded (tests.test_v15r3_phase_a.TestDecisionEnvAndJOV) ... ok
+test_1_generous_budget_nonempty_jov (tests.test_v15r3_phase_a.TestDecisionEnvAndJOV) ... ok
+test_2_tight_deadline_eliminates_second_sequential (tests.test_v15r3_phase_a.TestDecisionEnvAndJOV) ... ok
+test_3_parallel_feasible_when_sequential_both_infeasible (tests.test_v15r3_phase_a.TestDecisionEnvAndJOV) ... ok
+test_4_continuation_zero_when_second_impossible (tests.test_v15r3_phase_a.TestDecisionEnvAndJOV) ... ok
+test_5_identical_observable_identical_decision (tests.test_v15r3_phase_a.TestDecisionEnvAndJOV) ... ok
+test_6_unavailable_modality_infeasible (tests.test_v15r3_phase_a.TestDecisionEnvAndJOV) ... ok
+test_7_already_incurred_prevents_action (tests.test_v15r3_phase_a.TestDecisionEnvAndJOV) ... ok
+test_8_invalid_action_recorded (tests.test_v15r3_phase_a.TestDecisionEnvAndJOV) ... ok
+test_9_elapsed_time_not_reset (tests.test_v15r3_phase_a.TestDecisionEnvAndJOV) ... ok
+test_duplicate_identity_fails (tests.test_v15r3_phase_a.TestFailClosedLoader) ... ok
+test_incomplete_metadata_fails (tests.test_v15r3_phase_a.TestFailClosedLoader) ... ok
+test_mismatched_hash_fails (tests.test_v15r3_phase_a.TestFailClosedLoader) ... ok
+test_missing_cache_fails (tests.test_v15r3_phase_a.TestFailClosedLoader) ... ok
+test_protected_group_fails (tests.test_v15r3_phase_a.TestFailClosedLoader) ... ok
+test_wrong_dimension_fails (tests.test_v15r3_phase_a.TestFailClosedLoader) ... ok
+test_blackout_empty (tests.test_v15r4_synthetic.TestFeasibilityR4) ... ok
+test_r2_gradient_equals_p_times_wce_gradient (tests.test_v15r4_synthetic.TestObjectiveGradients) ... ok
+test_nan_inf_unacquired_isolated (tests.test_v15r4_synthetic.TestPreEncoderIsolation) ... ok
+test_empty_run_dir_fails_strict (tests.test_v15r41_synthetic_and_verifier.TestAdversarialVerifierMutations) ... ok
+test_forged_empty_policy_csv_fails (tests.test_v15r41_synthetic_and_verifier.TestAdversarialVerifierMutations) ... ok
+test_blackout_sq_f1_zero (tests.test_v15r41_synthetic_and_verifier.TestStochasticTreeJOV) ... ok
+test_exact_and_learned_jov_beats_greedy (tests.test_v15r41_synthetic_and_verifier.TestStochasticTreeJOV) ... ok
+test_oracle_two_step_path (tests.test_v15r41_synthetic_and_verifier.TestStochasticTreeJOV) ... ok
+test_production_fitter_recovers_jov_over_greedy (tests.test_v15r42_integrity_and_mutations.TestProductionMechanismRecovery) ... ok
+test_empty_run_dir_fails (tests.test_v15r42_integrity_and_mutations.TestSemanticVerifierMutations) ... ok
+test_pending_defect_register_rejected (tests.test_v15r42_integrity_and_mutations.TestSemanticVerifierMutations) ... ok
+test_stale_e9_claim_rejected (tests.test_v15r42_integrity_and_mutations.TestSemanticVerifierMutations) ... ok
+test_trivial_cost1_matching_rejected (tests.test_v15r42_integrity_and_mutations.TestSemanticVerifierMutations) ... ok
+test_deadline_propagation_blocks_second_sequential_step (tests.test_v14_3_synthetic_env.TestV143SyntheticEnv) ... ok
+test_observation_isolation_has_no_labels_or_future_probs (tests.test_v14_3_synthetic_env.TestV143SyntheticEnv) ... ok
+test_unavailable_modality_excluded (tests.test_v14_3_synthetic_env.TestV143SyntheticEnv) ... ok
+test_monotonic_state_graph_and_unavailable_modality_blocking (tests.test_v14_1_formal_and_synthetic.TestV141FormalAndSynthetic) ... ok
+test_protected_split_allowlist_blocks_holdout_and_test (tests.test_v14_1_formal_and_synthetic.TestV141FormalAndSynthetic) ... ok
+test_rescue_harm_identity_and_bellman_and_counterexample (tests.test_v14_1_formal_and_synthetic.TestV141FormalAndSynthetic) ... ok
+test_sequential_vs_parallel_deadline_feasibility (tests.test_v14_1_formal_and_synthetic.TestV141FormalAndSynthetic) ... ok
+test_starting_state_fallback_when_text_missing (tests.test_v14_1_formal_and_synthetic.TestV141FormalAndSynthetic) ... ok
+test_corrected_vof_is_0_075 (tests.test_v14_2_formal_and_controls.TestV142FormalAndControls) ... ok
+test_generic_bellman_matches_exhaustive_enumeration (tests.test_v14_2_formal_and_controls.TestV142FormalAndControls) ... ok
+test_synthetic_positive_and_negative_controls (tests.test_v14_2_formal_and_controls.TestV142FormalAndControls) ... ok
+test_valid_v14_06_counterexample_satisfies_assumptions_and_falsifies (tests.test_v14_2_formal_and_controls.TestV142FormalAndControls) ... ok
+test_always_on_unrestricted_violation_reporting (tests.test_v13_2_evaluator_regression.TestV132EvaluatorRegression)
+AlwaysOnFusionPolicy flags budget_violated=True when cost_budget < 3.5. ... ok
+test_budget_admitted_max_subset_policy (tests.test_v13_2_evaluator_regression.TestV132EvaluatorRegression)
+BudgetAdmittedMaxSubsetPolicy picks best feasible subset under budget. ... ok
+test_cluster_bootstrap_cross_check_against_bruteforce_sklearn (tests.test_v13_2_evaluator_regression.TestV132EvaluatorRegression)
+Paired linear-sufficiency cluster bootstrap matches brute-force sklearn resampling on a small fixture. ... ok
+test_fast_macro_f1_parity_with_sklearn_and_rejections (tests.test_v13_2_evaluator_regression.TestV132EvaluatorRegression)
+compute_3class_macro_f1 with rejected predictions must match sklearn macro-F1 exactly. ... ok
+test_infeasible_initial_budget_returns_rejection (tests.test_v13_2_evaluator_regression.TestV132EvaluatorRegression)
+Budget below text cost (1.0) must reject with -1 and zero cost. ... ok
+test_infeasible_initial_deadline_returns_rejection (tests.test_v13_2_evaluator_regression.TestV132EvaluatorRegression)
+Deadline below text latency (1.0 ms) must reject with -1 and zero latency. ... ok
+test_masked_feature_access_trap (tests.test_v13_2_evaluator_regression.TestV132EvaluatorRegression)
+Attempting to forward pass an unavailable modality must throw MaskedFeatureAccessViolation. ... ok
+test_propagated_per_request_budget_enforcement (tests.test_v13_2_evaluator_regression.TestV132EvaluatorRegression)
+Router must stop at Stage 1 if cost_budget=1.0 even if confidence is low. ... ok
+test_total_blackout_returns_rejection (tests.test_v13_2_evaluator_regression.TestV132EvaluatorRegression)
+Zero available modalities must reject with -1 and zero cost. ... ok
+2026-12-07 18:09:30,519 [INFO] [AUDIO Provider] Listening on 127.0.0.1:8875 (10 samples loaded from 'val').
+2026-12-07 18:09:30,520 [INFO] [VISUAL Provider] Listening on 127.0.0.1:8876 (10 samples loaded from 'val').
+test_optimized_always_on_direct_tav_path (tests.test_v13_2_runtime_safety.TestV132RuntimeSafety)
+Always-on directly fetches Audio & Visual and executes ONE forward pass on TAV. ... ok
+test_optimized_static_ta_direct_path (tests.test_v13_2_runtime_safety.TestV132RuntimeSafety)
+Static TA directly fetches Audio and executes ONE forward pass on TA. ... ok
+test_strict_out_of_bounds_sample_id_rejection (tests.test_v13_2_runtime_safety.TestV132RuntimeSafety)
+Out-of-bounds sample_idx must be rejected and NOT modulo indexed to a valid sample. ... ok
+test_t03_truncated_oversize_nan_faults_fail_safely (tests.test_v13_2_runtime_safety.TestV132RuntimeSafety)
+T03: Truncated payload, oversized header, and NaN feature fail safely without crashing. ... ok
+test_t04_slow_provider_deadline_and_connection_refused (tests.test_v13_2_runtime_safety.TestV132RuntimeSafety)
+T04: Slow provider exceeds absolute monotonic deadline without timeout reset; refused port fails safely. ... ok
+test_t05_parallel_always_on_and_oneshot_escalation (tests.test_v13_2_runtime_safety.TestV132RuntimeSafety)
+T05: Parallel AlwaysOn acquires TAV in 1 pass; OneShot CR0.55 escalates directly to TAV. ... ok
+test_unimodal_text_zero_wire_bytes (tests.test_v13_2_runtime_safety.TestV132RuntimeSafety)
+Unimodal text must incur 0 network hops and 0 application protocol bytes. ... ok
+test_wrong_modality_rejection (tests.test_v13_2_runtime_safety.TestV132RuntimeSafety)
+Requesting 'visual' from audio server must be rejected with WRONG_MODALITY. ... ok
+2026-12-07 18:09:30,558 [INFO] [AUDIO Provider] Stopped. Served 4 queries (2,210 application bytes sent, 425 bytes recv).
+2026-12-07 18:09:30,559 [INFO] [VISUAL Provider] Stopped. Served 3 queries (720 application bytes sent, 129 bytes recv).
+test_e01_missing_trace_row_fails_g2 (tests.test_v13_2_verifier_adversarial.TestV132VerifierAdversarialComplete)
+Verification complete | Engineering=DO_NOT_MERGE | Scientific=BLOCKED_BEFORE_HOLDOUT | DevEffect=SUPPORTED | Novelty=OVERLAP_IDENTIFIED | Confirmatory=NOT_RUN
+2026-12-07 18:09:30,898 [INFO] Verification complete | Engineering=DO_NOT_MERGE | Scientific=BLOCKED_BEFORE_HOLDOUT | DevEffect=SUPPORTED | Novelty=OVERLAP_IDENTIFIED | Confirmatory=NOT_RUN
+E01: Deleting a single trace row violates exact expected grid in G2. ... ok
+test_e02_duplicate_key_fails_g2 (tests.test_v13_2_verifier_adversarial.TestV132VerifierAdversarialComplete)
+Verification complete | Engineering=DO_NOT_MERGE | Scientific=BLOCKED_BEFORE_HOLDOUT | DevEffect=SUPPORTED | Novelty=OVERLAP_IDENTIFIED | Confirmatory=NOT_RUN
+2026-12-07 18:09:31,277 [INFO] Verification complete | Engineering=DO_NOT_MERGE | Scientific=BLOCKED_BEFORE_HOLDOUT | DevEffect=SUPPORTED | Novelty=OVERLAP_IDENTIFIED | Confirmatory=NOT_RUN
+E02: Duplicate composite key replacing another sample fails G2 uniqueness. ... ok
+test_e03_unpaired_label_across_policies_fails_g2 (tests.test_v13_2_verifier_adversarial.TestV132VerifierAdversarialComplete)
+Verification complete | Engineering=DO_NOT_MERGE | Scientific=BLOCKED_BEFORE_HOLDOUT | DevEffect=SUPPORTED | Novelty=OVERLAP_IDENTIFIED | Confirmatory=NOT_RUN
+2026-12-07 18:09:31,621 [INFO] Verification complete | Engineering=DO_NOT_MERGE | Scientific=BLOCKED_BEFORE_HOLDOUT | DevEffect=SUPPORTED | Novelty=OVERLAP_IDENTIFIED | Confirmatory=NOT_RUN
+E03: Different true_label for baseline vs candidate on same sample fails pairing check. ... ok
+test_e04_nan_and_negative_cost_fail_domain (tests.test_v13_2_verifier_adversarial.TestV132VerifierAdversarialComplete)
+Verification complete | Engineering=DO_NOT_MERGE | Scientific=BLOCKED_BEFORE_HOLDOUT | DevEffect=SUPPORTED | Novelty=OVERLAP_IDENTIFIED | Confirmatory=NOT_RUN
+2026-12-07 18:09:31,969 [INFO] Verification complete | Engineering=DO_NOT_MERGE | Scientific=BLOCKED_BEFORE_HOLDOUT | DevEffect=SUPPORTED | Novelty=OVERLAP_IDENTIFIED | Confirmatory=NOT_RUN
+E04: Negative spent_cost or NaN metric fails G2 domain checks. ... ok
+test_e05_masked_modality_access_in_trace_fails_g2 (tests.test_v13_2_verifier_adversarial.TestV132VerifierAdversarialComplete)
+Verification complete | Engineering=DO_NOT_MERGE | Scientific=BLOCKED_BEFORE_HOLDOUT | DevEffect=SUPPORTED | Novelty=OVERLAP_IDENTIFIED | Confirmatory=NOT_RUN
+2026-12-07 18:09:32,331 [INFO] Verification complete | Engineering=DO_NOT_MERGE | Scientific=BLOCKED_BEFORE_HOLDOUT | DevEffect=SUPPORTED | Novelty=OVERLAP_IDENTIFIED | Confirmatory=NOT_RUN
+E05: Trace showing prediction using masked modality fails G2. ... ok
+test_e06_hardcoded_budget_35_in_stress_fails_g2 (tests.test_v13_2_verifier_adversarial.TestV132VerifierAdversarialComplete)
+Verification complete | Engineering=DO_NOT_MERGE | Scientific=BLOCKED_BEFORE_HOLDOUT | DevEffect=SUPPORTED | Novelty=OVERLAP_IDENTIFIED | Confirmatory=NOT_RUN
+2026-12-07 18:09:32,679 [INFO] Verification complete | Engineering=DO_NOT_MERGE | Scientific=BLOCKED_BEFORE_HOLDOUT | DevEffect=SUPPORTED | Novelty=OVERLAP_IDENTIFIED | Confirmatory=NOT_RUN
+E06: Forcing budget_limit=3.5 across all deadline stress requests fails G2. ... ok
+test_e07_altered_baseline_prediction_only_fails_g2 (tests.test_v13_2_verifier_adversarial.TestV132VerifierAdversarialComplete)
+Verification complete | Engineering=DO_NOT_MERGE | Scientific=BLOCKED_BEFORE_HOLDOUT | DevEffect=SUPPORTED | Novelty=OVERLAP_IDENTIFIED | Confirmatory=NOT_RUN
+2026-12-07 18:09:33,067 [INFO] Verification complete | Engineering=DO_NOT_MERGE | Scientific=BLOCKED_BEFORE_HOLDOUT | DevEffect=SUPPORTED | Novelty=OVERLAP_IDENTIFIED | Confirmatory=NOT_RUN
+E07: Altering Static_TA baseline trace prediction (candidate untouched) fails G2 all-policy check. ... ok
+test_e08_tampered_expected_grid_violating_manifest_fails_g2 (tests.test_v13_2_verifier_adversarial.TestV132VerifierAdversarialComplete)
+Verification complete | Engineering=DO_NOT_MERGE | Scientific=BLOCKED_BEFORE_HOLDOUT | DevEffect=SUPPORTED | Novelty=OVERLAP_IDENTIFIED | Confirmatory=NOT_RUN
+2026-12-07 18:09:33,433 [INFO] Verification complete | Engineering=DO_NOT_MERGE | Scientific=BLOCKED_BEFORE_HOLDOUT | DevEffect=SUPPORTED | Novelty=OVERLAP_IDENTIFIED | Confirmatory=NOT_RUN
+E08: Altering expected_grid.json to omit a workload fails cross-check against freeze_manifest. ... ok
+test_f01_empty_freeze_manifest_fails_g5 (tests.test_v13_2_verifier_adversarial.TestV132VerifierAdversarialComplete)
+Verification complete | Engineering=REVIEWABLE_DEVELOPMENT_PROTOTYPE | Scientific=BLOCKED_BEFORE_HOLDOUT | DevEffect=SUPPORTED | Novelty=OVERLAP_IDENTIFIED | Confirmatory=NOT_RUN
+2026-12-07 18:09:33,780 [INFO] Verification complete | Engineering=REVIEWABLE_DEVELOPMENT_PROTOTYPE | Scientific=BLOCKED_BEFORE_HOLDOUT | DevEffect=SUPPORTED | Novelty=OVERLAP_IDENTIFIED | Confirmatory=NOT_RUN
+F01: Empty {} valid JSON in freeze_manifest.json must FAIL G5. ... ok
+test_f02_modified_checkpoint_bytes_fails_g5 (tests.test_v13_2_verifier_adversarial.TestV132VerifierAdversarialComplete)
+Verification complete | Engineering=REVIEWABLE_DEVELOPMENT_PROTOTYPE | Scientific=BLOCKED_BEFORE_HOLDOUT | DevEffect=SUPPORTED | Novelty=OVERLAP_IDENTIFIED | Confirmatory=NOT_RUN
+2026-12-07 18:09:34,132 [INFO] Verification complete | Engineering=REVIEWABLE_DEVELOPMENT_PROTOTYPE | Scientific=BLOCKED_BEFORE_HOLDOUT | DevEffect=SUPPORTED | Novelty=OVERLAP_IDENTIFIED | Confirmatory=NOT_RUN
+F02: Modifying 1 byte inside one of 21 checkpoints fails G5 inventory check. ... ok
+test_f03_modified_code_after_freeze_fails_g5 (tests.test_v13_2_verifier_adversarial.TestV132VerifierAdversarialComplete)
+Verification complete | Engineering=REVIEWABLE_DEVELOPMENT_PROTOTYPE | Scientific=BLOCKED_BEFORE_HOLDOUT | DevEffect=SUPPORTED | Novelty=OVERLAP_IDENTIFIED | Confirmatory=NOT_RUN
+2026-12-07 18:09:34,512 [INFO] Verification complete | Engineering=REVIEWABLE_DEVELOPMENT_PROTOTYPE | Scientific=BLOCKED_BEFORE_HOLDOUT | DevEffect=SUPPORTED | Novelty=OVERLAP_IDENTIFIED | Confirmatory=NOT_RUN
+F03: Modifying tracked scientific source code after freeze fails G5. ... ok
+test_f04_recomputed_tampered_manifest_fails_pinned_digest (tests.test_v13_2_verifier_adversarial.TestV132VerifierAdversarialComplete)
+Verification complete | Engineering=REVIEWABLE_DEVELOPMENT_PROTOTYPE | Scientific=BLOCKED_BEFORE_HOLDOUT | DevEffect=SUPPORTED | Novelty=OVERLAP_IDENTIFIED | Confirmatory=NOT_RUN
+2026-12-07 18:09:34,856 [INFO] Verification complete | Engineering=REVIEWABLE_DEVELOPMENT_PROTOTYPE | Scientific=BLOCKED_BEFORE_HOLDOUT | DevEffect=SUPPORTED | Novelty=OVERLAP_IDENTIFIED | Confirmatory=NOT_RUN
+F04: Altering manifest and recomputing its own detached digest fails against pinned digest. ... ok
+test_f05_duplicate_eligible_id_fails_g1_and_g5 (tests.test_v13_2_verifier_adversarial.TestV132VerifierAdversarialComplete)
+Verification complete | Engineering=DO_NOT_MERGE | Scientific=BLOCKED_BEFORE_HOLDOUT | DevEffect=SUPPORTED | Novelty=OVERLAP_IDENTIFIED | Confirmatory=NOT_RUN
+2026-12-07 18:09:35,201 [INFO] Verification complete | Engineering=DO_NOT_MERGE | Scientific=BLOCKED_BEFORE_HOLDOUT | DevEffect=SUPPORTED | Novelty=OVERLAP_IDENTIFIED | Confirmatory=NOT_RUN
+F05: Duplicate canonical_id in eligible_holdout_manifest.json fails G1 & G5. ... ok
+test_f06_corrupt_raw_asset_fails_g1 (tests.test_v13_2_verifier_adversarial.TestV132VerifierAdversarialComplete)
+Verification complete | Engineering=DO_NOT_MERGE | Scientific=BLOCKED_BEFORE_HOLDOUT | DevEffect=SUPPORTED | Novelty=OVERLAP_IDENTIFIED | Confirmatory=NOT_RUN
+2026-12-07 18:09:35,538 [INFO] Verification complete | Engineering=DO_NOT_MERGE | Scientific=BLOCKED_BEFORE_HOLDOUT | DevEffect=SUPPORTED | Novelty=OVERLAP_IDENTIFIED | Confirmatory=NOT_RUN
+F06: Corrupted raw mosei.pkl bytes fail G1 SHA verification. ... ok
+test_f07_verified_speaker_proxy_claim_fails_g1 (tests.test_v13_2_verifier_adversarial.TestV132VerifierAdversarialComplete)
+Verification complete | Engineering=DO_NOT_MERGE | Scientific=BLOCKED_BEFORE_HOLDOUT | DevEffect=SUPPORTED | Novelty=OVERLAP_IDENTIFIED | Confirmatory=NOT_RUN
+2026-12-07 18:09:35,922 [INFO] Verification complete | Engineering=DO_NOT_MERGE | Scientific=BLOCKED_BEFORE_HOLDOUT | DevEffect=SUPPORTED | Novelty=OVERLAP_IDENTIFIED | Confirmatory=NOT_RUN
+F07: Treating video prefix as verified speaker identity fails G1. ... ok
+test_h01_phase2_runner_refuses_without_approval (tests.test_v13_2_verifier_adversarial.TestV132VerifierAdversarialComplete)
+H01: Phase II runner fails closed before loading encoder/models when no approval supplied. ... ok
+test_h02_phase2_runner_refuses_stale_digest_or_edited_code (tests.test_v13_2_verifier_adversarial.TestV132VerifierAdversarialComplete)
+H02: Stale manifest digest in approval record fails before holdout access. ... ok
+test_h03_unexpected_holdout_artifact_fails_g6 (tests.test_v13_2_verifier_adversarial.TestV132VerifierAdversarialComplete)
+Verification complete | Engineering=REVIEWABLE_DEVELOPMENT_PROTOTYPE | Scientific=BLOCKED_BEFORE_HOLDOUT | DevEffect=SUPPORTED | Novelty=OVERLAP_IDENTIFIED | Confirmatory=BOUNDARY_VIOLATION
+2026-12-07 18:09:36,709 [INFO] Verification complete | Engineering=REVIEWABLE_DEVELOPMENT_PROTOTYPE | Scientific=BLOCKED_BEFORE_HOLDOUT | DevEffect=SUPPORTED | Novelty=OVERLAP_IDENTIFIED | Confirmatory=BOUNDARY_VIOLATION
+H03: Presence of fresh holdout prediction file in Phase I causes G6 boundary FAIL. ... ok
+test_h04_legacy_workload_generator_guards_test_and_holdout (tests.test_v13_2_verifier_adversarial.TestV132VerifierAdversarialComplete)
+H04: Legacy workload generator rejects 'holdout' and default unapproved 'test' access. ... ok
+test_h05_phase1_reports_not_run_with_checked_evidence (tests.test_v13_2_verifier_adversarial.TestV132VerifierAdversarialComplete)
+Verification complete | Engineering=RELEASE_CANDIDATE_REVIEWABLE | Scientific=READY_FOR_HOLDOUT_REVIEW | DevEffect=SUPPORTED | Novelty=OVERLAP_IDENTIFIED | Confirmatory=NOT_RUN
+2026-12-07 18:09:37,253 [INFO] Verification complete | Engineering=RELEASE_CANDIDATE_REVIEWABLE | Scientific=READY_FOR_HOLDOUT_REVIEW | DevEffect=SUPPORTED | Novelty=OVERLAP_IDENTIFIED | Confirmatory=NOT_RUN
+H05: Valid Phase I without holdout results reports NOT_RUN, never CONFIRMED. ... ok
+test_positive_fixture_all_pass (tests.test_v13_2_verifier_adversarial.TestV132VerifierAdversarialComplete)
+Verification complete | Engineering=RELEASE_CANDIDATE_REVIEWABLE | Scientific=READY_FOR_HOLDOUT_REVIEW | DevEffect=SUPPORTED | Novelty=OVERLAP_IDENTIFIED | Confirmatory=NOT_RUN
+2026-12-07 18:09:37,585 [INFO] Verification complete | Engineering=RELEASE_CANDIDATE_REVIEWABLE | Scientific=READY_FOR_HOLDOUT_REVIEW | DevEffect=SUPPORTED | Novelty=OVERLAP_IDENTIFIED | Confirmatory=NOT_RUN
+Baseline positive synthetic fixture passes all Phase I gates cleanly. ... ok
+test_r01_inconsistent_docs_claiming_ready_when_gate_failed_fails_g7 (tests.test_v13_2_verifier_adversarial.TestV132VerifierAdversarialComplete)
+Verification complete | Engineering=DO_NOT_MERGE | Scientific=BLOCKED_BEFORE_HOLDOUT | DevEffect=SUPPORTED | Novelty=OVERLAP_IDENTIFIED | Confirmatory=NOT_RUN
+2026-12-07 18:09:37,977 [INFO] Verification complete | Engineering=DO_NOT_MERGE | Scientific=BLOCKED_BEFORE_HOLDOUT | DevEffect=SUPPORTED | Novelty=OVERLAP_IDENTIFIED | Confirmatory=NOT_RUN
+R01: If a gate failed while README.md still asserts READY_FOR_HOLDOUT_REVIEW, G7 fails. ... ok
+test_r02_failed_engineering_test_log_blocks_merge (tests.test_v13_2_verifier_adversarial.TestV132VerifierAdversarialComplete)
+Verification complete | Engineering=DO_NOT_MERGE | Scientific=BLOCKED_BEFORE_HOLDOUT | DevEffect=SUPPORTED | Novelty=OVERLAP_IDENTIFIED | Confirmatory=NOT_RUN
+2026-12-07 18:09:38,355 [INFO] Verification complete | Engineering=DO_NOT_MERGE | Scientific=BLOCKED_BEFORE_HOLDOUT | DevEffect=SUPPORTED | Novelty=OVERLAP_IDENTIFIED | Confirmatory=NOT_RUN
+R02: Nonzero test exit code or failed tests blocks G4 & engineering merge. ... ok
+test_r03_valid_negative_effect_passes_integrity_blocks_scientific_ready (tests.test_v13_2_verifier_adversarial.TestV132VerifierAdversarialComplete)
+Verification complete | Engineering=RELEASE_CANDIDATE_REVIEWABLE | Scientific=DEVELOPMENT_EFFECT_NOT_SUPPORTED | DevEffect=NOT_SUPPORTED | Novelty=OVERLAP_IDENTIFIED | Confirmatory=NOT_RUN
+2026-12-07 18:09:38,874 [INFO] Verification complete | Engineering=RELEASE_CANDIDATE_REVIEWABLE | Scientific=DEVELOPMENT_EFFECT_NOT_SUPPORTED | DevEffect=NOT_SUPPORTED | Novelty=OVERLAP_IDENTIFIED | Confirmatory=NOT_RUN
+R03: Valid negative scientific result passes engineering integrity while setting DEVELOPMENT_EFFECT_NOT_SUPPORTED. ... ok
+test_s01_static_ta_fails_noninferiority_fails_g3 (tests.test_v13_2_verifier_adversarial.TestV132VerifierAdversarialComplete)
+Verification complete | Engineering=RELEASE_CANDIDATE_REVIEWABLE | Scientific=DEVELOPMENT_EFFECT_NOT_SUPPORTED | DevEffect=NOT_SUPPORTED | Novelty=OVERLAP_IDENTIFIED | Confirmatory=NOT_RUN
+2026-12-07 18:09:39,371 [INFO] Verification complete | Engineering=RELEASE_CANDIDATE_REVIEWABLE | Scientific=DEVELOPMENT_EFFECT_NOT_SUPPORTED | DevEffect=NOT_SUPPORTED | Novelty=OVERLAP_IDENTIFIED | Confirmatory=NOT_RUN
+S01: AlwaysOn passes, Static_TA lower F1 CI < -0.010 -> G3 effect must FAIL cleanly. ... ok
+test_s02_static_ta_resource_below_15pct_fails_g3 (tests.test_v13_2_verifier_adversarial.TestV132VerifierAdversarialComplete)
+Verification complete | Engineering=RELEASE_CANDIDATE_REVIEWABLE | Scientific=DEVELOPMENT_EFFECT_NOT_SUPPORTED | DevEffect=NOT_SUPPORTED | Novelty=OVERLAP_IDENTIFIED | Confirmatory=NOT_RUN
+2026-12-07 18:09:39,835 [INFO] Verification complete | Engineering=RELEASE_CANDIDATE_REVIEWABLE | Scientific=DEVELOPMENT_EFFECT_NOT_SUPPORTED | DevEffect=NOT_SUPPORTED | Novelty=OVERLAP_IDENTIFIED | Confirmatory=NOT_RUN
+S02: AlwaysOn passes >=15% saving, Static_TA byte saving <15% -> G3 effect must FAIL. ... ok
+test_s03_tampered_ci_in_json_fails_recomputation (tests.test_v13_2_verifier_adversarial.TestV132VerifierAdversarialComplete)
+Verification complete | Engineering=REVIEWABLE_DEVELOPMENT_PROTOTYPE | Scientific=BLOCKED_BEFORE_HOLDOUT | DevEffect=BLOCKED | Novelty=OVERLAP_IDENTIFIED | Confirmatory=NOT_RUN
+2026-12-07 18:09:40,229 [INFO] Verification complete | Engineering=REVIEWABLE_DEVELOPMENT_PROTOTYPE | Scientific=BLOCKED_BEFORE_HOLDOUT | DevEffect=BLOCKED | Novelty=OVERLAP_IDENTIFIED | Confirmatory=NOT_RUN
+S03: Tampering bootstrap CI in JSON without changing raw CSV fails G3 recomputation. ... ok
+test_s04_misaligned_cluster_list_fails_g3 (tests.test_v13_2_verifier_adversarial.TestV132VerifierAdversarialComplete)
+Verification complete | Engineering=REVIEWABLE_DEVELOPMENT_PROTOTYPE | Scientific=BLOCKED_BEFORE_HOLDOUT | DevEffect=BLOCKED | Novelty=OVERLAP_IDENTIFIED | Confirmatory=NOT_RUN
+2026-12-07 18:09:40,524 [INFO] Verification complete | Engineering=REVIEWABLE_DEVELOPMENT_PROTOTYPE | Scientific=BLOCKED_BEFORE_HOLDOUT | DevEffect=BLOCKED | Novelty=OVERLAP_IDENTIFIED | Confirmatory=NOT_RUN
+S04: Removing a cluster ID from bootstrap cluster list fails G3 alignment check. ... ok
+test_s05_nominal_unit_in_primary_endpoint_fails_g3 (tests.test_v13_2_verifier_adversarial.TestV132VerifierAdversarialComplete)
+Verification complete | Engineering=REVIEWABLE_DEVELOPMENT_PROTOTYPE | Scientific=BLOCKED_BEFORE_HOLDOUT | DevEffect=BLOCKED | Novelty=OVERLAP_IDENTIFIED | Confirmatory=NOT_RUN
+2026-12-07 18:09:40,804 [INFO] Verification complete | Engineering=REVIEWABLE_DEVELOPMENT_PROTOTYPE | Scientific=BLOCKED_BEFORE_HOLDOUT | DevEffect=BLOCKED | Novelty=OVERLAP_IDENTIFIED | Confirmatory=NOT_RUN
+S05: Putting nominal_cost unit into primary_measured_endpoint fails protocol/units check. ... ok
+test_s06_guardrail_violation_fails_effect (tests.test_v13_2_verifier_adversarial.TestV132VerifierAdversarialComplete)
+Verification complete | Engineering=DO_NOT_MERGE | Scientific=BLOCKED_BEFORE_HOLDOUT | DevEffect=NOT_SUPPORTED | Novelty=OVERLAP_IDENTIFIED | Confirmatory=NOT_RUN
+2026-12-07 18:09:41,213 [INFO] Verification complete | Engineering=DO_NOT_MERGE | Scientific=BLOCKED_BEFORE_HOLDOUT | DevEffect=NOT_SUPPORTED | Novelty=OVERLAP_IDENTIFIED | Confirmatory=NOT_RUN
+S06: Useful on-time rate below 0.95 or budget violation > 0 fails G3 effect / G4. ... ok
+test_t01_tampered_systems_json_vs_csv_fails_g4 (tests.test_v13_2_verifier_adversarial.TestV132VerifierAdversarialComplete)
+Verification complete | Engineering=DO_NOT_MERGE | Scientific=BLOCKED_BEFORE_HOLDOUT | DevEffect=SUPPORTED | Novelty=OVERLAP_IDENTIFIED | Confirmatory=NOT_RUN
+2026-12-07 18:09:41,593 [INFO] Verification complete | Engineering=DO_NOT_MERGE | Scientific=BLOCKED_BEFORE_HOLDOUT | DevEffect=SUPPORTED | Novelty=OVERLAP_IDENTIFIED | Confirmatory=NOT_RUN
+T01: Altering JSON bytes/p95 while leaving CSV unchanged fails G4 recomputation. ... ok
+test_t02_dropped_csv_rows_fails_g4 (tests.test_v13_2_verifier_adversarial.TestV132VerifierAdversarialComplete)
+Verification complete | Engineering=DO_NOT_MERGE | Scientific=BLOCKED_BEFORE_HOLDOUT | DevEffect=SUPPORTED | Novelty=OVERLAP_IDENTIFIED | Confirmatory=NOT_RUN
+2026-12-07 18:09:41,966 [INFO] Verification complete | Engineering=DO_NOT_MERGE | Scientific=BLOCKED_BEFORE_HOLDOUT | DevEffect=SUPPORTED | Novelty=OVERLAP_IDENTIFIED | Confirmatory=NOT_RUN
+T02: Removing a timeout row from distributed_benchmark.csv fails G4 completeness check. ... ok
+test_t05_t06_missing_parallel_or_oneshot_baseline_fails_g4 (tests.test_v13_2_verifier_adversarial.TestV132VerifierAdversarialComplete)
+Verification complete | Engineering=DO_NOT_MERGE | Scientific=BLOCKED_BEFORE_HOLDOUT | DevEffect=BLOCKED | Novelty=OVERLAP_IDENTIFIED | Confirmatory=NOT_RUN
+2026-12-07 18:09:42,341 [INFO] Verification complete | Engineering=DO_NOT_MERGE | Scientific=BLOCKED_BEFORE_HOLDOUT | DevEffect=BLOCKED | Novelty=OVERLAP_IDENTIFIED | Confirmatory=NOT_RUN
+T05/T06: Missing AlwaysOn_Direct_Parallel or OneShot_ConfidenceRouting_0.55 fails G4. ... ok
+test_frozen_encoder_pinning_refuses_mismatch_and_missing (tests.test_v13_2_phase2_pipeline.TestV132Phase2PipelineAndPinning) ... ok
+test_frozen_encoder_pinning_verifies_asset_hashes (tests.test_v13_2_phase2_pipeline.TestV132Phase2PipelineAndPinning) ... ok
+test_ledger_recording_and_repeated_execution_prevention (tests.test_v13_2_phase2_pipeline.TestV132Phase2PipelineAndPinning) ... ok
+2026-12-07 18:09:42,768 [INFO] [AUDIO Provider] Listening on 127.0.0.1:58390 (12 samples loaded from 'val').
+2026-12-07 18:09:42,769 [INFO] [VISUAL Provider] Listening on 127.0.0.1:58391 (12 samples loaded from 'val').
+2026-12-07 18:09:43,392 [INFO] [AUDIO Provider] Stopped. Served 295 queries (116,578 application bytes sent, 12,443 bytes recv).
+2026-12-07 18:09:43,393 [INFO] [VISUAL Provider] Stopped. Served 264 queries (63,407 application bytes sent, 11,399 bytes recv).
+test_synthetic_end_to_end_phase2_pipeline (tests.test_v13_2_phase2_pipeline.TestV132Phase2PipelineAndPinning) ... ok
+test_crlf_lf_git_blob_match (tests.test_phase3_audit_integrity.TestPhase3AuditIntegrity) ... C:\Users\ASUS\Desktop\Tri-SACTA\scripts\publication_audit\verify_phase2_integrity.py:36: ResourceWarning: unclosed file <_io.BufferedReader name='C:\\Users\\ASUS\\Desktop\\Tri-SACTA\\results\\v13_2\\confirmatory\\distributed_benchmark.csv'>
+  raw = open(path, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_deadline_cancellation_caps_sleep (tests.test_phase3_network_emulation.TestPhase3NetworkEmulation) ... ok
+test_serialization_delay_units (tests.test_phase3_network_emulation.TestPhase3NetworkEmulation) ... ok
+2026-12-07 18:09:43,925 [INFO] [AUDIO Provider] Listening on 127.0.0.1:58405 (4 samples loaded from 'val').
+2026-12-07 18:09:43,926 [INFO] [VISUAL Provider] Listening on 127.0.0.1:58406 (4 samples loaded from 'val').
+test_d1_zero_injection_equivalence (tests.test_phase3_rectified_transport.TestPhase3RectifiedTransport) ... ok
+test_d2_delay_affects_subsequent_routing_decision (tests.test_phase3_rectified_transport.TestPhase3RectifiedTransport) ... ok
+test_d4_parallel_overlap_under_delay (tests.test_phase3_rectified_transport.TestPhase3RectifiedTransport) ... ok
+test_d5_deadline_exhausted_timeout (tests.test_phase3_rectified_transport.TestPhase3RectifiedTransport) ... ok
+test_event_based_critical_path_rounds_for_oneshot (tests.test_phase3_rectified_transport.TestPhase3RectifiedTransport) ... ok
+2026-12-07 18:09:44,254 [INFO] [AUDIO Provider] Stopped. Served 5 queries (1,975 application bytes sent, 210 bytes recv).
+2026-12-07 18:09:44,254 [INFO] [VISUAL Provider] Stopped. Served 3 queries (720 application bytes sent, 129 bytes recv).
+System.Management.Automation.RemoteException
+----------------------------------------------------------------------
+Ran 103 tests in 18.443s
+System.Management.Automation.RemoteException
+OK
+
+EXIT_CODE=0
