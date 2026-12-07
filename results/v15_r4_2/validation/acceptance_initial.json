@@ -1,0 +1,39 @@
+{
+  "schema_version": "15.4.2",
+  "run_dir": "results/v15_r4_2",
+  "execution_acceptance": "INCOMPLETE",
+  "incomplete_mandatory_c01_c16": [
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C08",
+    "C09",
+    "C10",
+    "C11",
+    "C12",
+    "C13",
+    "C15",
+    "C16"
+  ],
+  "criteria": {
+    "C01": "VERIFIED_COMPLETE",
+    "C02": "LIMITED_HISTORICAL_VERIFICATION",
+    "C03": "VERIFIED_COMPLETE",
+    "C04": "NOT_RUN",
+    "C05": "NOT_RUN",
+    "C06": "NOT_RUN",
+    "C07": "NOT_RUN",
+    "C08": "NOT_RUN",
+    "C09": "NOT_RUN",
+    "C10": "NOT_RUN",
+    "C11": "NOT_RUN",
+    "C12": "NOT_RUN",
+    "C13": "NOT_RUN",
+    "C14": "VERIFIED_COMPLETE",
+    "C15": "NOT_RUN",
+    "C16": "NOT_RUN",
+    "C17": "NOT_RUN"
+  },
+  "errors": {}
+}
