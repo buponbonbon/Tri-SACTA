@@ -1,13 +1,16 @@
 {
   "version": "V15_R4_2",
   "run_id": "v15_r4_2_20261207T1044Z",
+  "evidence_commit_sha": "2e24b41ab5c5a086872efb4883107f06875a1cfa",
   "supersedes": [
     "955129846fc7620fb22fe1ccbb5759ff2a240e2b",
     "e615d4675f4a626eebf8b11b24636748720f95c0"
   ],
   "execution_acceptance": "PASS",
-  "development_cycle": "CLOSED_PENDING_C17_REMOTE_VERIFICATION",
-  "freeze_label": "FREEZE_V15_LOCAL_PENDING_REMOTE_CI",
+  "local_gates_c01_c16": "VERIFIED_COMPLETE_WITH_C02_LIMITED_HISTORICAL",
+  "c17_remote_verification": "BLOCKED_NONINTERACTIVE_CREDENTIAL_PROMPT",
+  "development_cycle": "CLOSED_LOCAL_PENDING_C17_REMOTE_PUSH",
+  "freeze_label": "FREEZE_V15_LOCAL_PENDING_REMOTE_PUSH_ONLY",
   "scientific_disposition": "V15_COMPLETED_NO_ROBUST_ACQUISITION_BENEFIT_PREDICTOR_EFFECT_EXPLORATORY_ONLY",
   "axes": {
     "input_integrity": "VERIFIED_COMPLETE_ALL_4_FILES_5_SPLITS",
