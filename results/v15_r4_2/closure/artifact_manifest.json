@@ -1,7 +1,7 @@
 {
   "schema_version": "15.4.2",
-  "total_files": 65,
-  "total_bytes": 15666386,
+  "total_files": 66,
+  "total_bytes": 15666858,
   "artifacts": [
     {
       "path": ".github/workflows/v15-scientific-integrity-ci.yml",
@@ -15,8 +15,8 @@
     },
     {
       "path": "docs/v15_r4_2/BLOCKERS.md",
-      "bytes": 1939,
-      "sha256": "7f66a950d935821571a7d685a3bfce44d3c3ff147fd97779b047eeec019de4f2"
+      "bytes": 1005,
+      "sha256": "235d908a72ee2f96f2fd9aaebe6d201b0cf82a92f5310acb19f3834d768d92f8"
     },
     {
       "path": "docs/v15_r4_2/V15_CLAIM_EVIDENCE_MATRIX.md",
@@ -75,8 +75,13 @@
     },
     {
       "path": "results/v15_r4_2/closure/final_decision.json",
-      "bytes": 1713,
-      "sha256": "f65ae57e20898f54ce253e5e68184551c7300283be0863739b8046015c0f23a7"
+      "bytes": 1702,
+      "sha256": "c50dabd41b332bb35ece5c1510d32d6defce7b196c2fd64c86fec10fa29d2bfa"
+    },
+    {
+      "path": "results/v15_r4_2/closure/remote_receipt.json",
+      "bytes": 1417,
+      "sha256": "ac89e344cfc63a940549f986c796519752b718914aba78f469a409f2c4fe1215"
     },
     {
       "path": "results/v15_r4_2/oof/e1_nested_provenance.json",
