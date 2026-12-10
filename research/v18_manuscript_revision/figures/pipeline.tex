@@ -1,0 +1,105 @@
+\begin{tikzpicture}[
+  x=1cm,y=1cm,font=\small\sffamily,text=Ink,
+  heading/.style={font=\small\sffamily\bfseries,inner sep=0pt},
+  source/.style={draw=Ocean!80!Ink,fill=white,line width=.65pt,
+    rounded corners=1.6pt,minimum width=17.5mm,minimum height=7.6mm,inner sep=1.5pt},
+  wire/.style={draw=Muted,line width=.66pt,line join=round,line cap=round},
+  arrow/.style={-{Latex[length=1.85mm,width=1.28mm]}},
+  cell/.style={wire,draw=Ocean,arrow},
+  score/.style={wire,draw=Teal,arrow},
+  crossing score/.style={score,preaction={draw=white,solid,-,line width=2.25pt}},
+  output/.style={rounded corners=1.6pt,draw=Grid,inner sep=2pt,
+    align=center,minimum width=19mm,minimum height=7.7mm}
+]
+
+% The labels identify stages of one left-to-right graph.
+\node[heading] at (1.06,4.45) {Grouped logs};
+\node[heading] at (5.48,4.45) {Betting bands};
+\node[heading] at (9.23,4.45) {Joint-law region};
+\node[heading] at (14.77,4.45) {Decision};
+
+% Small offset outlines denote sets of group histograms.
+\foreach \y in {3.52,2.38,1.24} {
+  \draw[rounded corners=1.6pt,fill=Sky,draw=Ocean!35,line width=.52pt]
+    (.29,\y-.30) rectangle (2.04,\y+.46);
+}
+\node[source] (logA) at (1.06,3.52) {\((Y,A)\)};
+\node[source] (logP) at (1.06,2.38) {\((Y,A,V)\)};
+\node[source] (logV) at (1.06,1.24) {\((Y,V)\)};
+\coordinate (splitA) at (2.29,3.52);
+\coordinate (splitP) at (2.29,2.38);
+\coordinate (splitV) at (2.29,1.24);
+\draw[wire] (logA.east) -- (splitA);
+\draw[wire] (logP.east) -- (splitP);
+\draw[wire] (logV.east) -- (splitV);
+
+% Upper channel: per-cell bounds. Lower channel: the blocked score bounds.
+\draw[fill=Sky,draw=Ocean,line width=.78pt,line join=round]
+  (4.32,3.46) -- (4.67,3.01) -- (6.17,3.01) -- (6.52,3.46)
+  -- (6.17,3.91) -- (4.67,3.91) -- cycle;
+\node[font=\small\sffamily\bfseries,text=Ocean!75!Ink] at (5.42,3.46) {Cells};
+
+\draw[fill=Seafoam,draw=Teal,line width=.78pt,line join=round]
+  (4.32,1.11) -- (4.32,1.57) -- (4.57,1.79) -- (6.27,1.79)
+  -- (6.52,1.57) -- (6.52,1.11) -- (6.27,.89) -- (4.57,.89) -- cycle;
+\node[font=\small\sffamily\bfseries,text=Teal!73!Ink] at (5.42,1.34) {\(\sum\) Scores};
+
+% Three branches enter each operator at separate ports. A white stroke
+% under each score link makes crossings with the cell links unambiguous.
+\draw[cell] (splitA) .. controls (3.06,3.52) and (3.71,3.67) .. (4.48,3.67);
+\draw[cell] (splitP) .. controls (3.25,2.38) and (3.57,3.46) .. (4.32,3.46);
+\draw[cell] (splitV) .. controls (3.31,1.24) and (3.49,3.25) .. (4.48,3.25);
+\draw[crossing score] (splitA) .. controls (3.04,3.52) and (3.50,1.53) .. (4.32,1.53);
+\draw[crossing score] (splitP) .. controls (3.12,2.38) and (3.58,1.34) .. (4.32,1.34);
+\draw[crossing score] (splitV) .. controls (3.14,1.24) and (3.63,1.15) .. (4.32,1.15);
+\foreach \point in {splitA,splitP,splitV} {
+  \fill[Ink] (\point) circle[radius=1.12pt];
+}
+
+% The region icon depicts intersection schematically, rather than data.
+\draw[fill=Mist,draw=Ink,line width=.8pt,line join=round]
+  (7.91,1.77) -- (8.24,1.41) -- (10.16,1.41) -- (10.49,1.77)
+  -- (10.49,2.99) -- (10.16,3.35) -- (8.24,3.35) -- (7.91,2.99) -- cycle;
+\path[fill=Sky]
+  (8.25,2.69) -- (8.73,3.08) -- (9.93,2.94) --
+  (10.08,2.30) -- (8.95,1.89) -- (8.35,2.09) -- cycle;
+\path[fill=Seafoam]
+  (8.61,2.40) -- (9.13,2.84) -- (10.14,2.64) --
+  (10.06,1.96) -- (9.62,1.68) -- (8.70,1.95) -- cycle;
+\begin{scope}
+  \clip (8.25,2.69) -- (8.73,3.08) -- (9.93,2.94) --
+    (10.08,2.30) -- (8.95,1.89) -- (8.35,2.09) -- cycle;
+  \fill[Teal!22]
+    (8.61,2.40) -- (9.13,2.84) -- (10.14,2.64) --
+    (10.06,1.96) -- (9.62,1.68) -- (8.70,1.95) -- cycle;
+\end{scope}
+\draw[Ocean,line width=.64pt,line join=round]
+  (8.25,2.69) -- (8.73,3.08) -- (9.93,2.94) --
+  (10.08,2.30) -- (8.95,1.89) -- (8.35,2.09) -- cycle;
+\draw[Teal,densely dashed,line width=.64pt,line join=round]
+  (8.61,2.40) -- (9.13,2.84) -- (10.14,2.64) --
+  (10.06,1.96) -- (9.62,1.68) -- (8.70,1.95) -- cycle;
+\node[font=\normalsize] at (9.34,2.41) {\(\Q_t\)};
+\draw[cell,rounded corners=4pt] (6.52,3.46) -- (7.02,3.46) -- (7.66,2.82) -- (7.91,2.82);
+\draw[score,rounded corners=4pt] (6.52,1.34) -- (7.02,1.34) -- (7.66,1.94) -- (7.91,1.94);
+
+% A small hexagon represents the linear programs used for the rule.
+\draw[fill=Ink,draw=Ink,line width=.74pt,line join=round]
+  (10.92,2.38) -- (11.15,2.02) -- (11.78,2.02) -- (12.01,2.38)
+  -- (11.78,2.74) -- (11.15,2.74) -- cycle;
+\node[font=\small\sffamily\bfseries,text=white] at (11.46,2.38) {LP};
+\draw[wire,arrow] (10.49,2.38) -- (10.92,2.38);
+\coordinate (rule) at (13.07,2.38);
+\draw[wire] (12.01,2.38) -- (rule);
+\node[font=\scriptsize,anchor=south,inner sep=1.3pt] at (12.56,2.43) {\(L,U,R\)};
+
+\node[output,fill=Sky] (retain) at (14.77,3.52)
+  {\textbf{Retain}\\[-1pt]\scriptsize \(U<\delta\)};
+\node[output,fill=Mist] (abstain) at (14.77,2.38) {\textbf{Abstain}};
+\node[output,fill=Seafoam] (switch) at (14.77,1.24)
+  {\textbf{Switch}\\[-1pt]\scriptsize \(R>\delta\)};
+\draw[cell] (rule) -- (13.45,3.31) -- (retain.west);
+\draw[wire,arrow] (rule) -- (abstain.west);
+\draw[score] (rule) -- (13.45,1.45) -- (switch.west);
+\fill[Ink] (rule) circle[radius=1.22pt];
+\end{tikzpicture}

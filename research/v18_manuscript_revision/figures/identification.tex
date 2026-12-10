@@ -1,0 +1,25 @@
+\begin{tikzpicture}
+\begin{groupplot}[paperaxis,group style={group size=2 by 1,horizontal sep=1.65cm},
+ width=.465\linewidth,height=4.38cm,
+ xmin=-.207,xmax=.007,xtick={-.2,-.1,0},xlabel={Overlap difference \(d\)},ymajorgrids]
+\nextgroupplot[title={Frozen catalog optima},
+  ylabel={Utility},ymin=.475,ymax=.625,ytick={.50,.55,.60},
+  legend pos=north west]
+\addplot[Ocean,densely dashed,mark=none] coordinates {(-.2,.50) (-.06,.50) (0,.56)};
+\addlegendentry{Best fixed}
+\addplot[Teal,mark=none] coordinates {(-.2,.50) (-.108,.50) (0,.608)};
+\addlegendentry{Best in adaptive class}
+\nextgroupplot[title={Gain and guaranteed margin},
+  ylabel={Utility difference},ymin=-.040,ymax=.064,ytick={-.03,0,.03,.06},
+  scaled y ticks=false,yticklabel style={/pgf/number format/fixed},
+  legend pos=north west,legend style={font=\tiny}]
+\addplot[Teal,mark=none] coordinates {(-.2,0) (-.108,0) (-.06,.048) (0,.048)};
+\addlegendentry{\(G(p)\)}
+\addplot[Ochre,dashdotted,mark=none] coordinates {(-.2,-.0276) (-.06,.0144) (0,-.0276)};
+\addlegendentry{One fixed mixture}
+\addplot[only marks,mark=*,Teal] coordinates {(0,.048)};
+\addplot[only marks,mark=square*,Ochre] coordinates {(-.2,-.0276) (0,-.0276)};
+\node[font=\tiny,anchor=south east,text=Teal] at (axis cs:0,.048) {\(U\)};
+\node[font=\tiny,anchor=south east,text=Ochre] at (axis cs:0,-.0276) {\(R\)};
+\end{groupplot}
+\end{tikzpicture}

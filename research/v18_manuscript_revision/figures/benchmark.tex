@@ -1,0 +1,44 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,text=Ink]
+\node[anchor=west,font=\small\bfseries,inner sep=0pt] at (.02,4.03)
+  {(a)\enspace Width reduction by look (\%)};
+\node[anchor=west,font=\small\bfseries,inner sep=0pt] at (8.76,4.03)
+  {(b)\enspace Final estimate and 95\% interval};
+\draw[Grid,line width=.7pt] (8.47,.39) -- (8.47,3.56);
+
+\node[anchor=west,font=\scriptsize\bfseries,text=Muted,inner sep=0pt] at (.02,3.35)
+  {Comparator};
+\foreach \xc/\checkpoint in {3.81/32,5.08/128,6.35/512,7.62/{1,024}} {
+  \node[font=\scriptsize\bfseries,text=Muted] at (\xc,3.35) {\checkpoint};
+}
+
+\newcommand{\widthrow}[6]{%
+  \pgfmathsetmacro{\rowy}{3.50-.80*#1}%
+  \node[anchor=west,font=\scriptsize,inner sep=0pt] at (.02,\rowy) {#2};%
+  \foreach \xc/\value in {3.81/#3,5.08/#4,6.35/#5,7.62/#6} {%
+    \ifdim\value pt<0pt
+      \def\widthfill{Sand}\def\widthtext{Ochre!82!Ink}%
+    \else
+      \def\widthfill{Seafoam}\def\widthtext{Teal!83!Ink}%
+    \fi
+    \node[rounded corners=1.6pt,fill=\widthfill,text=\widthtext,
+      minimum width=10.6mm,minimum height=6.1mm,inner sep=0pt,font=\scriptsize\bfseries]
+      at (\xc,\rowy) {\value};%
+  }%
+}
+\input{generated/simulation-grid}
+\node[anchor=west,font=\scriptsize,text=Muted,inner sep=0pt] at (.02,.39)
+  {Positive values favor blocked scores.};
+
+\begin{axis}[paperaxis,at={(8.86cm,.66cm)},anchor=south west,scale only axis,
+  width=6.5cm,height=2.48cm,xmin=7.4,xmax=14.55,ymin=.45,ymax=3.55,
+  y dir=reverse,axis x line*=bottom,axis y line=none,ytick=\empty,
+  xtick={8,10,12,14},xticklabels={8,10,12,14},xmajorgrids,
+  xlabel={Final mean reduction (\%)},label style={font=\scriptsize,text=Ink},
+  xlabel style={yshift=2pt}]
+\draw[Ochre,densely dashed,line width=.75pt] (axis cs:10,.45) -- (axis cs:10,3.55);
+\addplot[only marks,mark=*,mark size=2.25pt,Teal,error bars/.cd,x dir=both,x explicit]
+  table[x=estimate,y=row,x error minus=left,x error plus=right]{generated/simulation-errors.tsv};
+\end{axis}
+\node[anchor=center,font=\scriptsize,text=Ochre,inner sep=0pt] at (11.22,3.35)
+  {10\% criterion};
+\end{tikzpicture}

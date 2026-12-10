@@ -1,0 +1,286 @@
+\documentclass[11pt]{article}
+\input{style}
+\hypersetup{pdftitle={When Does Adaptive Sensing Pay?},
+  pdfauthor={Anonymous manuscript},
+  pdfsubject={Anytime certificates for acquisition from partially paired group logs}}
+\title{\bfseries When Does Adaptive Sensing Pay?}
+\author{Anonymous manuscript}
+\date{8 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+The same marginal sensor logs can be consistent with a worthwhile adaptive policy or with zero gain. We derive sharp bounds on the cost-adjusted advantage of adaptive acquisition over the best fixed schedule and compute the gain that one deployable policy can guarantee. A blocked score combines paired residuals with controls from separately logged groups. Its exact conditional mean enables an anytime-valid decision rule that can retain, switch, or abstain. Across 108 matched simulations, blocked scores narrowed final gain intervals by 11.58\% against cell-wise betting and 11.35\% against cell-wise betting with running intersection. No method issued a wrong decision. The reduction against direct paired-score betting was 9.95\%, just below the prespecified 10\% criterion. Finite-cohort audits on four datasets show how pairing order affects interval width and the number of records needed for a decision. On held-out CH-SIMS and WISDM cohorts the best adaptive and fixed schedules in the catalog tied under complete pairing. A grouped acquisition-conditioned oracle showed no clear utility advantage on WISDM, and population certificates abstained on both cohorts.
+\end{abstract}
+\noindent\textbf{Keywords}\quad Active feature acquisition, partial identification, confidence sequences, grouped data, sensor fusion
+
+\section{Introduction}
+An acquisition policy can consult a second sensor when the expected benefit exceeds its cost. Training such policies and evaluating them from complete records are established active feature acquisition problems \citep{aronsson2026survey,schutz2026afabench}. In practice, separately collected labeled logs may describe each sensor with just a small archive that records both sensors together. The unknown dependence can determine whether adaptation pays and which schedule is worth deploying.
+
+We give sharp bounds on the gain achievable under compatible joint laws and a guarantee for one policy selected before deployment. To estimate these bounds from grouped data, we combine cell bands with blocked scores that use a paired residual and two marginal controls. Figure~\ref{fig:pipeline} traces the three log streams through the two families of betting bands to the decision. We test precision and coverage in known-law simulations, measure what selective pairing resolves in retrospective cohorts, and evaluate the statistical certificates on held-out audiovisual and wearable-sensing groups.
+
+\begin{figure}[!t]
+\centering
+\input{figures/pipeline}
+\caption{From grouped logs to an acquisition decision. Cell and blocked-score bands supply two sets of constraints. Their running intersection \(\Q_t\) is shown schematically. Linear programs give the gain range \([L,U]\) and the guaranteed margin \(R\). The rule abstains when neither threshold is met or the region is empty.}
+\label{fig:pipeline}
+\end{figure}
+
+\section{Related work}
+\paragraph{Policy construction and benchmarking.}
+The POMDP taxonomy of \citet{aronsson2026survey} and the KDD 2026 AFABench benchmark \citep{schutz2026afabench} organize methods that learn or plan acquisition policies. Acquisition-conditioned oracles estimate conditional risk for feature subsets \citep{valancius2024aco}. Stochastic encodings learn to represent the partially observed state \citep{norcliffe2025stochastic}. Recent preprints address oracle-teacher distillation \citep{meng2026teacher}, amortized Bellman planning from retrospective data \citep{wang2026bellman}, and learning with incomplete training data \citep{rezvan2026incomplete}. Other methods select and fuse modalities sequentially \citep{mohapatra2026semarc} or allocate additional measurements among individuals in a cohort \citep{rheude2026cohort}. We evaluate a frozen catalog from incomplete logs and use the two-group approximate acquisition-conditioned oracle (AACO) as a predictive comparator on WISDM.
+
+\paragraph{Statistical guarantees.}
+Lagrangian analysis studies the optimum as acquisition cost varies \citep{bingham2026lagrangian}. Pattern-conditional calibration controls prediction risk under patterns chosen by an acquisition policy \citep{baghi2026conditional}. Our target is the cost-adjusted gain over the best fixed schedule when the joint law is only partially observed. Sharp coupling bounds use ideas from data combination \citep{kallus}. Confidence sequences support time-uniform inference \citep{howard2021,betting}, and prediction-powered inference uses auxiliary predictions to improve precision \citep{angelopoulos2023ppi,kilian2025anytime}. Our score uses group-level marginal controls with an exact conditional-mean identity and known bounds, so its confidence constraints can be imposed on the same feasible law as the cell bands.
+
+\section{Decision certificates}
+Let \(p\) be the probability table for outcome \(Y\) and discrete signals \(A,V\). For each deterministic schedule \(d\in\D\), the vector \(u_d\) gives the utility of its prediction, defined as accuracy less sensor costs. A terminal predictor may use only acquired values. The fixed class \(\F\subseteq\D\) determines acquisition order and count before observing either signal. For a nonempty joint-law polytope \(\Q\), define
+\begin{equation}
+G(p)=\max_{d\in\D}u_d^\top p-\max_{f\in\F}u_f^\top p,\qquad
+L=\min_{p\in\Q}G(p),\quad U=\max_{p\in\Q}G(p).
+\end{equation}
+Exact panel marginals give a transportation polytope. Section~\ref{sec:inference} constructs a confidence polytope for sampled data.
+
+\begin{proposition}[Sharp range and deployable margin]
+\label{prop:range}
+The image of \(G\) on \(\Q\) is \([L,U]\), and its endpoints satisfy
+\begin{align}
+L &= \min_{f\in\F}\min_{p\in\Q}\max_{d\in\D}(u_d-u_f)^\top p,\\
+U &= \max_{d\in\D}\max_{p\in\Q}\min_{f\in\F}(u_d-u_f)^\top p .
+\end{align}
+The best guarantee of a law-independent mixture \(w\) is
+\begin{equation}
+R=\max_{w\in\Delta(\D)}\min_{\substack{p\in\Q\\f\in\F}}
+\left(\sum_d w_du_d-u_f\right)^\top p,\qquad R\le L\le U .
+\label{eq:robust}
+\end{equation}
+All three quantities are obtainable by linear programming.
+\end{proposition}
+
+\begin{proof}
+At any \(p\), reversing the sign of the fixed optimum replaces its maximum with a minimum. Taking the outer minimum or maximum gives the two endpoint decompositions. Linear epigraph and hypograph formulations solve the respective inner problems. The continuity of \(G\) on the compact convex polytope gives the entire interval. A mixture's utility at any \(p\) is bounded above by the best deterministic utility there, giving \(R\le L\).
+
+For \(R\), write \(\Q=\{p\ge0,\mathbf 1^\top p=1,Mp\le b\}\) and \(c_f=\sum_d w_du_d-u_f\). For fixed \(w\), the dual of \(\min_{p\in\Q}c_f^\top p\) has value
+\[
+\max_{z_f\le0,\eta_f}\bigl\{b^\top z_f+\eta_f:
+   M^\top z_f+\eta_f\mathbf 1\le c_f\bigr\}.
+\]
+Strong duality holds because the primal is feasible and bounded. Maximize \(t\) over \(w\ge0\), \(\mathbf 1^\top w=1\), and one dual pair \((z_f,\eta_f)\) per \(f\). Impose the displayed constraints and \(t\le b^\top z_f+\eta_f\) for every \(f\). The resulting joint linear program attains the guarantee and gives a mixture realizing it.
+\end{proof}
+
+\paragraph{Example with binary signals.}
+Use two equally frequent labels. The masses of \(A=1\) by label are \((.2,.2)\), and those of \(V=1\) are \((.4,.1)\). The stop, A-only, V-only and paired prediction rules are \(0,1,V,\mathbf{1}\{A=V=0\}\), respectively. Each sensor costs .12. The overlap \(c_y=p(Y=y,A=1,V=1)\) satisfies \(c_0\in[.1,.2]\) and \(c_1\in[0,.1]\). Thus \(d=c_1-c_0\) spans \([-.2,0]\). Enumerating the first sensor and the states in which to continue gives two undominated schedules. Stopping has utility .50. Acquiring A and continuing if \(A=0\) has utility \(.608+d\). The best fixed utility is \(\max(.50,.56+d)\).
+
+Figure~\ref{fig:identification} shows how these utilities yield a gain range of \([0,.048]\). If the adaptive branch is used with probability \(w\) and the remainder is assigned to stopping, the worst margin occurs at an endpoint of \(d\) and equals
+\[
+\min\{-0.092w,\,-0.06+0.108w\}.
+\]
+The maximizing weight is \(w=.3\), giving \(R=-.0276\). With exactly the same observed marginals, adaptation can have a practical gain under some compatible laws and no gain under others.
+
+\begin{figure}[!t]
+\centering
+\input{figures/identification}
+\caption{Consequences of changing the coupling while holding the marginals fixed. The difference between catalog optima gives \(G(p)\), whose range is \([0,.048]\). The best single mixture has worst-case margin \(R=-.0276\) at the endpoints.}
+\label{fig:identification}
+\end{figure}
+
+\section{Anytime inference from group streams}\label{sec:inference}
+A group can be a subject or source video. Normalize its histogram \(X\) to mass one. The estimand \(p=\E[X]\) weights groups equally and records equally within each group. Each stream must have the corresponding conditional-mean projection of \(p\). Independent groups from the same population suffice. Records can be dependent within a group.
+
+\subsection{Blocked score and pilot fit}
+Let \(M_A,M_V\) project the joint table to the labeled marginal panels. For a frozen payoff contrast \(h\), use a paired histogram \(X_i^P\) and the averages \(\bar X_i^A,\bar X_i^V\) of \(m_A,m_V\) separate groups in block \(i\). With coefficients \(\beta_A,\beta_V\) frozen before inference, define
+\begin{align}
+r_h &= h-M_A^\top\beta_A-M_V^\top\beta_V,\\
+Z_{i,h} &= r_h^\top X_i^P+\beta_A^\top\bar X_i^A+\beta_V^\top\bar X_i^V .
+\label{eq:score}
+\end{align}
+The score branch in Figure~\ref{fig:pipeline} uses \eqref{eq:score}. The added marginal terms cancel the subtracted terms in conditional expectation, giving \(\E[Z_{i,h}\mid\mathcal F_{i-1}]=h^\top p\). Bounds on each term follow from its coefficient vector and the histogram simplex. The sum of their ranges bounds the combined score range.
+
+With independent groups across and within the arms, the variance is
+\[
+\cvar(r_h^\top X_i^P)
++\frac{\cvar(\beta_A^\top X_i^A)}{m_A}
++\frac{\cvar(\beta_V^\top X_i^V)}{m_V},
+\]
+where \(X_i^A,X_i^V\) here denote single groups from their respective arms. Estimate this objective using the two projections of a separate paired pilot and add a ridge penalty of .001. Shrink both coefficient vectors by a common factor if necessary so the sum of ranges is at most \(1.15\,\rng(h)\). This sum is convex in the shrink factor, with a feasible zero-control endpoint, so bisection finds an admissible factor. The mean identity and bounds apply to every frozen pair of coefficients.
+
+\subsection{Betting bands and the decision rule}
+For a scalar score rescaled to \(X_i\in[0,1]\) with constant conditional mean \(\mu\), use stakes \(\lambda_k=.9\,2^{-k}\) for \(k=0,\ldots,12\). At a candidate mean \(m\), define the two mixtures
+\[
+E_n^\pm(m)=\frac1{13}\sum_{k=0}^{12}\prod_{i=1}^n[1\pm\lambda_k(X_i-m)].
+\]
+At \(m=\mu\) these are nonnegative martingales starting at one \citep{betting,howard2021}. With direction budget \(\alpha_j\), invert both tests at \(2/\alpha_j\). The positive mixture is decreasing in \(m\), and the negative mixture is increasing, so one-dimensional root finding gives the lower and upper endpoints. Ville's inequality and a union bound control errors across all prefixes.
+
+Candidate directions are catalog payoff differences against fixed schedules. Drop constants, normalize to \([0,1]\), merge duplicate and complementary directions, and drop single-cell directions and their complements. The blocked procedure allocates \(0.8\alpha\) among marginal and joint cell bands and \(0.2\alpha\) among score bands. Intersect current and previous constraints to obtain the common-law region for each look.
+
+\begin{theorem}[Anytime decision validity]
+\label{thm:decision}
+Fix the catalog, score directions and error allocation before inference. Suppose each scalar observation has its stated conditional mean and known bounds. For each observed prefix, retain the fixed class if \(U<\delta\), switch to a mixture attaining \(R\) if \(R>\delta\), and abstain otherwise or if the region is empty. The probability of issuing any decision whose utility claim fails is at most \(\alpha\).
+\end{theorem}
+
+\begin{proof}
+Condition on the pilot for the score bands. The mean identity in \eqref{eq:score} yields time-uniform coverage conditional on the pilot, and thus unconditionally. The cell bands follow from their own conditional means. Any pilot groups included in the cell streams are treated as observations in those streams without conditioning on the completed pilot. The union bound permits shared observations across the two families. With probability at least \(1-\alpha\), the true law lies in every confidence region, and then \(G(p)\le U\) and the selected mixture's gain is at least \(R\). These inequalities justify each issued decision, including decisions at data-dependent stopping times.
+\end{proof}
+
+The guarantee concerns one prespecified procedure and budget. Selection among multiple certificates after inspection requires joint error control or fresh data.
+
+\section{Simulation studies}
+\subsection{Locked design}
+Use the binary example with three overlap pairs \((.20,.00)\), \((.10,.10)\), and \((.13,.04)\), Dirichlet concentrations \(0.3,3,30\) and twelve replicates per stratum. Draw each group's Dirichlet vector independently on the positive support of its joint or marginal law, then draw 64 records conditional on that vector. The simulation uses NumPy seed 20261808 with the stratum and replicate indices. Each trajectory uses 32 independent paired pilot groups and inference blocks of four A-only groups, four V-only groups and one paired group. We inspect at 32, 128, 512 and 1,024 blocks with \(\alpha=.05\) and \(\delta=.02\). The final look has 4,096 groups per marginal arm and 1,056 pairs including the pilot.
+
+All methods see the same groups. The two cell baselines spend the full error budget on cells. Direct paired scores and blocked scores share the directions, running intersection and 80/20 split. The cell bands and direct score bands may use pilot pairs. Blocked score bands use inference pairs. A win requires at least 10\% lower mean final width, comparable intervals on all paths, and no additional wrong decisions.
+
+\subsection{Results}
+Table~\ref{tab:main} reports mean final widths and decision counts. Blocked scores beat both cell-wise controls under the locked criterion. The 9.95\% reduction against direct paired scores falls just below the threshold. All methods covered the true law at all four inspected looks on all 108 paths. There were zero observed wrong decisions and zero empty final regions.
+
+\begin{table}[!t]
+\centering
+\caption{Final matched simulation results. Reduction is relative to each listed control.}
+\label{tab:main}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Method & Width & Retain & Switch & Unresolved & Reduction \\
+\midrule
+\input{generated/simulation-rows}
+\end{tabular}
+\end{table}
+
+Figure~\ref{fig:benchmark}(a) shows how the comparison changes with data volume. The cell controls have narrower mean intervals at the first two looks. By the final look, the blocked intervals are narrower, tied or wider on \(45/33/30\) paths versus standard cells, \(42/33/33\) versus intersected cells, and \(39/63/6\) versus direct paired scores. Figure~\ref{fig:benchmark}(b) shows exploratory 95\% intervals from 10,000 paired stratified bootstrap resamples, seed 7182026. The three intervals are \([9.59,13.52]\), \([9.33,13.33]\), and \([8.31,11.52]\) percentage points of relative reduction. Each spans the criterion of 10\%. These wins use the observed matched means.
+
+\begin{figure}[!t]
+\centering
+\input{figures/benchmark}
+\caption{Matched mean width reduction at four checkpoints. (a) Each cell gives the percentage reduction in mean width relative to the named comparator at that checkpoint. (b) Dots show the final reductions and bars show exploratory paired stratified bootstrap intervals. The dashed line marks the prespecified win criterion.}
+\label{fig:benchmark}
+\end{figure}
+
+Table~\ref{tab:kappa} separates the three concentrations. All controls have slightly narrower final intervals at concentration 30.
+
+\begin{table}[!t]
+\centering
+\caption{Mean final width within each Dirichlet concentration, pooled over the three joint laws.}
+\label{tab:kappa}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\input{generated/simulation-kappa}
+\end{tabular}
+\end{table}
+
+\subsection{Earlier confidence controls and dependence diagnostic}
+Two earlier locked studies used the same joint-law and concentration grid, with 32, 128, 512 and 2,048 groups per marginal arm and one quarter as many paired groups. The scalar study used 108 new paths across its nine strata and allocated \(0.75\alpha\) to cells and \(0.25\alpha\) to paired payoff directions. The vector follow-up used a separate 72 paths and compared a vector e-process with linear cuts against cell betting. Within each study, the group-aware methods shared the observations, error budget and decision objective.
+
+\begin{table}[!t]
+\centering
+\caption{Earlier matched studies. Coverage counts paths whose region contains the generating law at every inspected look. Decisions are definitive actions at the final look, and wrong actions are counted across all looks. The row-i.i.d.\ width averages 102 feasible final regions.}
+\label{tab:confidence-controls}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Method & Final width & Coverage & Decisions & Wrong actions \\
+\midrule
+\input{generated/confidence-comparators}
+\end{tabular}
+\end{table}
+
+In Table~\ref{tab:confidence-controls}, payoff-direction betting improved on all three concentration bounds, by 61.80--69.30\%, and gave nearly the same width as cell betting. The vector process was 20.53\% wider than cells and issued fewer decisions. Treating dependent rows as independent gave narrow intervals alongside coverage on 44 of 108 paths, one wrong decision and six empty final regions. These comparisons motivate a cell-based control and the group as the unit of inference.
+
+A separate calibration check drew independent i.i.d.\ marginal panels at 200, 1,000 and 5,000 rows per arm, with 100 repetitions per size. Treating the two empirical marginals as exact gave compatible tables in 4 of 300 repetitions. Simultaneous cell bands covered the true marginal tables in 292 of 300. Propagating the regions covered the entire exact identified gain interval in all 300 repetitions. At 5,000 rows, mean width was .07866, compared with the exact-marginal width .048.
+
+\section{Retrospective pairing and decision audits}\label{sec:audits}
+These audits use the exact empirical marginals of a finite cohort. The label, free context and first signal are available per row. We reveal the second signal of each audited row, which adds a known joint count to the feasible-law constraints. When a free context is available, we solve within context and weight by its observed frequency. The gain from a completed joint table provides the finite-cohort reference.
+
+\subsection{Gain intervals under partial pairing}
+\paragraph{UCI HAR.}
+Use the original subject-disjoint smartphone activity split \citep{reyes2013har}, with 2,947 windows from nine held-out participants. Encoders fitted on training data use first principal components to make four bins for the free acceleration context and two for each optional acceleration or gyroscope signal. Frozen terminal decisions predict six activities. Over costs \(0,.01,.03,.05\), the complete-pair adaptive gain ranges from zero to .00111, and the marginal-only upper bound reaches .01089. At cost .01, the train-fitted robust schedule improves on one-step greedy by .00431 utility, averaged by participant, with an exploratory 95\% interval of \([-.00016,.00909]\).
+
+\paragraph{CMU-MOSEI.}
+Use frozen text, text--audio and text--vision predicted classes from three models and three seeds \citep{zadeh2018mosei}. Text supplies the free context. The joint terminal predictor is distilled from validation predictions. Each configuration uses the same exposed development split of 250 utterances from 46 videos. The partial-pairing audit fixes cost multiplier .02. The nine configurations quantify sensitivity to the prediction model and seed on this development cohort.
+
+Table~\ref{tab:pairing-audits} compares uniform selection, a Fr\'echet-width rule, and a rule targeting disagreement between the two extremal gain witnesses. Widths average five pairing seeds on HAR and three per configuration on MOSEI. Fr\'echet selection already collapses the HAR gain range at 147 rows. The witness rule gives the smallest MOSEI mean width at the first two nonzero budgets. In the related whole-stratum design, identifying every schedule contrast required 104 HAR pairs, versus 114 for joint-table identification under the same design. The corresponding counts summed over the nine MOSEI configurations are 288 and 345.
+
+\begin{table}[!t]
+\centering
+\caption{Mean gain-interval widths as pairs are revealed. Budget percentages are rounded fractions of cohort rows per configuration. All methods use the same exact cohort marginals.}
+\label{tab:pairing-audits}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Budget & Paired rows & Uniform & Fr\'echet & Witness \\
+\midrule
+\input{generated/pairing-audits}
+\end{tabular}
+\end{table}
+
+\subsection{Pairs to decision and solve time}
+In MHEALTH \citep{banos2014mhealth}, five two-subject folds crossed with three sensor costs and two gain margins give 30 cases. A cap of 60 rows or 10\% of the cohort, whichever is smaller after rounding the latter up, applies to every ordering rule. Unresolved runs incur a count of cap plus one. Twenty-seven cases resolve from the marginals alone. The decision-directed rule uses 31 penalized pairs in total compared with 25 for the witness rule. Both certify all 30 cases. The uniform ordering leaves three unresolved.
+
+The Daily and Sports Activities challenge \citep{barshan2010dsa} selects unresolved margins from the marginal bounds before revealing paired outcomes. Four of twelve fold-by-cost blocks qualify and supply 12 cases. Batch lookahead uses 176 penalized pairs versus 150 for the witness rule, with both deciding all 12 cases. No definitive decision in either dataset is contradicted by its complete paired cohort. In a separate exhaustive stress test of 24 small synthetic cases, minimax ordering and the strongest directed controls all sum to 118 worst-case pairs, compared with 289 for uniform ordering.
+
+Finally, a computation benchmark holds the observed pairs fixed. Across 117 distinct exact-bound inputs drawn from HAR, MHEALTH and Daily and Sports Activities, recognizing point-identified and fixed-dominance cases reduces total solve time from 2,656 to 590 ms, a 77.8\% reduction. Median time falls from 22.35 to 1.47 ms and the 95th percentile from 25.22 to 23.66 ms. The procedures agree on the bound values to tolerance \(10^{-8}\) and on all decisions. These are timings for the finite-cohort solves.
+
+\section{Held-out evaluation of group certificates}
+Both cohorts have fully paired held-out records. We evaluate utility on those records and mask one modality by source group to evaluate the certificate. The nominal per-sensor costs are .02 and .08. The practical threshold is \(\delta=.01\).
+
+\subsection{CH-SIMS audiovisual sentiment}
+Use the original feature release \citep{yu2020chsims,mmsa}. Because every video appears in more than one release split, we split by the source-video hash into 40 training and 20 held-out videos, with 1,393 and 543 nonneutral clips. The original analysis matched metadata labels to feature records and checked the feature SHA-256. Pool each valid-length stream, standardize on training clips, and fit logistic models with \(C=.3\). The root uses the training majority label and the terminal predictors come from training contingency tables. Table~\ref{tab:chsims} shows video-weighted accuracy, including early fusion on concatenated feature vectors. Grouping by video can leave recurring speakers across splits.
+
+\begin{table}[!b]
+\centering
+\caption{Frozen CH-SIMS prediction rules on the 20 held-out source videos.}
+\label{tab:chsims}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Rule & Accuracy \\
+\midrule
+Stop, training majority label & 67.70\% \\
+Audio only & 63.72\% \\
+Vision only & 72.16\% \\
+Both binary signals & 72.16\% \\
+Logistic early fusion & 68.79\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The best adaptive and fixed catalog schedules tie under complete pairing at both costs. The exact empirical marginals alone give ranges of \([0,.0320]\) at cost .02 and \([0,0]\) at .08. The certificate replay uses the same held-out videos. Prefix \(t\in\{1,2\}\) supplies \(4t\) groups per marginal arm and \(2t\) pairs. Blocked scores use \(t\) pairs and a separate pilot from the training videos. The cell bands and other methods can use all \(2t\) test pairs. The four methods tie with widths .49 and .46 at the two costs and abstain at both looks.
+
+\subsection{WISDM wearable sensing}
+Use the phone accelerometer and gyroscope from UCI WISDM \citep{weiss2019wisdm}. Form five-second phone-clock bins with at least 60 valid distinct timestamps spanning three seconds per sensor and a matching single activity code. Discard 133,923 invalid or duplicate rows before windowing. Predict walking, jogging or stairs versus other activities. For each axis and the magnitude, compute the mean, standard deviation, interquartile range and root mean squared first difference. All 51 participants qualify. The SHA-256 split yields 16 fit participants with 10,094 windows, eight calibration participants with 4,967 windows, and 27 held-out participants with 17,366 windows.
+
+Fit histogram gradient boosting classifiers to each sensor and their concatenation with 120 iterations, at most 15 leaf nodes, \(L_2=1\) and no early stopping. Fit participants get equal total weights. The thresholded single-sensor predictions supply binary signals to the catalog. Fit its terminal prediction tables on subject-balanced calibration histograms. The continuous-feature methods share the fitted single-sensor and fused models. The entropy gate selects the first sensor and a margin from .025 to .5 in increments of .025 on calibration utility, allowing fixed schedules as candidates.
+
+The grouped AACO \citep{valancius2024aco,schutz2026afabench} minimizes estimated risk plus cost over sensor subsets on calibration data. If the chosen subset includes both sensors, it acquires the more accurate single sensor first. After observing a sensor, it uses the 32 nearest calibration windows in the fit-standardized observed features to sample outcomes and possible values of the missing sensor. Keeping the observed features fixed, it compares the estimated reduction in error with the acquisition cost. This specializes AACO to two indivisible feature groups and zero-one loss.
+
+At both costs the calibration-selected catalog policy uses only the accelerometer, with 97.82\% accuracy and utilities .95822 and .89822 (Table~\ref{tab:wisdm}). AACO yields utilities .95787 and .89854. In Figure~\ref{fig:external}(a), AACO minus the selected catalog utility is \(-.036\) percentage points at cost .02, with exploratory interval \([-.438,.297]\), and \(+.032\) at cost .08, with interval \([-.132,.206]\). The intervals use 10,000 paired resamples of the 27 test participants with seed 20261809. AACO acquires the gyroscope on some windows and slightly improves accuracy at both costs.
+
+\begin{table}[!t]
+\centering
+\caption{WISDM predictive utility under the two nominal sensor costs. Metrics give each held-out participant equal weight.}
+\label{tab:wisdm}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{Cost .02} & \multicolumn{3}{c}{Cost .08} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Method & Accuracy & Sensors & Utility & Accuracy & Sensors & Utility \\
+\midrule
+\input{generated/wisdm-full}
+\end{tabular}
+\end{table}
+
+For the certificate, each look adds four accelerometer-only participants, four gyroscope-only participants and one pair, reaching \(12/12/3\) in three looks. Both the paired empirical gain and the upper gain bound from exact empirical marginals equal zero at both costs. Figure~\ref{fig:external}(b) shows that the population upper bounds are much wider on both cohorts. On WISDM all four methods give \([0,.49]\) at cost .02 and \([0,.46]\) at .08 at every look and abstain.
+
+\begin{figure}[!t]
+\centering
+\input{figures/external}
+\caption{External policy utility and decision bounds. (a) WISDM utility contrasts against the calibration-selected catalog policy, in percentage points, with exploratory paired subject bootstrap intervals at 95\%. (b) Exact cohort marginal upper bounds and the upper bounds from group confidence regions. The latter coincide across the four methods. The dashed reference marks \(\delta=.01\).}
+\label{fig:external}
+\end{figure}
+
+\section{Discussion}
+The controlled experiment shows a late-look precision improvement against cell-based betting. The early looks, low-variance group stratum and near-threshold comparison with direct paired scores delimit its empirical advantage. Reducing residual variance competes with the error budget spent on a new family of scores and can expand the score range. In the finite-cohort audits, which pairs are revealed matters for the width and the number of records to reach a decision. The best ordering varies across cohorts and objectives.
+
+Both external cohorts illustrate how a small number of paired groups limits a decision despite the many clips or windows available. WISDM evaluates policy utility on complete aligned windows with nominal acquisition costs. The confidence region applies to the frozen discrete catalog. AACO and the entropy gate use continuous features and serve as predictive references. Population guarantees rely on the conditional-mean assumption, which can fail if the act of logging a modality depends on subject mix or outcome. Independent paired groups and measured sensor costs are priorities for a prospective deployment study.
+
+\section*{Data and reproducibility}
+The source package includes the four TikZ figures and generated numerical tables. The research package records the protocols and full outputs for the simulations, retrospective audits, solve-time benchmark, CH-SIMS replay and checksum-pinned WISDM evaluation. The retrospective analyses use named public datasets or existing development predictions. CH-SIMS and WISDM are available from their original distributors \citep{mmsa,weiss2019wisdm}.
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+\end{document}

@@ -1,0 +1,5722 @@
+{
+  "seed": 20261701,
+  "summary": {
+    "methods": {
+      "baseline": {
+        "coverage_all_looks": 72,
+        "comparable": 72,
+        "last_width": 0.05734590744183337,
+        "false_actions": 0,
+        "last_retain": 19,
+        "last_switch": 10,
+        "last_unresolved": 43,
+        "last_empty": 0
+      },
+      "vector": {
+        "coverage_all_looks": 72,
+        "comparable": 72,
+        "last_width": 0.06911889080790608,
+        "false_actions": 0,
+        "last_retain": 23,
+        "last_switch": 0,
+        "last_unresolved": 49,
+        "last_empty": 0
+      }
+    },
+    "relative_reduction": -0.20529770808865805,
+    "win": false,
+    "narrower": 22,
+    "tied": 11,
+    "wider": 39
+  },
+  "trials": [
+    {
+      "law": 0,
+      "kappa": 0.3,
+      "replicate": 0,
+      "looks": [
+        {
+          "n": 32,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.3872,
+            "upper": 0.3872,
+            "lower": 0.0,
+            "robust": -0.4779928950810051,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.2868339471246442
+          }
+        },
+        {
+          "n": 128,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.26456695303193023,
+            "upper": 0.26456695303193023,
+            "lower": 0.0,
+            "robust": -0.2170981591032662,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.1883473840456813
+          }
+        },
+        {
+          "n": 512,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.18977871304654775,
+            "upper": 0.18977871304654775,
+            "lower": 0.0,
+            "robust": -0.07550023472568176,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.09971615394687221
+          }
+        },
+        {
+          "n": 2048,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.038965609862214444,
+            "upper": 0.038965609862214444,
+            "lower": 0.0,
+            "robust": -0.0,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "retain",
+            "false_action": false,
+            "width": 0.01513902876393462
+          }
+        }
+      ]
+    },
+    {
+      "law": 0,
+      "kappa": 0.3,
+      "replicate": 1,
+      "looks": [
+        {
+          "n": 32,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.3872,
+            "upper": 0.3872,
+            "lower": 0.0,
+            "robust": -0.4422689134827869,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.3365958367545979
+          }
+        },
+        {
+          "n": 128,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.2858092126533116,
+            "upper": 0.2858092126533116,
+            "lower": 0.0,
+            "robust": -0.23165809631216566,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.2530157995397837
+          }
+        },
+        {
+          "n": 512,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.2075390768392219,
+            "upper": 0.2075390768392219,
+            "lower": 0.0,
+            "robust": -0.0745839086757746,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.12967674543746582
+          }
+        },
+        {
+          "n": 2048,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.03661724801823417,
+            "upper": 0.03661724801823417,
+            "lower": 0.0,
+            "robust": -0.0,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "retain",
+            "false_action": false,
+            "width": 0.01462610225834481
+          }
+        }
+      ]
+    },
+    {
+      "law": 0,
+      "kappa": 0.3,
+      "replicate": 2,
+      "looks": [
+        {
+          "n": 32,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.3872,
+            "upper": 0.3872,
+            "lower": 0.0,
+            "robust": -0.4156617871353573,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.31542243511246004
+          }
+        },
+        {
+          "n": 128,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.33011566177783946,
+            "upper": 0.33011566177783946,
+            "lower": 0.0,
+            "robust": -0.23286103690897228,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.22172328953201614
+          }
+        },
+        {
+          "n": 512,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.18028372603951842,
+            "upper": 0.18028372603951842,
+            "lower": 0.0,
+            "robust": -0.08533096082142111,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.08925436813859884
+          }
+        },
+        {
+          "n": 2048,
+          "baseline": {
+            "coverage": true,
+            "action": "retain",
+            "width": 0.00817710546311698,
+            "upper": 0.00817710546311698,
+            "lower": 0.0,
+            "robust": -0.0,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "retain",
+            "false_action": false,
+            "width": -0.0
+          }
+        }
+      ]
+    },
+    {
+      "law": 0,
+      "kappa": 0.3,
+      "replicate": 3,
+      "looks": [
+        {
+          "n": 32,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.3872,
+            "upper": 0.3872,
+            "lower": 0.0,
+            "robust": -0.4363405578691358,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.3108780013373989
+          }
+        },
+        {
+          "n": 128,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.30411511961326265,
+            "upper": 0.30411511961326265,
+            "lower": 0.0,
+            "robust": -0.229534126044069,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.2507674906251059
+          }
+        },
+        {
+          "n": 512,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.17731984325603056,
+            "upper": 0.17731984325603056,
+            "lower": 0.0,
+            "robust": -0.10320089167011143,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.13757283879896298
+          }
+        },
+        {
+          "n": 2048,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.054137472548611544,
+            "upper": 0.054137472548611544,
+            "lower": 0.0,
+            "robust": -0.005414671817687733,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.028937597067699546
+          }
+        }
+      ]
+    },
+    {
+      "law": 0,
+      "kappa": 0.3,
+      "replicate": 4,
+      "looks": [
+        {
+          "n": 32,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.3872,
+            "upper": 0.3872,
+            "lower": 0.0,
+            "robust": -0.46782924039788604,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.3023766679756874
+          }
+        },
+        {
+          "n": 128,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.2775926904787702,
+            "upper": 0.2775926904787702,
+            "lower": 0.0,
+            "robust": -0.2514508780404906,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.21582285438160148
+          }
+        },
+        {
+          "n": 512,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.1637691904956675,
+            "upper": 0.1637691904956675,
+            "lower": 0.0,
+            "robust": -0.12132781252539529,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.1101640327910677
+          }
+        },
+        {
+          "n": 2048,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.029937182692043818,
+            "upper": 0.029937182692043818,
+            "lower": 0.0,
+            "robust": -0.007698628120322182,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "retain",
+            "false_action": false,
+            "width": 0.007329925743918251
+          }
+        }
+      ]
+    },
+    {
+      "law": 0,
+      "kappa": 0.3,
+      "replicate": 5,
+      "looks": [
+        {
+          "n": 32,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.3872,
+            "upper": 0.3872,
+            "lower": 0.0,
+            "robust": -0.4870860370821001,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.33472610814559506
+          }
+        },
+        {
+          "n": 128,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.29034560957325967,
+            "upper": 0.29034560957325967,
+            "lower": 0.0,
+            "robust": -0.19897398630700525,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.24524814990605845
+          }
+        },
+        {
+          "n": 512,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.18848202781009654,
+            "upper": 0.18848202781009654,
+            "lower": 0.0,
+            "robust": -0.08666684839283728,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.10484581460936014
+          }
+        },
+        {
+          "n": 2048,
+          "baseline": {
+            "coverage": true,
+            "action": "retain",
+            "width": 0.018379569264763286,
+            "upper": 0.018379569264763286,
+            "lower": 0.0,
+            "robust": -0.0,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "retain",
+            "false_action": false,
+            "width": -0.0
+          }
+        }
+      ]
+    },
+    {
+      "law": 0,
+      "kappa": 0.3,
+      "replicate": 6,
+      "looks": [
+        {
+          "n": 32,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.3872,
+            "upper": 0.3872,
+            "lower": 0.0,
+            "robust": -0.46652711787525014,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.30619109182435994
+          }
+        },
+        {
+          "n": 128,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.21104563425104955,
+            "upper": 0.21104563425104955,
+            "lower": 0.0,
+            "robust": -0.21339808648028047,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.18443060727439273
+          }
+        },
+        {
+          "n": 512,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.13999016535547443,
+            "upper": 0.13999016535547443,
+            "lower": 0.0,
+            "robust": -0.10872832025228862,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.08552299661229298
+          }
+        },
+        {
+          "n": 2048,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.03505361378898675,
+            "upper": 0.03505361378898675,
+            "lower": 0.0,
+            "robust": -0.007064581754574584,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "retain",
+            "false_action": false,
+            "width": 0.019371438145929815
+          }
+        }
+      ]
+    },
+    {
+      "law": 0,
+      "kappa": 0.3,
+      "replicate": 7,
+      "looks": [
+        {
+          "n": 32,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.3872,
+            "upper": 0.3872,
+            "lower": 0.0,
+            "robust": -0.4851246856309546,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.30554194414351415
+          }
+        },
+        {
+          "n": 128,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.2913496504568428,
+            "upper": 0.2913496504568428,
+            "lower": 0.0,
+            "robust": -0.23450001113206953,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.22143049862789854
+          }
+        },
+        {
+          "n": 512,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.15164953346014717,
+            "upper": 0.15164953346014717,
+            "lower": 0.0,
+            "robust": -0.11290150181793793,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.11597966326491885
+          }
+        },
+        {
+          "n": 2048,
+          "baseline": {
+            "coverage": true,
+            "action": "retain",
+            "width": 0.015702087267244813,
+            "upper": 0.015702087267244813,
+            "lower": 0.0,
+            "robust": -0.0,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "retain",
+            "false_action": false,
+            "width": -0.0
+          }
+        }
+      ]
+    },
+    {
+      "law": 0,
+      "kappa": 3.0,
+      "replicate": 0,
+      "looks": [
+        {
+          "n": 32,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.3872,
+            "upper": 0.3872,
+            "lower": 0.0,
+            "robust": -0.4570012402137259,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.28069879251901547
+          }
+        },
+        {
+          "n": 128,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.2133279304140807,
+            "upper": 0.2133279304140807,
+            "lower": 0.0,
+            "robust": -0.19282524319331718,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.19795744294644435
+          }
+        },
+        {
+          "n": 512,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.11686158507727429,
+            "upper": 0.11686158507727429,
+            "lower": 0.0,
+            "robust": -0.0677438995598698,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.10517575401920151
+          }
+        },
+        {
+          "n": 2048,
+          "baseline": {
+            "coverage": true,
+            "action": "retain",
+            "width": -0.0,
+            "upper": -0.0,
+            "lower": 0.0,
+            "robust": -0.0,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "retain",
+            "false_action": false,
+            "width": 0.00366513898775914
+          }
+        }
+      ]
+    },
+    {
+      "law": 0,
+      "kappa": 3.0,
+      "replicate": 1,
+      "looks": [
+        {
+          "n": 32,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.3872,
+            "upper": 0.3872,
+            "lower": 0.0,
+            "robust": -0.4641098134839596,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.2713035939351366
+          }
+        },
+        {
+          "n": 128,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.24819344948247873,
+            "upper": 0.24819344948247873,
+            "lower": 0.0,
+            "robust": -0.18232142138799512,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.1793942135463058
+          }
+        },
+        {
+          "n": 512,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.11772352225540919,
+            "upper": 0.11772352225540919,
+            "lower": 0.0,
+            "robust": -0.04872861909570855,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.08418525366945227
+          }
+        },
+        {
+          "n": 2048,
+          "baseline": {
+            "coverage": true,
+            "action": "retain",
+            "width": 0.0037165027561958455,
+            "upper": 0.0037165027561958455,
+            "lower": 0.0,
+            "robust": -0.0,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "retain",
+            "false_action": false,
+            "width": 0.0010909424723865684
+          }
+        }
+      ]
+    },
+    {
+      "law": 0,
+      "kappa": 3.0,
+      "replicate": 2,
+      "looks": [
+        {
+          "n": 32,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.3872,
+            "upper": 0.3872,
+            "lower": 0.0,
+            "robust": -0.4253741427192119,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.2888144270076002
+          }
+        },
+        {
+          "n": 128,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.24182873871612542,
+            "upper": 0.24182873871612542,
+            "lower": 0.0,
+            "robust": -0.16220595736788335,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.20154241035562712
+          }
+        },
+        {
+          "n": 512,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.11413925405115719,
+            "upper": 0.11413925405115719,
+            "lower": 0.0,
+            "robust": -0.06672994584205752,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.10354492667696177
+          }
+        },
+        {
+          "n": 2048,
+          "baseline": {
+            "coverage": true,
+            "action": "retain",
+            "width": -0.0,
+            "upper": -0.0,
+            "lower": 0.0,
+            "robust": -0.0,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "retain",
+            "false_action": false,
+            "width": 0.0018742517195543193
+          }
+        }
+      ]
+    },
+    {
+      "law": 0,
+      "kappa": 3.0,
+      "replicate": 3,
+      "looks": [
+        {
+          "n": 32,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.3872,
+            "upper": 0.3872,
+            "lower": 0.0,
+            "robust": -0.46762921528667656,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.2897305875240446
+          }
+        },
+        {
+          "n": 128,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.2719783192976039,
+            "upper": 0.2719783192976039,
+            "lower": 0.0,
+            "robust": -0.17741716151669995,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.18458528396780072
+          }
+        },
+        {
+          "n": 512,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.14649959207045482,
+            "upper": 0.14649959207045482,
+            "lower": 0.0,
+            "robust": -0.0485768696860464,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.09354454977483548
+          }
+        },
+        {
+          "n": 2048,
+          "baseline": {
+            "coverage": true,
+            "action": "retain",
+            "width": -0.0,
+            "upper": -0.0,
+            "lower": 0.0,
+            "robust": -0.0,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "retain",
+            "false_action": false,
+            "width": 0.004287167923808891
+          }
+        }
+      ]
+    },
+    {
+      "law": 0,
+      "kappa": 3.0,
+      "replicate": 4,
+      "looks": [
+        {
+          "n": 32,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.3872,
+            "upper": 0.3872,
+            "lower": 0.0,
+            "robust": -0.44004346941638645,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.28614012669851496
+          }
+        },
+        {
+          "n": 128,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.20955873217107202,
+            "upper": 0.20955873217107202,
+            "lower": 0.0,
+            "robust": -0.156851910794494,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.18370724961201101
+          }
+        },
+        {
+          "n": 512,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.11536783568639966,
+            "upper": 0.11536783568639966,
+            "lower": 0.0,
+            "robust": -0.01886390353513516,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.0697131555305846
+          }
+        },
+        {
+          "n": 2048,
+          "baseline": {
+            "coverage": true,
+            "action": "retain",
+            "width": -0.0,
+            "upper": -0.0,
+            "lower": 0.0,
+            "robust": -0.0,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "retain",
+            "false_action": false,
+            "width": -0.0
+          }
+        }
+      ]
+    },
+    {
+      "law": 0,
+      "kappa": 3.0,
+      "replicate": 5,
+      "looks": [
+        {
+          "n": 32,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.3872,
+            "upper": 0.3872,
+            "lower": 0.0,
+            "robust": -0.44623184419622874,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.3075096198007919
+          }
+        },
+        {
+          "n": 128,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.2762718907251751,
+            "upper": 0.2762718907251751,
+            "lower": 0.0,
+            "robust": -0.18729002151237065,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.22462713333273193
+          }
+        },
+        {
+          "n": 512,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.15136830501150664,
+            "upper": 0.15136830501150664,
+            "lower": 0.0,
+            "robust": -0.04480026890419997,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.12346199650411072
+          }
+        },
+        {
+          "n": 2048,
+          "baseline": {
+            "coverage": true,
+            "action": "retain",
+            "width": -0.0,
+            "upper": -0.0,
+            "lower": 0.0,
+            "robust": -0.0,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "retain",
+            "false_action": false,
+            "width": 0.003591162543556292
+          }
+        }
+      ]
+    },
+    {
+      "law": 0,
+      "kappa": 3.0,
+      "replicate": 6,
+      "looks": [
+        {
+          "n": 32,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.3872,
+            "upper": 0.3872,
+            "lower": 0.0,
+            "robust": -0.4356186440024461,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.27811325185764074
+          }
+        },
+        {
+          "n": 128,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.239939960400687,
+            "upper": 0.239939960400687,
+            "lower": 0.0,
+            "robust": -0.17545641732637834,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.17507109485677608
+          }
+        },
+        {
+          "n": 512,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.15145738912748394,
+            "upper": 0.15145738912748394,
+            "lower": 0.0,
+            "robust": -0.03810146856044677,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.09332637437701279
+          }
+        },
+        {
+          "n": 2048,
+          "baseline": {
+            "coverage": true,
+            "action": "retain",
+            "width": -0.0,
+            "upper": -0.0,
+            "lower": 0.0,
+            "robust": -0.0,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "retain",
+            "false_action": false,
+            "width": -0.0
+          }
+        }
+      ]
+    },
+    {
+      "law": 0,
+      "kappa": 3.0,
+      "replicate": 7,
+      "looks": [
+        {
+          "n": 32,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.3872,
+            "upper": 0.3872,
+            "lower": 0.0,
+            "robust": -0.4762442164760088,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.30365734036471403
+          }
+        },
+        {
+          "n": 128,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.2073796675108875,
+            "upper": 0.2073796675108875,
+            "lower": 0.0,
+            "robust": -0.15501286346472395,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.20403799137050518
+          }
+        },
+        {
+          "n": 512,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.10959047331518398,
+            "upper": 0.10959047331518398,
+            "lower": 0.0,
+            "robust": -0.03636484248277168,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.0848854310114228
+          }
+        },
+        {
+          "n": 2048,
+          "baseline": {
+            "coverage": true,
+            "action": "retain",
+            "width": -0.0,
+            "upper": -0.0,
+            "lower": 0.0,
+            "robust": -0.0,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "retain",
+            "false_action": false,
+            "width": -0.0
+          }
+        }
+      ]
+    },
+    {
+      "law": 0,
+      "kappa": 30.0,
+      "replicate": 0,
+      "looks": [
+        {
+          "n": 32,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.3872,
+            "upper": 0.3872,
+            "lower": 0.0,
+            "robust": -0.46418417913036225,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.26198310849730955
+          }
+        },
+        {
+          "n": 128,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.22930121517638125,
+            "upper": 0.22930121517638125,
+            "lower": 0.0,
+            "robust": -0.1415113430113042,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.16817112847292234
+          }
+        },
+        {
+          "n": 512,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.10510289090694884,
+            "upper": 0.10510289090694884,
+            "lower": 0.0,
+            "robust": -0.012969865018785352,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.06849356765111872
+          }
+        },
+        {
+          "n": 2048,
+          "baseline": {
+            "coverage": true,
+            "action": "retain",
+            "width": -0.0,
+            "upper": -0.0,
+            "lower": 0.0,
+            "robust": -0.0,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "retain",
+            "false_action": false,
+            "width": -0.0
+          }
+        }
+      ]
+    },
+    {
+      "law": 0,
+      "kappa": 30.0,
+      "replicate": 1,
+      "looks": [
+        {
+          "n": 32,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.3872,
+            "upper": 0.3872,
+            "lower": 0.0,
+            "robust": -0.4524402199183024,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.26908651193957545
+          }
+        },
+        {
+          "n": 128,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.22112387459638216,
+            "upper": 0.22112387459638216,
+            "lower": 0.0,
+            "robust": -0.13994256080201345,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.17871217372553738
+          }
+        },
+        {
+          "n": 512,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.09077710102390991,
+            "upper": 0.09077710102390991,
+            "lower": 0.0,
+            "robust": -0.010966229991886789,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.06890823389984707
+          }
+        },
+        {
+          "n": 2048,
+          "baseline": {
+            "coverage": true,
+            "action": "retain",
+            "width": -0.0,
+            "upper": -0.0,
+            "lower": 0.0,
+            "robust": -0.0,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "retain",
+            "false_action": false,
+            "width": -0.0
+          }
+        }
+      ]
+    },
+    {
+      "law": 0,
+      "kappa": 30.0,
+      "replicate": 2,
+      "looks": [
+        {
+          "n": 32,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.3872,
+            "upper": 0.3872,
+            "lower": 0.0,
+            "robust": -0.46496868911963696,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.27237423221478385
+          }
+        },
+        {
+          "n": 128,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.1995966994451719,
+            "upper": 0.1995966994451719,
+            "lower": 0.0,
+            "robust": -0.13523698281867563,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.1774882600399831
+          }
+        },
+        {
+          "n": 512,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.09425727198158995,
+            "upper": 0.09425727198158995,
+            "lower": 0.0,
+            "robust": -0.027487307290134766,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.06581525748686738
+          }
+        },
+        {
+          "n": 2048,
+          "baseline": {
+            "coverage": true,
+            "action": "retain",
+            "width": -0.0,
+            "upper": -0.0,
+            "lower": 0.0,
+            "robust": -0.0,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "retain",
+            "false_action": false,
+            "width": -0.0
+          }
+        }
+      ]
+    },
+    {
+      "law": 0,
+      "kappa": 30.0,
+      "replicate": 3,
+      "looks": [
+        {
+          "n": 32,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.3872,
+            "upper": 0.3872,
+            "lower": 0.0,
+            "robust": -0.4509835974360359,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.2702330373082062
+          }
+        },
+        {
+          "n": 128,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.21705604799818912,
+            "upper": 0.21705604799818912,
+            "lower": 0.0,
+            "robust": -0.13631520523315782,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.17065701956943466
+          }
+        },
+        {
+          "n": 512,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.09058996881402775,
+            "upper": 0.09058996881402775,
+            "lower": 0.0,
+            "robust": -0.012720782293813904,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.0620713308104382
+          }
+        },
+        {
+          "n": 2048,
+          "baseline": {
+            "coverage": true,
+            "action": "retain",
+            "width": -0.0,
+            "upper": -0.0,
+            "lower": 0.0,
+            "robust": -0.0,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "retain",
+            "false_action": false,
+            "width": -0.0
+          }
+        }
+      ]
+    },
+    {
+      "law": 0,
+      "kappa": 30.0,
+      "replicate": 4,
+      "looks": [
+        {
+          "n": 32,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.3872,
+            "upper": 0.3872,
+            "lower": 0.0,
+            "robust": -0.4606483386297891,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.2870344370717799
+          }
+        },
+        {
+          "n": 128,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.2195080641436968,
+            "upper": 0.2195080641436968,
+            "lower": 0.0,
+            "robust": -0.13500359156130348,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.1968780657533548
+          }
+        },
+        {
+          "n": 512,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.09020964514770642,
+            "upper": 0.09020964514770642,
+            "lower": 0.0,
+            "robust": -0.034886936920120015,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.08134689810518701
+          }
+        },
+        {
+          "n": 2048,
+          "baseline": {
+            "coverage": true,
+            "action": "retain",
+            "width": -0.0,
+            "upper": -0.0,
+            "lower": 0.0,
+            "robust": -0.0,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "retain",
+            "false_action": false,
+            "width": -0.0
+          }
+        }
+      ]
+    },
+    {
+      "law": 0,
+      "kappa": 30.0,
+      "replicate": 5,
+      "looks": [
+        {
+          "n": 32,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.3872,
+            "upper": 0.3872,
+            "lower": 0.0,
+            "robust": -0.461873981921178,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.2735912219971894
+          }
+        },
+        {
+          "n": 128,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.19543618532873946,
+            "upper": 0.19543618532873946,
+            "lower": 0.0,
+            "robust": -0.13891938367848355,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.18131940402094954
+          }
+        },
+        {
+          "n": 512,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.09741840458233089,
+            "upper": 0.09741840458233089,
+            "lower": 0.0,
+            "robust": -0.037331062040716845,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.07886773080079404
+          }
+        },
+        {
+          "n": 2048,
+          "baseline": {
+            "coverage": true,
+            "action": "retain",
+            "width": -0.0,
+            "upper": -0.0,
+            "lower": 0.0,
+            "robust": -0.0,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "retain",
+            "false_action": false,
+            "width": -0.0
+          }
+        }
+      ]
+    },
+    {
+      "law": 0,
+      "kappa": 30.0,
+      "replicate": 6,
+      "looks": [
+        {
+          "n": 32,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.3872,
+            "upper": 0.3872,
+            "lower": 0.0,
+            "robust": -0.45518520217523534,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.2775295048724841
+          }
+        },
+        {
+          "n": 128,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.2093619973010884,
+            "upper": 0.2093619973010884,
+            "lower": 0.0,
+            "robust": -0.14653415838414263,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.1767633618463007
+          }
+        },
+        {
+          "n": 512,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.09089769612192727,
+            "upper": 0.09089769612192727,
+            "lower": 0.0,
+            "robust": -0.024965422622741262,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.07202980125471274
+          }
+        },
+        {
+          "n": 2048,
+          "baseline": {
+            "coverage": true,
+            "action": "retain",
+            "width": -0.0,
+            "upper": -0.0,
+            "lower": 0.0,
+            "robust": -0.0,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "retain",
+            "false_action": false,
+            "width": -0.0
+          }
+        }
+      ]
+    },
+    {
+      "law": 0,
+      "kappa": 30.0,
+      "replicate": 7,
+      "looks": [
+        {
+          "n": 32,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.3872,
+            "upper": 0.3872,
+            "lower": 0.0,
+            "robust": -0.4534258792892872,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.2709493847241537
+          }
+        },
+        {
+          "n": 128,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.20594146431426963,
+            "upper": 0.20594146431426963,
+            "lower": 0.0,
+            "robust": -0.1463793268904039,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.1719725911633916
+          }
+        },
+        {
+          "n": 512,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.09465837392539869,
+            "upper": 0.09465837392539869,
+            "lower": 0.0,
+            "robust": -0.0155853262024791,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.0682323438992746
+          }
+        },
+        {
+          "n": 2048,
+          "baseline": {
+            "coverage": true,
+            "action": "retain",
+            "width": -0.0,
+            "upper": -0.0,
+            "lower": 0.0,
+            "robust": -0.0,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "retain",
+            "false_action": false,
+            "width": -0.0
+          }
+        }
+      ]
+    },
+    {
+      "law": 1,
+      "kappa": 0.3,
+      "replicate": 0,
+      "looks": [
+        {
+          "n": 32,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.3872,
+            "upper": 0.3872,
+            "lower": 0.0,
+            "robust": -0.46663873854733134,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.32182212594386234
+          }
+        },
+        {
+          "n": 128,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.30117885369133995,
+            "upper": 0.30117885369133995,
+            "lower": 0.0,
+            "robust": -0.21376457751792757,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.2654310719404942
+          }
+        },
+        {
+          "n": 512,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.19721066396497974,
+            "upper": 0.19721066396497974,
+            "lower": 0.0,
+            "robust": -0.0830746228823771,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.19356099010179634
+          }
+        },
+        {
+          "n": 2048,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.12290421351746128,
+            "upper": 0.12290421351746128,
+            "lower": 0.0,
+            "robust": -0.02145702358421289,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.13011430525582635
+          }
+        }
+      ]
+    },
+    {
+      "law": 1,
+      "kappa": 0.3,
+      "replicate": 1,
+      "looks": [
+        {
+          "n": 32,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.3872,
+            "upper": 0.3872,
+            "lower": 0.0,
+            "robust": -0.44495904145329285,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.31663110003207373
+          }
+        },
+        {
+          "n": 128,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.3090408793459009,
+            "upper": 0.3090408793459009,
+            "lower": 0.0,
+            "robust": -0.22075619766942273,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.24993322547219793
+          }
+        },
+        {
+          "n": 512,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.1575464645580781,
+            "upper": 0.1575464645580781,
+            "lower": 0.0,
+            "robust": -0.08986215600748859,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.14200146895066945
+          }
+        },
+        {
+          "n": 2048,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.12304546284713634,
+            "upper": 0.12304546284713634,
+            "lower": 0.0,
+            "robust": -0.007747774556502392,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.11087150133320493
+          }
+        }
+      ]
+    },
+    {
+      "law": 1,
+      "kappa": 0.3,
+      "replicate": 2,
+      "looks": [
+        {
+          "n": 32,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.3872,
+            "upper": 0.3872,
+            "lower": 0.0,
+            "robust": -0.4640536415204459,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.3159154330352034
+          }
+        },
+        {
+          "n": 128,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.2719981970113063,
+            "upper": 0.2719981970113063,
+            "lower": 0.0,
+            "robust": -0.23093938108306455,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.23072644884850804
+          }
+        },
+        {
+          "n": 512,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.1678304140409232,
+            "upper": 0.1678304140409232,
+            "lower": 0.0,
+            "robust": -0.08465042535108053,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.1497652638270444
+          }
+        },
+        {
+          "n": 2048,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.11445451167901295,
+            "upper": 0.11445451167901295,
+            "lower": 0.0,
+            "robust": -0.015158306240272243,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.11534196092680307
+          }
+        }
+      ]
+    },
+    {
+      "law": 1,
+      "kappa": 0.3,
+      "replicate": 3,
+      "looks": [
+        {
+          "n": 32,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.3872,
+            "upper": 0.3872,
+            "lower": 0.0,
+            "robust": -0.44000961945147127,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.31740573610870676
+          }
+        },
+        {
+          "n": 128,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.28194020645235157,
+            "upper": 0.28194020645235157,
+            "lower": 0.0,
+            "robust": -0.2258352835332166,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.2504437615467671
+          }
+        },
+        {
+          "n": 512,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.18910636056998825,
+            "upper": 0.18910636056998825,
+            "lower": 0.0,
+            "robust": -0.08184421351021565,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.17964000722355025
+          }
+        },
+        {
+          "n": 2048,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.08881744488109992,
+            "upper": 0.08881744488109992,
+            "lower": 0.0,
+            "robust": -0.0040023423952801895,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.10125534827049083
+          }
+        }
+      ]
+    },
+    {
+      "law": 1,
+      "kappa": 0.3,
+      "replicate": 4,
+      "looks": [
+        {
+          "n": 32,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.3872,
+            "upper": 0.3872,
+            "lower": 0.0,
+            "robust": -0.4767033866529638,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.31261212052504384
+          }
+        },
+        {
+          "n": 128,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.2680774522720598,
+            "upper": 0.2680774522720598,
+            "lower": 0.0,
+            "robust": -0.2416071334558032,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.22112889288103688
+          }
+        },
+        {
+          "n": 512,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.18351546968085153,
+            "upper": 0.18351546968085153,
+            "lower": 0.0,
+            "robust": -0.0896351356196837,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.16477077087601652
+          }
+        },
+        {
+          "n": 2048,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.11609088295322412,
+            "upper": 0.11609088295322412,
+            "lower": 0.0,
+            "robust": -0.0221764168511977,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.11539390237901359
+          }
+        }
+      ]
+    },
+    {
+      "law": 1,
+      "kappa": 0.3,
+      "replicate": 5,
+      "looks": [
+        {
+          "n": 32,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.3872,
+            "upper": 0.3872,
+            "lower": 0.0,
+            "robust": -0.4469699096660347,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.3107036246237054
+          }
+        },
+        {
+          "n": 128,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.2752367244619618,
+            "upper": 0.2752367244619618,
+            "lower": 0.0,
+            "robust": -0.23487728027424398,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.2270510390112577
+          }
+        },
+        {
+          "n": 512,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.19783643566988157,
+            "upper": 0.19783643566988157,
+            "lower": 0.0,
+            "robust": -0.08589853841531567,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.16920764132698096
+          }
+        },
+        {
+          "n": 2048,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.11415361766382398,
+            "upper": 0.11415361766382398,
+            "lower": 0.0,
+            "robust": -0.0,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.11363041742136483
+          }
+        }
+      ]
+    },
+    {
+      "law": 1,
+      "kappa": 0.3,
+      "replicate": 6,
+      "looks": [
+        {
+          "n": 32,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.3872,
+            "upper": 0.3872,
+            "lower": 0.0,
+            "robust": -0.47100746927818693,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.31964196915838294
+          }
+        },
+        {
+          "n": 128,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.29927676307939366,
+            "upper": 0.29927676307939366,
+            "lower": 0.0,
+            "robust": -0.22921903355280995,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.26389276489899116
+          }
+        },
+        {
+          "n": 512,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.19830385948631585,
+            "upper": 0.19830385948631585,
+            "lower": 0.0,
+            "robust": -0.08743114045991413,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.1911033399647749
+          }
+        },
+        {
+          "n": 2048,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.12167555350454429,
+            "upper": 0.12167555350454429,
+            "lower": 0.0,
+            "robust": -0.00590004370533662,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.11865878865655262
+          }
+        }
+      ]
+    },
+    {
+      "law": 1,
+      "kappa": 0.3,
+      "replicate": 7,
+      "looks": [
+        {
+          "n": 32,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.3872,
+            "upper": 0.3872,
+            "lower": 0.0,
+            "robust": -0.45887272979708055,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.32744590220768754
+          }
+        },
+        {
+          "n": 128,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.33731031365444253,
+            "upper": 0.33731031365444253,
+            "lower": 0.0,
+            "robust": -0.22906345005248763,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.2778589323392849
+          }
+        },
+        {
+          "n": 512,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.2163860039039392,
+            "upper": 0.2163860039039392,
+            "lower": 0.0,
+            "robust": -0.07518669340257611,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.2136200684910918
+          }
+        },
+        {
+          "n": 2048,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.11416476209017762,
+            "upper": 0.11416476209017762,
+            "lower": 0.0,
+            "robust": -0.019155378223644104,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.12602017267968663
+          }
+        }
+      ]
+    },
+    {
+      "law": 1,
+      "kappa": 3.0,
+      "replicate": 0,
+      "looks": [
+        {
+          "n": 32,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.3872,
+            "upper": 0.3872,
+            "lower": 0.0,
+            "robust": -0.484839644593205,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.2870890934612128
+          }
+        },
+        {
+          "n": 128,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.2503498225917985,
+            "upper": 0.2503498225917985,
+            "lower": 0.0,
+            "robust": -0.17311704033001285,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.23072536066882493
+          }
+        },
+        {
+          "n": 512,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.1373175049117047,
+            "upper": 0.1373175049117047,
+            "lower": 0.0,
+            "robust": -0.057537821642181686,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.15752997831129623
+          }
+        },
+        {
+          "n": 2048,
+          "baseline": {
+            "coverage": true,
+            "action": "switch",
+            "width": 0.07634756123281344,
+            "upper": 0.10225400336530421,
+            "lower": 0.02590644213249077,
+            "robust": 0.025906442132490798,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.11282424727098148
+          }
+        }
+      ]
+    },
+    {
+      "law": 1,
+      "kappa": 3.0,
+      "replicate": 1,
+      "looks": [
+        {
+          "n": 32,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.3872,
+            "upper": 0.3872,
+            "lower": 0.0,
+            "robust": -0.4726595657064703,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.3136757329110805
+          }
+        },
+        {
+          "n": 128,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.27008607945742147,
+            "upper": 0.27008607945742147,
+            "lower": 0.0,
+            "robust": -0.18748370854268065,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.24973385609815837
+          }
+        },
+        {
+          "n": 512,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.10871597452480433,
+            "upper": 0.10871597452480433,
+            "lower": 0.0,
+            "robust": -0.060104157662424273,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.14749470338042217
+          }
+        },
+        {
+          "n": 2048,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.077259276926202,
+            "upper": 0.07773646844400452,
+            "lower": 0.000477191517802511,
+            "robust": 0.000477191517802511,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.09411967321287079
+          }
+        }
+      ]
+    },
+    {
+      "law": 1,
+      "kappa": 3.0,
+      "replicate": 2,
+      "looks": [
+        {
+          "n": 32,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.3872,
+            "upper": 0.3872,
+            "lower": 0.0,
+            "robust": -0.4811301431675068,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.32668453637358913
+          }
+        },
+        {
+          "n": 128,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.2914237717683661,
+            "upper": 0.2914237717683661,
+            "lower": 0.0,
+            "robust": -0.18409897763066158,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.27725219600884515
+          }
+        },
+        {
+          "n": 512,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.15294136474316183,
+            "upper": 0.15294136474316183,
+            "lower": 0.0,
+            "robust": -0.0566596833999822,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.18161872415314384
+          }
+        },
+        {
+          "n": 2048,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.07605644312549248,
+            "upper": 0.08274667550114176,
+            "lower": 0.00669023237564928,
+            "robust": 0.00669023237564928,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.10409971747143754
+          }
+        }
+      ]
+    },
+    {
+      "law": 1,
+      "kappa": 3.0,
+      "replicate": 3,
+      "looks": [
+        {
+          "n": 32,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.3872,
+            "upper": 0.3872,
+            "lower": 0.0,
+            "robust": -0.44732144926355166,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.290494314650592
+          }
+        },
+        {
+          "n": 128,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.2347805605110277,
+            "upper": 0.2347805605110277,
+            "lower": 0.0,
+            "robust": -0.16010764524629711,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.2282566657095079
+          }
+        },
+        {
+          "n": 512,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.1346474790285815,
+            "upper": 0.1346474790285815,
+            "lower": 0.0,
+            "robust": -0.05199207292812971,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.1483021101641252
+          }
+        },
+        {
+          "n": 2048,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.07654857125467866,
+            "upper": 0.08216566131316305,
+            "lower": 0.005617090058484389,
+            "robust": 0.005617090058484375,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.09767913734776588
+          }
+        }
+      ]
+    },
+    {
+      "law": 1,
+      "kappa": 3.0,
+      "replicate": 4,
+      "looks": [
+        {
+          "n": 32,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.3872,
+            "upper": 0.3872,
+            "lower": 0.0,
+            "robust": -0.4684539425989468,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.31578076182422155
+          }
+        },
+        {
+          "n": 128,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.2687955134505365,
+            "upper": 0.2687955134505365,
+            "lower": 0.0,
+            "robust": -0.1821745976484394,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.25539143891677935
+          }
+        },
+        {
+          "n": 512,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.14049487034708505,
+            "upper": 0.14049487034708505,
+            "lower": 0.0,
+            "robust": -0.057437712903644744,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.17508222854754135
+          }
+        },
+        {
+          "n": 2048,
+          "baseline": {
+            "coverage": true,
+            "action": "switch",
+            "width": 0.07624614978302982,
+            "upper": 0.10011676462925204,
+            "lower": 0.023870614846222216,
+            "robust": 0.023870614846222188,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.10058754844833859
+          }
+        }
+      ]
+    },
+    {
+      "law": 1,
+      "kappa": 3.0,
+      "replicate": 5,
+      "looks": [
+        {
+          "n": 32,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.3872,
+            "upper": 0.3872,
+            "lower": 0.0,
+            "robust": -0.4841068969450238,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.3006343180252306
+          }
+        },
+        {
+          "n": 128,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.2349035790429915,
+            "upper": 0.2349035790429915,
+            "lower": 0.0,
+            "robust": -0.17673759283771465,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.22756158733413787
+          }
+        },
+        {
+          "n": 512,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.14310334140859135,
+            "upper": 0.14310334140859135,
+            "lower": 0.0,
+            "robust": -0.06126953481205664,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.15984262832910817
+          }
+        },
+        {
+          "n": 2048,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.07827762900843742,
+            "upper": 0.08801487987542302,
+            "lower": 0.009737250866985597,
+            "robust": 0.009737250866985597,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.10427450197098007
+          }
+        }
+      ]
+    },
+    {
+      "law": 1,
+      "kappa": 3.0,
+      "replicate": 6,
+      "looks": [
+        {
+          "n": 32,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.3872,
+            "upper": 0.3872,
+            "lower": 0.0,
+            "robust": -0.4686865950723492,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.3008116479168722
+          }
+        },
+        {
+          "n": 128,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.2384928223710779,
+            "upper": 0.2384928223710779,
+            "lower": 0.0,
+            "robust": -0.19069766638011001,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.23048435912667425
+          }
+        },
+        {
+          "n": 512,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.15016495079699854,
+            "upper": 0.15016495079699854,
+            "lower": 0.0,
+            "robust": -0.05599092407582915,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.16695660325998782
+          }
+        },
+        {
+          "n": 2048,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.07736953390539555,
+            "upper": 0.0874791026453119,
+            "lower": 0.01010956873991635,
+            "robust": 0.010109568739916336,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.10373908420562443
+          }
+        }
+      ]
+    },
+    {
+      "law": 1,
+      "kappa": 3.0,
+      "replicate": 7,
+      "looks": [
+        {
+          "n": 32,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.3872,
+            "upper": 0.3872,
+            "lower": 0.0,
+            "robust": -0.4586411984708309,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.30023648412947596
+          }
+        },
+        {
+          "n": 128,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.2598015412205589,
+            "upper": 0.2598015412205589,
+            "lower": 0.0,
+            "robust": -0.17562519596049553,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.23542517868892393
+          }
+        },
+        {
+          "n": 512,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.12584396013487234,
+            "upper": 0.12584396013487234,
+            "lower": 0.0,
+            "robust": -0.05792887337953037,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.143826125896947
+          }
+        },
+        {
+          "n": 2048,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.07621742871443074,
+            "upper": 0.09236376199734556,
+            "lower": 0.016146333282914815,
+            "robust": 0.016146333282914815,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.10228066780974938
+          }
+        }
+      ]
+    },
+    {
+      "law": 1,
+      "kappa": 30.0,
+      "replicate": 0,
+      "looks": [
+        {
+          "n": 32,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.3872,
+            "upper": 0.3872,
+            "lower": 0.0,
+            "robust": -0.45768854967280304,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.29688871361507385
+          }
+        },
+        {
+          "n": 128,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.21969442812755588,
+            "upper": 0.21969442812755588,
+            "lower": 0.0,
+            "robust": -0.15684090222475017,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.22765768021941732
+          }
+        },
+        {
+          "n": 512,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.09133429181421816,
+            "upper": 0.09133429181421816,
+            "lower": 0.0,
+            "robust": -0.046517031016738423,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.13971846424106227
+          }
+        },
+        {
+          "n": 2048,
+          "baseline": {
+            "coverage": true,
+            "action": "switch",
+            "width": 0.032864637115708153,
+            "upper": 0.0636771455133347,
+            "lower": 0.030812508397626545,
+            "robust": 0.03081250839762656,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.09772647327212071
+          }
+        }
+      ]
+    },
+    {
+      "law": 1,
+      "kappa": 30.0,
+      "replicate": 1,
+      "looks": [
+        {
+          "n": 32,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.3872,
+            "upper": 0.3872,
+            "lower": 0.0,
+            "robust": -0.43969603240848093,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.30761624437619384
+          }
+        },
+        {
+          "n": 128,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.2199574760655945,
+            "upper": 0.2199574760655945,
+            "lower": 0.0,
+            "robust": -0.13646105221706292,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.2321133494845321
+          }
+        },
+        {
+          "n": 512,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.09883193464502242,
+            "upper": 0.09883193464502242,
+            "lower": 0.0,
+            "robust": -0.046550220282179755,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.1545386288704045
+          }
+        },
+        {
+          "n": 2048,
+          "baseline": {
+            "coverage": true,
+            "action": "switch",
+            "width": 0.03370145194857167,
+            "upper": 0.06343469729027668,
+            "lower": 0.029733245341705003,
+            "robust": 0.029733245341705017,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.09390476879610098
+          }
+        }
+      ]
+    },
+    {
+      "law": 1,
+      "kappa": 30.0,
+      "replicate": 2,
+      "looks": [
+        {
+          "n": 32,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.3872,
+            "upper": 0.3872,
+            "lower": 0.0,
+            "robust": -0.45645471402289045,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.282410618554267
+          }
+        },
+        {
+          "n": 128,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.22773676585893138,
+            "upper": 0.22773676585893138,
+            "lower": 0.0,
+            "robust": -0.14460684152230702,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.2176151978214679
+          }
+        },
+        {
+          "n": 512,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.09856938231219815,
+            "upper": 0.09856938231219815,
+            "lower": 0.0,
+            "robust": -0.04135319500584512,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.14038354366518987
+          }
+        },
+        {
+          "n": 2048,
+          "baseline": {
+            "coverage": true,
+            "action": "switch",
+            "width": 0.03279969482166897,
+            "upper": 0.06877587444611163,
+            "lower": 0.03597617962444266,
+            "robust": 0.03597617962444266,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.09484226269289917
+          }
+        }
+      ]
+    },
+    {
+      "law": 1,
+      "kappa": 30.0,
+      "replicate": 3,
+      "looks": [
+        {
+          "n": 32,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.3872,
+            "upper": 0.3872,
+            "lower": 0.0,
+            "robust": -0.46746715827042357,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.29449609238362545
+          }
+        },
+        {
+          "n": 128,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.1986126053035468,
+            "upper": 0.1986126053035468,
+            "lower": 0.0,
+            "robust": -0.1433181559888987,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.21100887987417485
+          }
+        },
+        {
+          "n": 512,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.0939826089609102,
+            "upper": 0.0939826089609102,
+            "lower": 0.0,
+            "robust": -0.04484925465113469,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.14305386246711316
+          }
+        },
+        {
+          "n": 2048,
+          "baseline": {
+            "coverage": true,
+            "action": "switch",
+            "width": 0.03370872873923056,
+            "upper": 0.06397354633679628,
+            "lower": 0.03026481759756572,
+            "robust": 0.03026481759756572,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.09461317785691103
+          }
+        }
+      ]
+    },
+    {
+      "law": 1,
+      "kappa": 30.0,
+      "replicate": 4,
+      "looks": [
+        {
+          "n": 32,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.3872,
+            "upper": 0.3872,
+            "lower": 0.0,
+            "robust": -0.45632229398757074,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.29403632306868666
+          }
+        },
+        {
+          "n": 128,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.22314365700497868,
+            "upper": 0.22314365700497868,
+            "lower": 0.0,
+            "robust": -0.1413285428866581,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.23087118619356467
+          }
+        },
+        {
+          "n": 512,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.09428401315102466,
+            "upper": 0.09428401315102466,
+            "lower": 0.0,
+            "robust": -0.04154523002961223,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.146996432478781
+          }
+        },
+        {
+          "n": 2048,
+          "baseline": {
+            "coverage": true,
+            "action": "switch",
+            "width": 0.03333068502555185,
+            "upper": 0.0642032306129485,
+            "lower": 0.030872545587396646,
+            "robust": 0.03087254558739666,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.09731185454358038
+          }
+        }
+      ]
+    },
+    {
+      "law": 1,
+      "kappa": 30.0,
+      "replicate": 5,
+      "looks": [
+        {
+          "n": 32,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.3872,
+            "upper": 0.3872,
+            "lower": 0.0,
+            "robust": -0.45934993929308787,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.3020576449882103
+          }
+        },
+        {
+          "n": 128,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.22055998086071155,
+            "upper": 0.22055998086071155,
+            "lower": 0.0,
+            "robust": -0.15040549112104645,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.23409634018088193
+          }
+        },
+        {
+          "n": 512,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.09546727014813917,
+            "upper": 0.09546727014813917,
+            "lower": 0.0,
+            "robust": -0.04478910155844994,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.1547677845512801
+          }
+        },
+        {
+          "n": 2048,
+          "baseline": {
+            "coverage": true,
+            "action": "switch",
+            "width": 0.033129511310849874,
+            "upper": 0.06703244363868018,
+            "lower": 0.0339029323278303,
+            "robust": 0.03390293232783029,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.09617268888615156
+          }
+        }
+      ]
+    },
+    {
+      "law": 1,
+      "kappa": 30.0,
+      "replicate": 6,
+      "looks": [
+        {
+          "n": 32,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.3872,
+            "upper": 0.3872,
+            "lower": 0.0,
+            "robust": -0.4668493242069141,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.30326873908011126
+          }
+        },
+        {
+          "n": 128,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.23805271822836827,
+            "upper": 0.23805271822836827,
+            "lower": 0.0,
+            "robust": -0.15326538735711123,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.24037733164503639
+          }
+        },
+        {
+          "n": 512,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.10160212145289838,
+            "upper": 0.10160212145289838,
+            "lower": 0.0,
+            "robust": -0.04251155767744065,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.15431102211344733
+          }
+        },
+        {
+          "n": 2048,
+          "baseline": {
+            "coverage": true,
+            "action": "switch",
+            "width": 0.03342295955785857,
+            "upper": 0.06627514038078192,
+            "lower": 0.03285218082292335,
+            "robust": 0.03285218082292332,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.09750330658767083
+          }
+        }
+      ]
+    },
+    {
+      "law": 1,
+      "kappa": 30.0,
+      "replicate": 7,
+      "looks": [
+        {
+          "n": 32,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.3872,
+            "upper": 0.3872,
+            "lower": 0.0,
+            "robust": -0.4633584719379735,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.2896547486459883
+          }
+        },
+        {
+          "n": 128,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.20961983117224917,
+            "upper": 0.20961983117224917,
+            "lower": 0.0,
+            "robust": -0.14879432926537903,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.21330517378948474
+          }
+        },
+        {
+          "n": 512,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.09276363652225558,
+            "upper": 0.09276363652225558,
+            "lower": 0.0,
+            "robust": -0.04587636939656675,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.1409319359449731
+          }
+        },
+        {
+          "n": 2048,
+          "baseline": {
+            "coverage": true,
+            "action": "switch",
+            "width": 0.032463245832583004,
+            "upper": 0.06776464413162787,
+            "lower": 0.03530139829904487,
+            "robust": 0.035301398299044856,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.09868071836880773
+          }
+        }
+      ]
+    },
+    {
+      "law": 2,
+      "kappa": 0.3,
+      "replicate": 0,
+      "looks": [
+        {
+          "n": 32,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.3872,
+            "upper": 0.3872,
+            "lower": 0.0,
+            "robust": -0.47029557269647504,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.30533106546691907
+          }
+        },
+        {
+          "n": 128,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.24958571333455978,
+            "upper": 0.24958571333455978,
+            "lower": 0.0,
+            "robust": -0.23532847927083628,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.21325022862153523
+          }
+        },
+        {
+          "n": 512,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.16455175095094887,
+            "upper": 0.16455175095094887,
+            "lower": 0.0,
+            "robust": -0.09363142371136257,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.1594973456373825
+          }
+        },
+        {
+          "n": 2048,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.11952808516440297,
+            "upper": 0.11952808516440297,
+            "lower": 0.0,
+            "robust": -0.03759809494855959,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.11154042113156415
+          }
+        }
+      ]
+    },
+    {
+      "law": 2,
+      "kappa": 0.3,
+      "replicate": 1,
+      "looks": [
+        {
+          "n": 32,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.3872,
+            "upper": 0.3872,
+            "lower": 0.0,
+            "robust": -0.44676877741212295,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.2750846838608736
+          }
+        },
+        {
+          "n": 128,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.2739407728206282,
+            "upper": 0.2739407728206282,
+            "lower": 0.0,
+            "robust": -0.2222140492055008,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.2261197284107828
+          }
+        },
+        {
+          "n": 512,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.15423117406049233,
+            "upper": 0.15423117406049233,
+            "lower": 0.0,
+            "robust": -0.10582844260015128,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.14425593323415903
+          }
+        },
+        {
+          "n": 2048,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.11870848427509222,
+            "upper": 0.11870848427509222,
+            "lower": 0.0,
+            "robust": -0.03595580025381584,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.11074667750057338
+          }
+        }
+      ]
+    },
+    {
+      "law": 2,
+      "kappa": 0.3,
+      "replicate": 2,
+      "looks": [
+        {
+          "n": 32,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.3872,
+            "upper": 0.3872,
+            "lower": 0.0,
+            "robust": -0.45727929312627663,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.31623346992796164
+          }
+        },
+        {
+          "n": 128,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.2763970402240643,
+            "upper": 0.2763970402240643,
+            "lower": 0.0,
+            "robust": -0.2378445867224278,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.23998895746925217
+          }
+        },
+        {
+          "n": 512,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.150904747925876,
+            "upper": 0.150904747925876,
+            "lower": 0.0,
+            "robust": -0.10751238248425349,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.1479287270169529
+          }
+        },
+        {
+          "n": 2048,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.10107769393159591,
+            "upper": 0.10107769393159591,
+            "lower": 0.0,
+            "robust": -0.04254492363767029,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.09421129420195101
+          }
+        }
+      ]
+    },
+    {
+      "law": 2,
+      "kappa": 0.3,
+      "replicate": 3,
+      "looks": [
+        {
+          "n": 32,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.3872,
+            "upper": 0.3872,
+            "lower": 0.0,
+            "robust": -0.49280000000000007,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.2955215305488686
+          }
+        },
+        {
+          "n": 128,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.3037449411136152,
+            "upper": 0.3037449411136152,
+            "lower": 0.0,
+            "robust": -0.2230588306987329,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.2637052888997939
+          }
+        },
+        {
+          "n": 512,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.19654097133494935,
+            "upper": 0.19654097133494935,
+            "lower": 0.0,
+            "robust": -0.09569270172837144,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.18940967830721825
+          }
+        },
+        {
+          "n": 2048,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.10997690568046724,
+            "upper": 0.10997690568046724,
+            "lower": 0.0,
+            "robust": -0.041698815048279464,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.1084977061480564
+          }
+        }
+      ]
+    },
+    {
+      "law": 2,
+      "kappa": 0.3,
+      "replicate": 4,
+      "looks": [
+        {
+          "n": 32,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.3872,
+            "upper": 0.3872,
+            "lower": 0.0,
+            "robust": -0.4927999999999999,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.2886559761413553
+          }
+        },
+        {
+          "n": 128,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.27611152421714424,
+            "upper": 0.27611152421714424,
+            "lower": 0.0,
+            "robust": -0.2198929653806719,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.22939933923624542
+          }
+        },
+        {
+          "n": 512,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.16543380138045571,
+            "upper": 0.16543380138045571,
+            "lower": 0.0,
+            "robust": -0.10536774015858397,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.15668642574175612
+          }
+        },
+        {
+          "n": 2048,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.1050142680855661,
+            "upper": 0.1050142680855661,
+            "lower": 0.0,
+            "robust": -0.041536025312112035,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.1048590646913111
+          }
+        }
+      ]
+    },
+    {
+      "law": 2,
+      "kappa": 0.3,
+      "replicate": 5,
+      "looks": [
+        {
+          "n": 32,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.3872,
+            "upper": 0.3872,
+            "lower": 0.0,
+            "robust": -0.4331746141223498,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.3334632444974078
+          }
+        },
+        {
+          "n": 128,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.3017455046254158,
+            "upper": 0.3017455046254158,
+            "lower": 0.0,
+            "robust": -0.22878508348908763,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.24710702565351977
+          }
+        },
+        {
+          "n": 512,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.16544706004306928,
+            "upper": 0.16544706004306928,
+            "lower": 0.0,
+            "robust": -0.11023326342701889,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.16836222640276896
+          }
+        },
+        {
+          "n": 2048,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.11031596895557176,
+            "upper": 0.11031596895557176,
+            "lower": 0.0,
+            "robust": -0.04642800736384764,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.11002323245960685
+          }
+        }
+      ]
+    },
+    {
+      "law": 2,
+      "kappa": 0.3,
+      "replicate": 6,
+      "looks": [
+        {
+          "n": 32,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.3872,
+            "upper": 0.3872,
+            "lower": 0.0,
+            "robust": -0.4842845559543795,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.3052541504992252
+          }
+        },
+        {
+          "n": 128,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.283684083917153,
+            "upper": 0.283684083917153,
+            "lower": 0.0,
+            "robust": -0.2292274210529543,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.24594618411873964
+          }
+        },
+        {
+          "n": 512,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.1917008560402954,
+            "upper": 0.1917008560402954,
+            "lower": 0.0,
+            "robust": -0.0992141159254008,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.17462313080163183
+          }
+        },
+        {
+          "n": 2048,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.1203843699670482,
+            "upper": 0.1203843699670482,
+            "lower": 0.0,
+            "robust": -0.049158439832072326,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.11602731099848668
+          }
+        }
+      ]
+    },
+    {
+      "law": 2,
+      "kappa": 0.3,
+      "replicate": 7,
+      "looks": [
+        {
+          "n": 32,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.3872,
+            "upper": 0.3872,
+            "lower": 0.0,
+            "robust": -0.46980783220752387,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.30157507055891475
+          }
+        },
+        {
+          "n": 128,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.20882935766096603,
+            "upper": 0.20882935766096603,
+            "lower": 0.0,
+            "robust": -0.22955293383671704,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.16426659279472686
+          }
+        },
+        {
+          "n": 512,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.16611791594617048,
+            "upper": 0.16611791594617048,
+            "lower": 0.0,
+            "robust": -0.09130282848108688,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.128789097935811
+          }
+        },
+        {
+          "n": 2048,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.10909516943698346,
+            "upper": 0.10909516943698346,
+            "lower": 0.0,
+            "robust": -0.02816973617374363,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.09274815484866505
+          }
+        }
+      ]
+    },
+    {
+      "law": 2,
+      "kappa": 3.0,
+      "replicate": 0,
+      "looks": [
+        {
+          "n": 32,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.3872,
+            "upper": 0.3872,
+            "lower": 0.0,
+            "robust": -0.4577042169111389,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.2845018202198798
+          }
+        },
+        {
+          "n": 128,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.21100820697821981,
+            "upper": 0.21100820697821981,
+            "lower": 0.0,
+            "robust": -0.17720914696726647,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.20751368965962422
+          }
+        },
+        {
+          "n": 512,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.13679710120620864,
+            "upper": 0.13679710120620864,
+            "lower": 0.0,
+            "robust": -0.06866505938932616,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.15288535300498401
+          }
+        },
+        {
+          "n": 2048,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.09615862187675608,
+            "upper": 0.09615862187675608,
+            "lower": 0.0,
+            "robust": -0.019460050407642093,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.10487292429611719
+          }
+        }
+      ]
+    },
+    {
+      "law": 2,
+      "kappa": 3.0,
+      "replicate": 1,
+      "looks": [
+        {
+          "n": 32,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.3872,
+            "upper": 0.3872,
+            "lower": 0.0,
+            "robust": -0.4486726138879283,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.29399479150396807
+          }
+        },
+        {
+          "n": 128,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.27979921831287125,
+            "upper": 0.27979921831287125,
+            "lower": 0.0,
+            "robust": -0.18586283195044123,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.23667303048973376
+          }
+        },
+        {
+          "n": 512,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.1327008420101245,
+            "upper": 0.1327008420101245,
+            "lower": 0.0,
+            "robust": -0.0544399202420503,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.15586426041304297
+          }
+        },
+        {
+          "n": 2048,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.08490517488932824,
+            "upper": 0.08490517488932824,
+            "lower": 0.0,
+            "robust": -0.011214258470654548,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.09729057338741867
+          }
+        }
+      ]
+    },
+    {
+      "law": 2,
+      "kappa": 3.0,
+      "replicate": 2,
+      "looks": [
+        {
+          "n": 32,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.3872,
+            "upper": 0.3872,
+            "lower": 0.0,
+            "robust": -0.4817043719488677,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.3030676749474671
+          }
+        },
+        {
+          "n": 128,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.2633581817725708,
+            "upper": 0.2633581817725708,
+            "lower": 0.0,
+            "robust": -0.1919040003672615,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.23695657227818817
+          }
+        },
+        {
+          "n": 512,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.13405643417521257,
+            "upper": 0.13405643417521257,
+            "lower": 0.0,
+            "robust": -0.06845687859997701,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.16604948131433053
+          }
+        },
+        {
+          "n": 2048,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.08699247775100255,
+            "upper": 0.08699247775100255,
+            "lower": 0.0,
+            "robust": -0.02188830246468859,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.10077225687867811
+          }
+        }
+      ]
+    },
+    {
+      "law": 2,
+      "kappa": 3.0,
+      "replicate": 3,
+      "looks": [
+        {
+          "n": 32,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.3872,
+            "upper": 0.3872,
+            "lower": 0.0,
+            "robust": -0.4610834072794409,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.2950945414376155
+          }
+        },
+        {
+          "n": 128,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.22173849315992838,
+            "upper": 0.22173849315992838,
+            "lower": 0.0,
+            "robust": -0.18040132206107484,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.20575825587508526
+          }
+        },
+        {
+          "n": 512,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.09506050112882801,
+            "upper": 0.09506050112882801,
+            "lower": 0.0,
+            "robust": -0.06506987249671402,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.12122764284563017
+          }
+        },
+        {
+          "n": 2048,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.07754739918376678,
+            "upper": 0.07754739918376678,
+            "lower": 0.0,
+            "robust": -0.027490089429489578,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.08602774295161802
+          }
+        }
+      ]
+    },
+    {
+      "law": 2,
+      "kappa": 3.0,
+      "replicate": 4,
+      "looks": [
+        {
+          "n": 32,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.3872,
+            "upper": 0.3872,
+            "lower": 0.0,
+            "robust": -0.4903554890975062,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.24779992087954056
+          }
+        },
+        {
+          "n": 128,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.18049988335588543,
+            "upper": 0.18049988335588543,
+            "lower": 0.0,
+            "robust": -0.1727660732124377,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.16368122948035554
+          }
+        },
+        {
+          "n": 512,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.09789017503834066,
+            "upper": 0.09789017503834066,
+            "lower": 0.0,
+            "robust": -0.07366017577306139,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.09939937140361506
+          }
+        },
+        {
+          "n": 2048,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.08113548561187524,
+            "upper": 0.08113548561187524,
+            "lower": 0.0,
+            "robust": -0.02180673413750417,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.07839052267758495
+          }
+        }
+      ]
+    },
+    {
+      "law": 2,
+      "kappa": 3.0,
+      "replicate": 5,
+      "looks": [
+        {
+          "n": 32,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.3872,
+            "upper": 0.3872,
+            "lower": 0.0,
+            "robust": -0.46306993456086804,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.3104480291054185
+          }
+        },
+        {
+          "n": 128,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.3003559505894407,
+            "upper": 0.3003559505894407,
+            "lower": 0.0,
+            "robust": -0.17001148209070507,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.26196025615307855
+          }
+        },
+        {
+          "n": 512,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.12546044960134864,
+            "upper": 0.12546044960134864,
+            "lower": 0.0,
+            "robust": -0.07124186632428609,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.1569227276005302
+          }
+        },
+        {
+          "n": 2048,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.08368407658848112,
+            "upper": 0.08368407658848112,
+            "lower": 0.0,
+            "robust": -0.023491869134842053,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.10267820430713165
+          }
+        }
+      ]
+    },
+    {
+      "law": 2,
+      "kappa": 3.0,
+      "replicate": 6,
+      "looks": [
+        {
+          "n": 32,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.3872,
+            "upper": 0.3872,
+            "lower": 0.0,
+            "robust": -0.44696229752744693,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.28944489595680695
+          }
+        },
+        {
+          "n": 128,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.22059298544005052,
+            "upper": 0.22059298544005052,
+            "lower": 0.0,
+            "robust": -0.1774367081578795,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.2036526282479197
+          }
+        },
+        {
+          "n": 512,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.11536098726370245,
+            "upper": 0.11536098726370245,
+            "lower": 0.0,
+            "robust": -0.06341702560611928,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.1384804178181674
+          }
+        },
+        {
+          "n": 2048,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.0782405594791065,
+            "upper": 0.0782405594791065,
+            "lower": 0.0,
+            "robust": -0.021594781974466015,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.08687808753367338
+          }
+        }
+      ]
+    },
+    {
+      "law": 2,
+      "kappa": 3.0,
+      "replicate": 7,
+      "looks": [
+        {
+          "n": 32,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.3872,
+            "upper": 0.3872,
+            "lower": 0.0,
+            "robust": -0.46265369891453245,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.2790701944008141
+          }
+        },
+        {
+          "n": 128,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.21736593086422695,
+            "upper": 0.21736593086422695,
+            "lower": 0.0,
+            "robust": -0.18103983354865494,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.19574606846274
+          }
+        },
+        {
+          "n": 512,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.13097291813089662,
+            "upper": 0.13097291813089662,
+            "lower": 0.0,
+            "robust": -0.07498758068624312,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.13421142956687343
+          }
+        },
+        {
+          "n": 2048,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.08599294606260785,
+            "upper": 0.08599294606260785,
+            "lower": 0.0,
+            "robust": -0.019748913695582293,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.09341967171901308
+          }
+        }
+      ]
+    },
+    {
+      "law": 2,
+      "kappa": 30.0,
+      "replicate": 0,
+      "looks": [
+        {
+          "n": 32,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.3872,
+            "upper": 0.3872,
+            "lower": 0.0,
+            "robust": -0.46470861724223206,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.28205961113235717
+          }
+        },
+        {
+          "n": 128,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.2233440031188046,
+            "upper": 0.2233440031188046,
+            "lower": 0.0,
+            "robust": -0.1468303400126209,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.2135091637009227
+          }
+        },
+        {
+          "n": 512,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.0998013549305374,
+            "upper": 0.0998013549305374,
+            "lower": 0.0,
+            "robust": -0.05100237007085523,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.14568581866336777
+          }
+        },
+        {
+          "n": 2048,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.06776771781096118,
+            "upper": 0.06776771781096118,
+            "lower": 0.0,
+            "robust": -0.007027978619143255,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.09891026598293004
+          }
+        }
+      ]
+    },
+    {
+      "law": 2,
+      "kappa": 30.0,
+      "replicate": 1,
+      "looks": [
+        {
+          "n": 32,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.3872,
+            "upper": 0.3872,
+            "lower": 0.0,
+            "robust": -0.4475587495862377,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.2887601265664828
+          }
+        },
+        {
+          "n": 128,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.22067914432287555,
+            "upper": 0.22067914432287555,
+            "lower": 0.0,
+            "robust": -0.1415522733503912,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.21763562933688357
+          }
+        },
+        {
+          "n": 512,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.09147160344121083,
+            "upper": 0.09147160344121083,
+            "lower": 0.0,
+            "robust": -0.05620604404515733,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.14099194226386386
+          }
+        },
+        {
+          "n": 2048,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.06638183206081517,
+            "upper": 0.06638183206081517,
+            "lower": 0.0,
+            "robust": -0.005969290736340449,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.09289707096915309
+          }
+        }
+      ]
+    },
+    {
+      "law": 2,
+      "kappa": 30.0,
+      "replicate": 2,
+      "looks": [
+        {
+          "n": 32,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.3872,
+            "upper": 0.3872,
+            "lower": 0.0,
+            "robust": -0.4523789858344155,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.2954625978667918
+          }
+        },
+        {
+          "n": 128,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.2279283242523482,
+            "upper": 0.2279283242523482,
+            "lower": 0.0,
+            "robust": -0.12564820706441704,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.22747163869420528
+          }
+        },
+        {
+          "n": 512,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.09044901208496346,
+            "upper": 0.09044901208496346,
+            "lower": 0.0,
+            "robust": -0.052701763531598333,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.14673042777863513
+          }
+        },
+        {
+          "n": 2048,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.06481031383219163,
+            "upper": 0.06481031383219163,
+            "lower": 0.0,
+            "robust": -0.005189944680286218,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.09592667144681272
+          }
+        }
+      ]
+    },
+    {
+      "law": 2,
+      "kappa": 30.0,
+      "replicate": 3,
+      "looks": [
+        {
+          "n": 32,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.3872,
+            "upper": 0.3872,
+            "lower": 0.0,
+            "robust": -0.47867718845978396,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.29475634169112425
+          }
+        },
+        {
+          "n": 128,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.20819418156618164,
+            "upper": 0.20819418156618164,
+            "lower": 0.0,
+            "robust": -0.1399629346673285,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.21582073741471203
+          }
+        },
+        {
+          "n": 512,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.08940951425507529,
+            "upper": 0.08940951425507529,
+            "lower": 0.0,
+            "robust": -0.0491583668956302,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.13724209110740054
+          }
+        },
+        {
+          "n": 2048,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.062061415179020744,
+            "upper": 0.062061415179020744,
+            "lower": 0.0,
+            "robust": -0.007410766953886483,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.09168127417437424
+          }
+        }
+      ]
+    },
+    {
+      "law": 2,
+      "kappa": 30.0,
+      "replicate": 4,
+      "looks": [
+        {
+          "n": 32,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.3872,
+            "upper": 0.3872,
+            "lower": 0.0,
+            "robust": -0.44619793459209406,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.2851433124244376
+          }
+        },
+        {
+          "n": 128,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.20737737141477441,
+            "upper": 0.20737737141477441,
+            "lower": 0.0,
+            "robust": -0.1383557157655892,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.20932367947216257
+          }
+        },
+        {
+          "n": 512,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.08665611951318103,
+            "upper": 0.08665611951318103,
+            "lower": 0.0,
+            "robust": -0.052976590162702134,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.13556419774067538
+          }
+        },
+        {
+          "n": 2048,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.06605422195283563,
+            "upper": 0.06605422195283563,
+            "lower": 0.0,
+            "robust": -0.006984053520354194,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.0911210672032409
+          }
+        }
+      ]
+    },
+    {
+      "law": 2,
+      "kappa": 30.0,
+      "replicate": 5,
+      "looks": [
+        {
+          "n": 32,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.3872,
+            "upper": 0.3872,
+            "lower": 0.0,
+            "robust": -0.46116078229509117,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.29574729753336093
+          }
+        },
+        {
+          "n": 128,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.21422828192791393,
+            "upper": 0.21422828192791393,
+            "lower": 0.0,
+            "robust": -0.14883329952149627,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.22096689616547752
+          }
+        },
+        {
+          "n": 512,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.09236969614505812,
+            "upper": 0.09236969614505812,
+            "lower": 0.0,
+            "robust": -0.05403688078752844,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.14579841745992106
+          }
+        },
+        {
+          "n": 2048,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.06453090586914334,
+            "upper": 0.06453090586914334,
+            "lower": 0.0,
+            "robust": -0.007022913968087241,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.09473764608778626
+          }
+        }
+      ]
+    },
+    {
+      "law": 2,
+      "kappa": 30.0,
+      "replicate": 6,
+      "looks": [
+        {
+          "n": 32,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.3872,
+            "upper": 0.3872,
+            "lower": 0.0,
+            "robust": -0.4459294043007245,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.2791244304562053
+          }
+        },
+        {
+          "n": 128,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.1913595038010015,
+            "upper": 0.1913595038010015,
+            "lower": 0.0,
+            "robust": -0.1420474568774202,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.2004698178560976
+          }
+        },
+        {
+          "n": 512,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.09862375647704918,
+            "upper": 0.09862375647704918,
+            "lower": 0.0,
+            "robust": -0.04943837724291472,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.13724867597464874
+          }
+        },
+        {
+          "n": 2048,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.06568501557069656,
+            "upper": 0.06568501557069656,
+            "lower": 0.0,
+            "robust": -0.005554933880650259,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.09485888333112791
+          }
+        }
+      ]
+    },
+    {
+      "law": 2,
+      "kappa": 30.0,
+      "replicate": 7,
+      "looks": [
+        {
+          "n": 32,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.3872,
+            "upper": 0.3872,
+            "lower": 0.0,
+            "robust": -0.4375864425557272,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.2939887945529206
+          }
+        },
+        {
+          "n": 128,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.2350233597212648,
+            "upper": 0.2350233597212648,
+            "lower": 0.0,
+            "robust": -0.13828145535181402,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.22691771342590206
+          }
+        },
+        {
+          "n": 512,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.09174902840240567,
+            "upper": 0.09174902840240567,
+            "lower": 0.0,
+            "robust": -0.054178472486079654,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.14750041781488615
+          }
+        },
+        {
+          "n": 2048,
+          "baseline": {
+            "coverage": true,
+            "action": "unresolved",
+            "width": 0.06711987749629138,
+            "upper": 0.06711987749629138,
+            "lower": 0.0,
+            "robust": -0.006238945123100026,
+            "false_action": false
+          },
+          "vector": {
+            "coverage": true,
+            "action": "unresolved",
+            "false_action": false,
+            "width": 0.09588443195053759
+          }
+        }
+      ]
+    }
+  ]
+}

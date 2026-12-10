@@ -1,0 +1,44 @@
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tabularx,microtype}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{xcolor,tikz,pgfplots}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.18}
+
+\definecolor{Ink}{HTML}{152C42}
+\definecolor{Muted}{HTML}{516579}
+\definecolor{Grid}{HTML}{DCE5EB}
+\definecolor{Teal}{HTML}{087F72}
+\definecolor{Ocean}{HTML}{326AA3}
+\definecolor{Ochre}{HTML}{AC5C29}
+\definecolor{Mist}{HTML}{EFF4F7}
+\definecolor{Seafoam}{HTML}{E5F2EF}
+\definecolor{Sky}{HTML}{E8F0F8}
+\definecolor{Sand}{HTML}{FAEFE6}
+\pgfplotsset{
+  paperaxis/.style={axis lines=left,axis line style={Muted},tick style={Muted},
+    tick label style={font=\scriptsize,text=Ink},label style={font=\small,text=Ink},
+    title style={font=\small\bfseries,text=Ink,align=center},major grid style={Grid},
+    legend style={draw=none,fill=white,font=\scriptsize,text=Ink,legend cell align=left},
+    every axis plot/.append style={line width=1pt,mark size=1.7pt}}
+}
+\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Q}{\mathcal{Q}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\rng}{\operatorname{rng}}
+\newcommand{\cvar}{\operatorname{Var}}
+\renewcommand{\bibfont}{\small}
+\setlength{\bibsep}{2pt plus .5pt}
+\setlength{\textfloatsep}{15pt plus 3pt minus 4pt}
+\setlength{\floatsep}{12pt plus 3pt minus 3pt}
+\setcounter{topnumber}{3}
+\renewcommand{\topfraction}{.87}
+\renewcommand{\textfraction}{.12}

@@ -1,0 +1,250 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Anytime Certificates for Cost-Aware Multimodal Acquisition from Partially Paired Group Logs},
+  pdfauthor={Anonymous manuscript}
+}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Q}{\mathcal{Q}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\rng}{\operatorname{rng}}
+\newcommand{\cvar}{\operatorname{Var}}
+\DeclareMathOperator*{\argmin}{arg\,min}
+
+\title{Anytime Certificates for Cost-Aware Multimodal Acquisition\\
+from Partially Paired Group Logs}
+\author{Anonymous manuscript}
+\date{8 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+An adaptive acquisition policy can improve accuracy at a given cost only if the available observations support useful decisions about a missing modality. Separate sensor logs can leave that value unidentified, even when their marginal distributions are known. We bound the utility gain of a frozen class of adaptive schedules over the best fixed schedule and certify when a single deployable policy clears a practical threshold. For sampled group logs, we combine anytime-valid constraints from separate and paired streams with a shared feasible joint law. A blocked utility score uses paired residuals and unpaired marginal control variates. The control variates are fitted on a held-out pilot and preserve the score expectation. On 108 matched synthetic trajectories, the proposed method reduced mean final interval width by 11.58\% against cell-wise betting and by 11.35\% against cell-wise betting with running intersection, with zero observed wrong decisions. The reduction against direct paired-score betting was 9.95\%, short of the predetermined 10\% threshold. On 20 held-out CH-SIMS source videos, the optimal adaptive and fixed schedules tied under complete pairing at both tested costs, and group-level certificates remained unresolved. The results quantify both an improvement in identification precision and the sample limitations of the resulting deployment guarantee.
+\end{abstract}
+
+\noindent\textbf{Keywords}\quad Active feature acquisition, partial identification, confidence sequences, multimodal inference, grouped observations
+
+\section{Introduction}
+
+Multimodal inference can acquire audio or video only when the evidence already available justifies the cost. A policy may select one modality first, then decide whether the second is useful. Such decisions are often evaluated retrospectively using complete observations from every modality. Logs collected by separate systems may instead provide each sensor and the outcome without a joint record. This leaves uncertainty about conditional dependence, a quantity that can determine the advantage of adapting acquisition.
+
+We study certification for a finite, frozen policy class. A certificate should determine whether to retain a fixed schedule class, switch to one validated adaptive schedule, or continue collecting evidence. Two questions arise when the joint law is unknown. The best adaptive schedule could have a substantial gain under some compatible joint laws. A single deployable schedule might nevertheless guarantee little under all those laws. Keeping both quantities in the same optimization prevents a law-specific optimal schedule from being treated as a uniformly effective deployment decision.
+
+Our contributions are threefold. First, we express the possible gain and the guaranteed gain under separate panel marginals through linear programs, and give a finite example in which those quantities differ. Second, we construct time-uniform regions for the common joint law when observations arrive in groups. A blocked score combines a paired residual with auxiliary marginal scores and keeps a conditional expectation equal to the target policy contrast. Third, we compare the blocked construction against matched betting controls and test its interpretation on an audiovisual sentiment dataset split by source video. We report both a positive precision result in simulation and the unresolved population decision on real data.
+
+\section{Related work}
+
+\paragraph{Active acquisition.}
+Acquisition-conditioned oracles estimate the value of information for nongreedy acquisition \cite{aco}. Stochastic encodings offer a learned representation for making acquisition decisions from observed features \cite{sefa}. Recent multimedia systems combine modality acquisition with sequential fusion \cite{semarc}. Cost-penalized acquisition has also been analyzed through Lagrangian structure and structural assumptions on the gain curve \cite{bingham}. These approaches motivate the policy class and resource penalty. Our problem begins after the predictors, costs and policy class have been fixed. It asks how much their advantage can be certified from incomplete evidence about the input law.
+
+\paragraph{Partially observed distributions.}
+Data combination can yield sharp bounds on target metrics when the apparent uncertainty comes from an unobserved coupling \cite{kallus}. We apply the same partial-identification principle to the gap between two optimized classes of acquisition schedules and to the performance of one policy chosen before deployment. The common feasible law is used for both sides of every contrast.
+
+\paragraph{Sequential and auxiliary-data inference.}
+Confidence sequences permit inference after data-dependent stopping \cite{howard,betting}. Monte Carlo and auxiliary-data inference use correlated predictions or covariates to reduce uncertainty \cite{ppi}. We use off-pilot linear controls on separately sampled marginal streams. The bounded block scores remain centered at the paired policy contrast, and their bounds constrain the joint law used by all schedules. This specialization retains the physical acquisition constraints and the distinction between a possible gain and a certified switch.
+
+\section{Decision value and partial identification}
+
+Let \(Y\) be a label and \(A,V\) two categorical signals available for acquisition. The joint law \(p\) is a vector over triples \((y,a,v)\). Let \(\D\) be a finite set of deterministic schedules, including a subset \(\F\subseteq\D\) of schedules whose acquisition order and stopping rule are fixed. An adaptive schedule can stop after consulting the value of an acquired signal. Its terminal predictor may use only acquired values. The known vector \(u_d\) gives accuracy utility minus acquisition costs for schedule \(d\) at each triple. Define
+\begin{equation}
+G(p)=\max_{d\in\D}u_d^\top p-\max_{f\in\F}u_f^\top p.
+\end{equation}
+For example, the two marginal panels of \((Y,A)\) and \((Y,V)\) give a set \(\Q\) of possible joint tables. A finite-cohort table uses exact compatibility constraints. Sampled panels give a confidence region as described in Section~\ref{sec:confidence}.
+
+\begin{proposition}
+Let \(\Q\) be a nonempty compact polytope. The lower endpoint \(L=\min_{p\in\Q}G(p)\) and the upper endpoint \(U=\max_{p\in\Q}G(p)\) satisfy
+\begin{align}
+L &= \min_{f\in\F}\min_{p\in\Q}\max_{d\in\D}(u_d-u_f)^\top p,\\
+U &= \max_{d\in\D}\max_{p\in\Q}\min_{f\in\F}(u_d-u_f)^\top p .
+\end{align}
+A single randomized schedule can guarantee the margin
+\begin{equation}
+R=\max_{w\in\Delta(\D)}\min_{\substack{p\in\Q\\f\in\F}}
+       \left(\sum_{d\in\D} w_d u_d-u_f\right)^\top p,
+\label{eq:robust}
+\end{equation}
+where \(R\le L\le U\). All three quantities are computable by linear programming. For convex \(\Q\), the image of \(G\) is the entire interval \([L,U]\).
+\end{proposition}
+
+\begin{proof}
+Writing the negative maximum over fixed schedules as a minimum yields the first two identities. A linear epigraph handles the inner maximum for each fixed schedule in the expression for \(L\). A linear hypograph handles the inner minimum in the expression for \(U\). Any mixture has utility no larger than the law-specific best deterministic schedule, which gives \(R\le L\). Strong linear programming duality yields a joint program for \(R\), with an explicit formulation in Appendix~\ref{app:lp}. Continuity of \(G\) on the connected set \(\Q\) gives the interval claim.
+\end{proof}
+
+\paragraph{A finite separation.}
+Consider two equally frequent labels and binary signals. Set the masses of \(A=1\) with each label to \(0.2,0.2\) and of \(V=1\) to \(0.4,0.1\). The stop, A-only, V-only and joint predictors output respectively \(0\), \(1\), \(V\) and \(\mathbf{1}\{A=V=0\}\). Each optional acquisition costs \(0.12\). For a candidate joint table let \(d=p(Y=1,A=1,V=1)-p(Y=0,A=1,V=1)\); its range is \([-0.2,0]\). The best fixed schedule has utility \(\max(0.50,0.56+d)\) and the best adaptive schedule has utility \(\max(0.50,0.608+d)\). Thus the same marginal panels yield \(L=0\) and \(U=0.048\). The mixture that stops with probability \(0.7\) and otherwise acquires A and continues only when \(A=0\) has the optimal robust guarantee \(R=-0.0276\). Appendix~\ref{app:example} derives this value.
+
+\section{Group-aware confidence regions}\label{sec:confidence}
+
+\subsection{Estimand and sampling}
+
+A group is a subject, source video or other sampling unit. Let \(X\) be the within-group histogram normalized to mass one. The mean full histogram \(p=\E[X]\) is the distribution that first weights groups equally and then draws a record within each group. Repeated observations within a group can be arbitrarily dependent. Each observed stream is a sequence of group histograms with the same conditional mean under its own observed projection of \(p\). Independent groups from a common population suffice. For variance calculations and controlled experiments we use disjoint, independently generated blocks. A favorable confidence width relies on that design; a change in the sampled population requires a new justification.
+
+Cell-wise betting produces simultaneous bounds on entries of the panel marginals and, where available, the paired table. To obtain a confidence sequence for a bounded scalar group score rescaled to \(X_i\in[0,1]\), mix the products \(\prod_{i\le n}[1+\lambda(X_i-\mu)]\) over a frozen positive stake grid, and separately mix the products with the opposite sign. At the true conditional mean \(\mu\), each process is a nonnegative martingale. Inverting both sign tests at threshold \(2/\alpha_j\) gives a band for direction \(j\) with error at most \(\alpha_j\) over all prefixes by Ville's inequality \cite{betting}. We use the same thirteen stakes \(0.9\,2^{-k}, k=0,\ldots,12\) for all compared methods.
+
+\subsection{Blocked control-variate scores}
+
+Let \(M_A,M_V\) project a joint table onto the labeled A and V panels. For a frozen utility direction \(h\), choose coefficient vectors \(\beta_A,\beta_V\) on their respective panel alphabets. At inference block \(i\), collect one paired group \(X_i^P\), \(m_A\) separate A groups and \(m_V\) separate V groups. Let \(\bar X_i^A,\bar X_i^V\) be the means of the separate group histograms in that block. The score is
+\begin{align}
+r_h &= h-M_A^\top\beta_A-M_V^\top\beta_V,\\
+Z_{i,h} &= r_h^\top X_i^P + \beta_A^\top \bar X_i^A + \beta_V^\top \bar X_i^V .
+\label{eq:score}
+\end{align}
+For fixed targets and coefficients, \(\E[Z_{i,h}\mid\mathcal{F}_{i-1}]=h^\top p\) because the two marginal terms cancel in expectation. The sum of the component minima and the sum of their maxima enclose the score for every block. The score is rescaled by these constants before betting. This gives a direct confidence constraint on \(h^\top p\), with one process for the block.
+
+Under independent observations between and within arms at the group level,
+\begin{equation}
+\cvar(Z_{i,h})=\cvar(r_h^\top X_i^P)
+ + m_A^{-1}\cvar(\beta_A^\top X^A)
+ + m_V^{-1}\cvar(\beta_V^\top X^V).
+\end{equation}
+We fit the coefficients on a separate paired pilot by minimizing the empirical version of this sum with a ridge coefficient of \(0.001\). We shrink both coefficient vectors by a common scalar toward zero whenever needed to keep the sum of their three component ranges at most \(1.15\,\rng(h)\). The cap controls worst-case rescaling and the fitting objective addresses variance. The expectation identity holds for every frozen coefficient choice, including a pilot that is too small for precise estimation.
+
+Directions are nonconstant normalized payoff contrasts between the adaptive and fixed policy classes, using the fixed redundancy filtering rule shared by both directional methods. We reserve \(0.8\alpha\) for the cell constraints and \(0.2\alpha\) for the score constraints. The cell constraints can use pilot counts since the directions and their error budget are fixed there. Score inference excludes pilot observations. We intersect the regions across available checkpoints so that every earlier valid constraint remains in force.
+
+\begin{theorem}[Anytime decision guarantee]\label{thm:decision}
+Fix the policy class, score directions, error allocation and block design before inference. Assume each scalar score and cell observation has its stated conditional mean and known bounds. At each prefix retain when \(U<\delta\), switch using the mixture in equation~\eqref{eq:robust} when \(R>\delta\), or abstain. Empty regions trigger abstention. For the procedure with error budget \(\alpha\), the probability of any issued decision contradicting its utility threshold is at most \(\alpha\).
+\end{theorem}
+
+\begin{proof}
+Conditional on the pilot, each blocked score has its frozen range and conditional expectation. Its betting band therefore fails at some inference prefix with probability at most its allocated budget. The cell bands have the corresponding unconditional guarantee. The union bound applies even when the bands share observations. On the simultaneous validity event, the true common law belongs to the intersection at every checkpoint. At this law \(G(p)\le U\), and the selected mixture has a margin at least \(R\) over every fixed schedule. The stop and switch rules thus satisfy their respective utility claims, also when the checkpoint is chosen by the observed evidence.
+\end{proof}
+
+On nonempty nested regions, \(L\) and \(R\) are nondecreasing and \(U\) is nonincreasing. The guarantee concerns the frozen policy and cost model. Selecting among previously inspected methods requires its own error allocation or fresh inference data.
+
+\section{Experiments}
+
+\subsection{Matched group trajectories}
+
+Use the three compatible tables with overlap pairs \((0.20,0.00)\), \((0.10,0.10)\), and \((0.13,0.04)\) from the two-label example above. For each table and concentration \(0.3,3,30\), generate twelve trajectories. Each group histogram contains 64 draws from a group-specific multinomial probability vector drawn from a Dirichlet distribution on the positive support. The Dirichlet center is the appropriate true panel or joint distribution. This yields 108 known-law trajectories with dependence within groups. The independent arms supply a 32-group paired pilot and subsequent blocks of four A groups, four V groups and one paired group. Evaluate after 32, 128, 512 and 1,024 blocks, using a \(0.02\) practical threshold and \(\alpha=0.05\).
+
+Compare the proposed score to current-prefix cell betting, cell betting with the same running intersection, and direct paired scores with the same running intersection and \(80/20\) error split. All methods have the same observed groups at each checkpoint. Every cell method includes the pilot groups; the direct paired-score control can include them in its score bands because it fits no pilot coefficients. We define a win against a comparator as at least a 10\% reduction in mean final interval width, all final intervals comparable, and zero additional wrong actions on the matched paths. The protocol and code were hashed before the run.
+
+\subsection{External audiovisual sentiment}
+
+The original external experiment uses the real CH-SIMS feature release \cite{chsims,mmsa}. All 60 source videos occur in more than one of the release's row-level splits. We therefore use a deterministic hash split by source video, with 40 videos for training and 20 held out. Keep nonneutral clips, yielding 1,393 training clips and 543 held-out clips. The release checksum, record identities and metadata labels were checked before pooling. Source video is the grouping proxy; it does not establish speaker identity across videos.
+
+Mean-pool the available acoustic and visual feature streams using their lengths, and fit separate standardized logistic classifiers with \(C=0.3\) on training videos. Their predictions are binary acquired signals. A training majority prediction is available without acquisition, and training contingency tables determine the terminal predictors. A logistic classifier on concatenated pooled vectors is an early-fusion accuracy reference. The held-out video histogram gives one vote per video for empirical evaluation. For inference, the held-out videos are assigned to eight A groups, eight V groups and four paired groups. Use costs \(0.02,0.08\) and practical threshold \(0.01\). V18 uses the training groups as pilot and replays the previously evaluated held-out groups at two block checkpoints with the original split and prediction rules.
+
+\section{Results}
+
+\subsection{Precision and decisions in the controlled trial}
+
+\begin{table}[htbp]
+\centering
+\caption{Final intervals at the largest simulation checkpoint. The right column is the relative width reduction of blocked scores against the listed comparator. All methods use the same observed groups and total error budget.}
+\label{tab:main}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Method & Width & Retain & Switch & Unresolved & Reduction \\
+\midrule
+Cell betting & 0.04335 & 35 & 21 & 52 & 11.58\% \\
+Cells with intersection & 0.04324 & 35 & 21 & 52 & 11.35\% \\
+Direct paired scores & 0.04257 & 35 & 20 & 53 & 9.95\% \\
+Blocked scores & \textbf{0.03833} & 36 & 21 & 51 & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Blocked scores met the predetermined 10\% criterion against both cell-wise controls. The 9.95\% reduction against direct paired scores is a numerical improvement below the predetermined win threshold. With running intersection on both sides, blocked scores were narrower than cells on 42 paths, tied on 33 and wider on 33. Against direct paired scores the corresponding counts were 39, 63 and six. The evidence supports an average width improvement over the cell controls with heterogeneous path-level effects. Every method retained the true law in its region at all four inspected checkpoints on all 108 paths, and no method issued a wrong decision. The number of final certified actions was 57 for blocked scores and 56 for the stronger cell control.
+
+At the first two checkpoints, both cell controls yielded narrower mean intervals than blocked scores. At concentration \(30\), all three controls gave slightly narrower mean final intervals. Exploratory 95\% paired bootstrap intervals stratified by joint law and concentration were \([9.59,13.52]\%\), \([9.33,13.33]\%\), and \([8.31,11.52]\%\) for the three reductions in Table~\ref{tab:main}. All three intervals include the 10\% threshold. The benchmark wins refer to the observed means under the frozen design.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.93\linewidth]{widths.pdf}
+\caption{Mean width across checkpoints on 108 matched trajectories. Each inference block contains four groups from each separate arm and one paired group. The paired pilot is available from the first checkpoint.}
+\label{fig:widths}
+\end{figure}
+
+The preceding scalar study with a separate seed compared direction-wise betting to grouped Hoeffding, stitched Hoeffding and empirical Bernstein. It reduced mean width by 69.30\%, 61.80\%, and 63.44\%, respectively, but was 0.44\% wider than cell betting. An exploratory vector e-process with outer LP cuts yielded 20.53\% wider intervals than cell betting in a separate 72-path comparison. Pooling dependent records as independent was retained as a misspecification diagnostic. That diagnostic covered the law at all four checkpoints on 44 of 108 trajectories and issued one wrong decision. These outcomes motivate the group unit and the matched strong cell control in Table~\ref{tab:main}.
+
+\subsection{External observations and scope}
+
+\begin{table}[htbp]
+\centering
+\caption{Accuracy on 20 held-out CH-SIMS source videos, equally weighted by video. Early fusion uses the original pooled feature vectors. The schedule comparisons otherwise use binary signals obtained with the frozen audiovisual predictors.}
+\label{tab:chsims}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Frozen prediction rule & Accuracy \\
+\midrule
+Stop with training majority label & 67.70\% \\
+Audio only & 63.72\% \\
+Visual only & 72.16\% \\
+Two binary signals & 72.16\% \\
+Logistic early fusion & 68.79\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Under fully paired held-out histograms, the best adaptive and fixed schedules had the same utility at both costs. At cost \(0.02\), retaining only the empirical panel marginals enlarged the range for the possible gain to \([0,0.0320]\). The complete empirical table had gain zero. At cost \(0.08\), the empirical panel range collapsed to zero. Population confidence regions remained unresolved at both costs for each tested group method. In the V18 replay, all four methods had interval width \(0.49\) at cost \(0.02\) and \(0.46\) at cost \(0.08\) at both checkpoints. The two checkpoints contained four and eight groups per marginal arm and two and four paired groups. The blocked component used one and two paired groups, respectively, while its cell component used all available paired groups.
+
+\section{Discussion}
+
+Identification uncertainty and sampling uncertainty can dominate at different scales. The CH-SIMS panel range at low cost still contains both negligible and practical gains when the empirical joint table is hidden. The population regions in this split are much wider because there are few video groups. Adding a mathematically valid score may have little practical effect at that scale. Conversely, the controlled regime shows that linear auxiliary information can help when the paired arm and the marginal panels have enough groups, yet the strongest paired-score control remains competitive.
+
+The finite policy catalog makes the certificates inspectable and preserves acquisition restrictions. It also limits the policy conclusions to the predictors, costs and alphabets used in the comparison. The frozen binary representation and nominal acquisition costs are deliberate abstractions. The study evaluates a weighted video-level target in a narrowly scoped audiovisual task. Statistical guarantees for another target require observations from its sampling process and an explicit cost model. Data-adaptive selection of which individual groups to pair could improve audit efficiency, but it requires a justified conditional-mean or sampling-design model. The current results use prespecified block allocation.
+
+\section{Conclusion}
+
+Separate modality logs can support an exact range for the advantage of adaptive acquisition without identifying a unique optimal schedule. The proposed blocked scores use auxiliary group panels to tighten time-uniform confidence regions for the same feasible joint law. Controlled trials improve interval width against matched cell betting while preserving correct threshold decisions. The CH-SIMS evaluation illustrates the small-group regime in which abstention remains the supported population action. A practical priority for subsequent work is independent inference with more source groups and measured acquisition costs.
+
+\section*{Data and reproducibility}
+
+The implementation, locked protocols, tests, machine-readable trial outcomes and renderer accompany this manuscript. CH-SIMS is sourced from the original research release \cite{chsims,mmsa}. The released precomputed feature file and its metadata are checksum-verified against values recorded in the reproducibility package. The reference split, thresholds, estimand, simulation seeds and outcome counts are included with the evidence. The external comparison consumes released features and metadata from existing recordings.
+
+\appendix
+\section{LP for a guaranteed mixture}\label{app:lp}
+
+Write the candidate polytope as \(p\ge0,\ \mathbf 1^\top p=1,\ Mp\le b\). For each fixed comparator \(f\), the minimum of \(c_f^\top p\) with \(c_f=\sum_d w_du_d-u_f\) has the dual maximum \(b^\top z_f+\eta_f\) under \(z_f\le0\) and \(M^\top z_f+\eta_f\mathbf 1\le c_f\). Optimize one common \(t\) with \(t\le b^\top z_f+\eta_f\) for every \(f\), and \(w\ge0,\ \mathbf 1^\top w=1\). This program yields \(R\) and its mixture. An infeasible data region is detected before the program and issues no decision.
+
+\section{Algebra of the binary example}\label{app:example}
+
+The unknown overlap masses within the two labels have intervals \([0.1,0.2]\) and \([0,0.1]\), so their difference \(d\) spans \([-0.2,0]\). The two relevant adaptive contenders throughout that range are stopping at \(0.50\) and acquiring A followed by V only when \(A=0\), with utility \(0.608+d\). All other schedules are pointwise dominated by one of these. The best fixed alternatives are stopping and acquiring both signals, whose utility is \(0.56+d\). For the adaptive contender's mixture weight \(w\), the worst difference to the fixed optimum occurs at one endpoint of \(d\) and equals \(\min(-0.092w,-0.06+0.108w)\). Equalizing the terms gives \(w=0.3\), hence \(R=-0.0276\). The optimized regret range is different because it reoptimizes the adaptive schedule for each law.
+
+\begin{thebibliography}{10}
+\bibitem{aco} M. Valancius, M. Lennon, and J. B. Oliva.
+Acquisition conditioned oracle for nongreedy active feature acquisition.
+In \emph{ICML}, PMLR 235, 2024.
+\url{https://proceedings.mlr.press/v235/valancius24a.html}.
+\bibitem{sefa} A. Norcliffe, C. Lee, F. Imrie, M. van der Schaar, and P. Li\`o.
+Stochastic encodings for active feature acquisition.
+In \emph{ICML}, PMLR 267, 2025.
+\url{https://proceedings.mlr.press/v267/norcliffe25a.html}.
+\bibitem{semarc} P. Mohapatra, H. Yang, Y. Sui, S. Xia, B. Lundell, and Q. Zhu.
+Efficient multimodal inference through adaptive acquisition and sequential fusion.
+Preprint, 2026. \url{https://arxiv.org/abs/2610.07466}.
+\bibitem{bingham} J. Bingham.
+The Lagrangian structure of cost-penalized active feature acquisition.
+Preprint, 2026. \url{https://arxiv.org/abs/2610.21919}.
+\bibitem{kallus} N. Kallus, X. Mao, and A. Zhou.
+Assessing algorithmic fairness with unobserved protected class using data combination.
+\url{https://arxiv.org/abs/1906.00285}.
+\bibitem{howard} S. R. Howard, A. Ramdas, J. McAuliffe, and J. Sekhon.
+Time-uniform, nonparametric, nonasymptotic confidence sequences.
+\emph{Annals of Statistics}, 49(2):1055--1080, 2021.
+\url{https://doi.org/10.1214/20-AOS1991}.
+\bibitem{betting} I. Waudby-Smith and A. Ramdas.
+Estimating means of bounded random variables by betting.
+\url{https://arxiv.org/abs/2010.09686}.
+\bibitem{ppi} A. N. Angelopoulos, S. Bates, C. Fannjiang, M. I. Jordan, and T. Zrnic.
+Prediction-powered inference.
+\emph{Science}, 2023. \url{https://arxiv.org/abs/2301.09633}.
+\bibitem{chsims} W. Yu, H. Xu, F. Meng, Y. Zhu, Y. Ma, J. Wu, J. Zou, and K. Yang.
+CH-SIMS: A Chinese multimodal sentiment analysis dataset with fine-grained annotation of modality.
+In \emph{ACL}, pages 3718--3727, 2020.
+\url{https://doi.org/10.18653/v1/2020.acl-main.343}.
+\bibitem{mmsa} THUIAR.
+MMSA multimodal sentiment analysis toolkit and checked feature release.
+\url{https://github.com/thuiar/MMSA}.
+\end{thebibliography}
+\end{document}

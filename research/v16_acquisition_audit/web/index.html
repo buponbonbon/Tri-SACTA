@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <link rel="stylesheet" href="/styles.css">
+  <title>Tri-SACTA · Kiểm định thu nhận</title>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="mark" aria-hidden="true">△</span> Tri-SACTA <span class="version">V16</span></div>
+    <span class="mode"><span></span> Phát lại dữ liệu cảm biến</span>
+  </header>
+  <main>
+    <section class="intro">
+      <div>
+        <h1>Kiểm định thu nhận</h1>
+        <p>Ghép từng cặp tín hiệu để xác minh khi nào nên chuyển sang thu nhận thích ứng.</p>
+      </div>
+      <button type="button" id="export" class="outline" disabled>Tải kết quả</button>
+    </section>
+    <form id="setup" class="panel settings">
+      <label>Ca kiểm định
+        <select id="scenario" name="scenario"></select>
+      </label>
+      <label>Chiến lược ghép
+        <select id="strategy" name="strategy">
+          <option value="lookahead">Dự báo theo lô</option>
+          <option value="directed">Theo ngưỡng quyết định</option>
+          <option value="frechet">Fréchet</option>
+          <option value="witness">Nghiệm cực trị</option>
+          <option value="uniform">Ngẫu nhiên</option>
+          <option value="minimax" disabled>Tối ưu trường hợp xấu nhất</option>
+        </select>
+      </label>
+      <label>Ngân sách cặp
+        <input id="budget" name="budget" type="number" min="0" max="300" step="1" required>
+      </label>
+      <button type="submit" class="primary" id="start">Bắt đầu ca</button>
+    </form>
+    <p id="error" class="error" role="alert" hidden></p>
+    <div class="layout">
+      <section class="panel plot">
+        <div class="section-head">
+          <div><h2>Diễn tiến chứng nhận</h2><p>Chênh lệch utility so với lớp lịch cố định</p></div>
+          <span class="badge" id="plot-status" aria-live="polite">Sẵn sàng</span>
+        </div>
+        <div class="canvas"><canvas id="chart" aria-label="Đồ thị cận trên, lợi ích bảo đảm và ngưỡng theo số cặp" role="img"></canvas></div>
+        <div class="legend">
+          <span><i class="swatch upper"></i> Cận trên khả dĩ</span>
+          <span><i class="swatch robust"></i> Lợi ích bảo đảm</span>
+          <span><i class="swatch threshold"></i> Ngưỡng thực tiễn</span>
+        </div>
+      </section>
+      <section class="panel decision">
+        <h2>Quyết định</h2>
+        <p id="decision-text" class="decision-note" aria-live="polite">Bắt đầu một ca để tính cận từ hai bảng tín hiệu.</p>
+        <dl class="metrics">
+          <div><dt>Cặp đã ghép</dt><dd id="used">—</dd></div>
+          <div><dt>Cận trên</dt><dd id="upper">—</dd></div>
+          <div><dt>Lợi ích bảo đảm</dt><dd id="robust">—</dd></div>
+          <div><dt>Ngưỡng</dt><dd id="margin">—</dd></div>
+        </dl>
+        <div class="actions">
+          <button type="button" id="pair" class="outline" disabled>Ghép 1 cặp</button>
+          <button type="button" id="run" class="primary" disabled>Chạy đến quyết định</button>
+        </div>
+      </section>
+      <section class="panel sample" id="sample-panel" hidden>
+        <div class="section-head">
+          <div><h2>Thử lịch trên một dòng</h2><p>Đo một lượt yêu cầu trong phiên phát lại.</p></div>
+        </div>
+        <form id="sample-form" class="sample-form">
+          <label>Dòng dữ liệu <input id="sample-row" type="number" min="0" step="1" value="0" required></label>
+          <button id="sample-button" class="outline" type="submit">Chạy dự đoán</button>
+        </form>
+        <p id="sample-result" class="sample-result" aria-live="polite" hidden></p>
+      </section>
+      <section class="panel history">
+        <div class="section-head"><div><h2>Nhật ký ghép</h2><p id="history-note">Các tín hiệu đã được mở theo thứ tự kiểm định.</p></div></div>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Cặp</th><th>Ngữ cảnh</th><th>Nhãn</th><th>Tín hiệu A</th><th>Tín hiệu V</th><th>Thời gian xử lý</th></tr></thead>
+            <tbody id="history"><tr><td colspan="6">Chưa có cặp nào.</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="panel benchmark" id="benchmark" hidden>
+        <div class="section-head"><div><h2>Đối chiếu chiến lược</h2><p id="benchmark-scope">Kiểm tra trên người tham gia giữ riêng.</p></div></div>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Chiến lược</th><th>Quyết định</th><th>Chưa quyết định</th><th>Tổng cặp có phạt</th></tr></thead>
+            <tbody id="comparison"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
