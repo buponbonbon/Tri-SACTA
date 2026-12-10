@@ -1,0 +1,27 @@
+\begin{tikzpicture}
+\begin{groupplot}[paperaxis,group style={group size=2 by 1,horizontal sep=2.46cm},
+  width=.448\linewidth,height=4.62cm]
+\nextgroupplot[title={(a) WISDM policy comparison},
+  xmin=-.55,xmax=.43,ymin=.52,ymax=3.22,xtick={-.4,-.2,0,.2,.4},
+  ytick={1,2},yticklabels={Cost .02,Cost .08},
+  xlabel={Utility vs.\ selected catalog (pp)},xmajorgrids,
+  legend pos=north east,legend style={font=\tiny}]
+\draw[Muted,dashed] (axis cs:0,.54) -- (axis cs:0,3.19);
+\addplot[only marks,mark=*,Ocean,error bars/.cd,x dir=both,x explicit]
+  table[x=estimate,y=row,x error minus=left,x error plus=right]{generated/wisdm-aaco.tsv};
+\addlegendentry{Grouped AACO}
+\addplot[only marks,mark=square*,Ochre,error bars/.cd,x dir=both,x explicit]
+  table[x=estimate,y=row,x error minus=left,x error plus=right]{generated/wisdm-entropy_gate.tsv};
+\addlegendentry{Entropy gate}
+\nextgroupplot[title={(b) Upper gain bound by cohort},
+  xmin=-.035,xmax=.57,ymin=.58,ymax=5.2,y dir=reverse,xtick={0,.1,.2,.3,.4,.5},
+  ytick={1,2,3,4},yticklabels={CH-SIMS .02,CH-SIMS .08,WISDM .02,WISDM .08},
+  xlabel={Upper bound \(U\)},xmajorgrids,
+  legend pos=south east,legend style={font=\tiny}]
+\draw[Muted,dashed] (axis cs:.01,.60) -- (axis cs:.01,4.56);
+\addplot[only marks,mark=square*,Ocean] table[x=empirical,y=row]{generated/external-ranges.tsv};
+\addlegendentry{Empirical marginals}
+\addplot[only marks,mark=diamond*,Teal] table[x=upper,y=row]{generated/external-ranges.tsv};
+\addlegendentry{Grouped confidence region}
+\end{groupplot}
+\end{tikzpicture}

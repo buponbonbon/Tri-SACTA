@@ -1,0 +1,288 @@
+{
+  "dataset": "CH-SIMS original",
+  "release_sha256": "c9e20c13ec0454d98bb9c1e520e490c75146bfa2dfeeea78d84de047dbdd442f",
+  "metadata_revision": "b1c55d5b49497ebf53a39eac6d14e35fafc26ebe",
+  "metadata_sha256": "c7cdb97d9270b8cd975fd01cbf9b79e3526162be73634a50e0c622acdf16ae15",
+  "quality": {
+    "train": {
+      "audio": {
+        "non_finite_frames_values": 0,
+        "zero_length_records": 0
+      },
+      "vision": {
+        "non_finite_frames_values": 0,
+        "zero_length_records": 0
+      }
+    },
+    "valid": {
+      "audio": {
+        "non_finite_frames_values": 0,
+        "zero_length_records": 0
+      },
+      "vision": {
+        "non_finite_frames_values": 0,
+        "zero_length_records": 0
+      }
+    },
+    "test": {
+      "audio": {
+        "non_finite_frames_values": 0,
+        "zero_length_records": 0
+      },
+      "vision": {
+        "non_finite_frames_values": 0,
+        "zero_length_records": 0
+      }
+    }
+  },
+  "train_videos": [
+    "video_0024",
+    "video_0003",
+    "video_0050",
+    "video_0010",
+    "video_0045",
+    "video_0030",
+    "video_0023",
+    "video_0041",
+    "video_0029",
+    "video_0022",
+    "video_0001",
+    "video_0004",
+    "video_0019",
+    "video_0039",
+    "video_0036",
+    "video_0009",
+    "video_0015",
+    "video_0059",
+    "video_0051",
+    "video_0032",
+    "video_0043",
+    "video_0005",
+    "video_0007",
+    "video_0057",
+    "video_0008",
+    "video_0027",
+    "video_0056",
+    "video_0054",
+    "video_0055",
+    "video_0049",
+    "video_0006",
+    "video_0017",
+    "video_0047",
+    "video_0016",
+    "video_0046",
+    "video_0038",
+    "video_0011",
+    "video_0033",
+    "video_0013",
+    "video_0018"
+  ],
+  "heldout_videos": [
+    "video_0040",
+    "video_0012",
+    "video_0034",
+    "video_0014",
+    "video_0002",
+    "video_0042",
+    "video_0026",
+    "video_0058",
+    "video_0048",
+    "video_0037",
+    "video_0020",
+    "video_0025",
+    "video_0052",
+    "video_0031",
+    "video_0044",
+    "video_0053",
+    "video_0028",
+    "video_0060",
+    "video_0035",
+    "video_0021"
+  ],
+  "polarity_rows": 1936,
+  "train_rows": 1393,
+  "heldout_rows": 543,
+  "sources_both_train_test": 0,
+  "stream_groups": {
+    "a": 8,
+    "v": 8,
+    "paired": 4
+  },
+  "group_weighted_accuracy": {
+    "stop": 0.6769548893830005,
+    "acoustic": 0.6371739464503163,
+    "visual": 0.7215781562558793,
+    "two_signal": 0.7215781562558793,
+    "early_fusion": 0.6879006493548382
+  },
+  "early_fusion_accuracy_deltas": {
+    "stop": {
+      "observed": 0.010945759971837794,
+      "interval_95": [
+        -0.055332416099399775,
+        0.0775648908462493
+      ]
+    },
+    "acoustic": {
+      "observed": 0.05072670290452197,
+      "interval_95": [
+        -0.010791720114472526,
+        0.10419576509630299
+      ]
+    },
+    "visual": {
+      "observed": -0.03367750690104088,
+      "interval_95": [
+        -0.06288752799479644,
+        -0.009372710185472791
+      ]
+    },
+    "two_signal": {
+      "observed": -0.03367750690104088,
+      "interval_95": [
+        -0.06288752799479644,
+        -0.009372710185472791
+      ]
+    }
+  },
+  "assessments": [
+    {
+      "cost": 0.02,
+      "situational_margin": 0.01,
+      "full_joint_paired_gain": 0.0,
+      "full_joint_best_fixed": 0.7015781562558792,
+      "full_joint_optimal_adaptive": 0.7015781562558792,
+      "empirical_panel_identified_range": [
+        0.0,
+        0.031995360151745346
+      ],
+      "empirical_panel_robust_gain": -0.0,
+      "early_fusion_utility": 0.6479006493548382,
+      "methods": {
+        "group_hoeffding": {
+          "coverage": true,
+          "action": "unresolved",
+          "width": 0.49,
+          "upper": 0.49,
+          "lower": 0.0,
+          "robust": -0.5077225147322102,
+          "false_action": false
+        },
+        "group_stitched": {
+          "coverage": true,
+          "action": "unresolved",
+          "width": 0.49,
+          "upper": 0.49,
+          "lower": 0.0,
+          "robust": -0.5065856669542833,
+          "false_action": false
+        },
+        "group_bernstein": {
+          "coverage": true,
+          "action": "unresolved",
+          "width": 0.49,
+          "upper": 0.49,
+          "lower": 0.0,
+          "robust": -0.509407843137255,
+          "false_action": false
+        },
+        "betting_cells": {
+          "coverage": true,
+          "action": "unresolved",
+          "width": 0.49,
+          "upper": 0.49,
+          "lower": 0.0,
+          "robust": -0.509407843137255,
+          "false_action": false
+        },
+        "betting_directions": {
+          "coverage": true,
+          "action": "unresolved",
+          "width": 0.49,
+          "upper": 0.49,
+          "lower": 0.0,
+          "robust": -0.509407843137255,
+          "false_action": false
+        },
+        "iid_rows": {
+          "coverage": true,
+          "action": "unresolved",
+          "width": 0.23549059733005417,
+          "upper": 0.23549059733005417,
+          "lower": 0.0,
+          "robust": -0.27105546160282956,
+          "false_action": false
+        }
+      }
+    },
+    {
+      "cost": 0.08,
+      "situational_margin": 0.01,
+      "full_joint_paired_gain": 0.0,
+      "full_joint_best_fixed": 0.6769548893830004,
+      "full_joint_optimal_adaptive": 0.6769548893830004,
+      "empirical_panel_identified_range": [
+        0.0,
+        -0.0
+      ],
+      "empirical_panel_robust_gain": -0.0,
+      "early_fusion_utility": 0.5279006493548382,
+      "methods": {
+        "group_hoeffding": {
+          "coverage": true,
+          "action": "unresolved",
+          "width": 0.46,
+          "upper": 0.46,
+          "lower": 0.0,
+          "robust": -0.5244600088882427,
+          "false_action": false
+        },
+        "group_stitched": {
+          "coverage": true,
+          "action": "unresolved",
+          "width": 0.46,
+          "upper": 0.46,
+          "lower": 0.0,
+          "robust": -0.5201330500097108,
+          "false_action": false
+        },
+        "group_bernstein": {
+          "coverage": true,
+          "action": "unresolved",
+          "width": 0.46,
+          "upper": 0.46,
+          "lower": 0.0,
+          "robust": -0.530874074074074,
+          "false_action": false
+        },
+        "betting_cells": {
+          "coverage": true,
+          "action": "unresolved",
+          "width": 0.46,
+          "upper": 0.46,
+          "lower": 0.0,
+          "robust": -0.530874074074074,
+          "false_action": false
+        },
+        "betting_directions": {
+          "coverage": true,
+          "action": "unresolved",
+          "width": 0.46,
+          "upper": 0.46,
+          "lower": 0.0,
+          "robust": -0.530874074074074,
+          "false_action": false
+        },
+        "iid_rows": {
+          "coverage": true,
+          "action": "unresolved",
+          "width": 0.1956375821928465,
+          "upper": 0.1956375821928465,
+          "lower": 0.0,
+          "robust": -0.22817744679705906,
+          "false_action": false
+        }
+      }
+    }
+  ]
+}

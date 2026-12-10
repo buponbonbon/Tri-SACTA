@@ -1,0 +1,1075 @@
+{
+  "verified_inputs": 117,
+  "paths": {
+    "lp": 21,
+    "dominant": 61,
+    "point": 35
+  },
+  "legacy": {
+    "total_ms": 2655.6342579999996,
+    "median_ms": 22.346238,
+    "p95_ms": 25.2228678
+  },
+  "fast": {
+    "total_ms": 590.3672,
+    "median_ms": 1.468254,
+    "p95_ms": 23.662260399999997
+  },
+  "relative_savings": 0.777692580135408,
+  "runtime_win": true,
+  "measurements": [
+    {
+      "dataset": "har",
+      "case": "har-0.005-0.003",
+      "context": 0,
+      "stage": "initial",
+      "path": "lp",
+      "legacy_ms": 21.785055,
+      "fast_ms": 23.590722
+    },
+    {
+      "dataset": "har",
+      "case": "har-0.005-0.003",
+      "context": 1,
+      "stage": "initial",
+      "path": "lp",
+      "legacy_ms": 22.098977,
+      "fast_ms": 23.018305
+    },
+    {
+      "dataset": "har",
+      "case": "har-0.005-0.003",
+      "context": 2,
+      "stage": "initial",
+      "path": "lp",
+      "legacy_ms": 22.081529,
+      "fast_ms": 23.757254
+    },
+    {
+      "dataset": "har",
+      "case": "har-0.005-0.003",
+      "context": 3,
+      "stage": "initial",
+      "path": "lp",
+      "legacy_ms": 21.2078,
+      "fast_ms": 21.577062
+    },
+    {
+      "dataset": "har",
+      "case": "har-0.005-0.003",
+      "context": 0,
+      "stage": "terminal",
+      "path": "dominant",
+      "legacy_ms": 23.835355,
+      "fast_ms": 1.694142
+    },
+    {
+      "dataset": "har",
+      "case": "har-0.005-0.003",
+      "context": 1,
+      "stage": "terminal",
+      "path": "dominant",
+      "legacy_ms": 25.133011,
+      "fast_ms": 1.432285
+    },
+    {
+      "dataset": "har",
+      "case": "har-0.005-0.003",
+      "context": 2,
+      "stage": "terminal",
+      "path": "dominant",
+      "legacy_ms": 21.425189,
+      "fast_ms": 1.677702
+    },
+    {
+      "dataset": "har",
+      "case": "har-0.005-0.003",
+      "context": 3,
+      "stage": "terminal",
+      "path": "lp",
+      "legacy_ms": 23.32202,
+      "fast_ms": 22.635472
+    },
+    {
+      "dataset": "har",
+      "case": "har-0.020-0.003",
+      "context": 0,
+      "stage": "initial",
+      "path": "lp",
+      "legacy_ms": 22.294842,
+      "fast_ms": 23.049791
+    },
+    {
+      "dataset": "har",
+      "case": "har-0.020-0.003",
+      "context": 1,
+      "stage": "initial",
+      "path": "dominant",
+      "legacy_ms": 21.498199,
+      "fast_ms": 1.497597
+    },
+    {
+      "dataset": "har",
+      "case": "har-0.020-0.003",
+      "context": 2,
+      "stage": "initial",
+      "path": "dominant",
+      "legacy_ms": 23.586274,
+      "fast_ms": 1.555657
+    },
+    {
+      "dataset": "har",
+      "case": "har-0.020-0.003",
+      "context": 3,
+      "stage": "initial",
+      "path": "lp",
+      "legacy_ms": 22.003265,
+      "fast_ms": 20.185446
+    },
+    {
+      "dataset": "har",
+      "case": "har-0.020-0.003",
+      "context": 0,
+      "stage": "terminal",
+      "path": "lp",
+      "legacy_ms": 22.890084,
+      "fast_ms": 25.401731
+    },
+    {
+      "dataset": "har",
+      "case": "har-0.020-0.003",
+      "context": 1,
+      "stage": "terminal",
+      "path": "dominant",
+      "legacy_ms": 21.115777,
+      "fast_ms": 1.470727
+    },
+    {
+      "dataset": "har",
+      "case": "har-0.020-0.003",
+      "context": 2,
+      "stage": "terminal",
+      "path": "dominant",
+      "legacy_ms": 19.021562,
+      "fast_ms": 1.737247
+    },
+    {
+      "dataset": "har",
+      "case": "har-0.020-0.003",
+      "context": 3,
+      "stage": "terminal",
+      "path": "dominant",
+      "legacy_ms": 21.531123,
+      "fast_ms": 1.35592
+    },
+    {
+      "dataset": "har",
+      "case": "har-0.050-0.003",
+      "context": 0,
+      "stage": "initial",
+      "path": "lp",
+      "legacy_ms": 24.628928,
+      "fast_ms": 25.698429
+    },
+    {
+      "dataset": "har",
+      "case": "har-0.050-0.003",
+      "context": 1,
+      "stage": "initial",
+      "path": "dominant",
+      "legacy_ms": 21.86815,
+      "fast_ms": 1.815251
+    },
+    {
+      "dataset": "har",
+      "case": "har-0.050-0.003",
+      "context": 2,
+      "stage": "initial",
+      "path": "dominant",
+      "legacy_ms": 22.097057,
+      "fast_ms": 1.40061
+    },
+    {
+      "dataset": "har",
+      "case": "har-0.050-0.003",
+      "context": 3,
+      "stage": "initial",
+      "path": "dominant",
+      "legacy_ms": 24.981608,
+      "fast_ms": 1.279046
+    },
+    {
+      "dataset": "har",
+      "case": "har-0.050-0.003",
+      "context": 0,
+      "stage": "terminal",
+      "path": "lp",
+      "legacy_ms": 20.711967,
+      "fast_ms": 24.375238
+    },
+    {
+      "dataset": "har",
+      "case": "har-0.050-0.003",
+      "context": 3,
+      "stage": "terminal",
+      "path": "dominant",
+      "legacy_ms": 19.906589,
+      "fast_ms": 1.435035
+    },
+    {
+      "dataset": "har",
+      "case": "har-0.050-0.010",
+      "context": 0,
+      "stage": "terminal",
+      "path": "lp",
+      "legacy_ms": 20.124629,
+      "fast_ms": 20.249361
+    },
+    {
+      "dataset": "har",
+      "case": "har-0.050-0.010",
+      "context": 3,
+      "stage": "terminal",
+      "path": "dominant",
+      "legacy_ms": 20.387863,
+      "fast_ms": 1.596607
+    },
+    {
+      "dataset": "mhealth",
+      "case": "mhealth-1-0.005-0.003",
+      "context": 0,
+      "stage": "initial",
+      "path": "point",
+      "legacy_ms": 22.114132,
+      "fast_ms": 0.416423
+    },
+    {
+      "dataset": "mhealth",
+      "case": "mhealth-1-0.005-0.003",
+      "context": 1,
+      "stage": "initial",
+      "path": "dominant",
+      "legacy_ms": 20.510076,
+      "fast_ms": 1.325915
+    },
+    {
+      "dataset": "mhealth",
+      "case": "mhealth-1-0.005-0.003",
+      "context": 2,
+      "stage": "initial",
+      "path": "lp",
+      "legacy_ms": 22.453388,
+      "fast_ms": 23.505253
+    },
+    {
+      "dataset": "mhealth",
+      "case": "mhealth-1-0.005-0.003",
+      "context": 3,
+      "stage": "initial",
+      "path": "point",
+      "legacy_ms": 23.135141,
+      "fast_ms": 0.090314
+    },
+    {
+      "dataset": "mhealth",
+      "case": "mhealth-1-0.020-0.003",
+      "context": 0,
+      "stage": "initial",
+      "path": "point",
+      "legacy_ms": 21.917694,
+      "fast_ms": 0.14024
+    },
+    {
+      "dataset": "mhealth",
+      "case": "mhealth-1-0.020-0.003",
+      "context": 1,
+      "stage": "initial",
+      "path": "dominant",
+      "legacy_ms": 21.575866,
+      "fast_ms": 1.485837
+    },
+    {
+      "dataset": "mhealth",
+      "case": "mhealth-1-0.020-0.003",
+      "context": 2,
+      "stage": "initial",
+      "path": "lp",
+      "legacy_ms": 24.299876,
+      "fast_ms": 20.948277
+    },
+    {
+      "dataset": "mhealth",
+      "case": "mhealth-1-0.020-0.003",
+      "context": 3,
+      "stage": "initial",
+      "path": "point",
+      "legacy_ms": 21.957645,
+      "fast_ms": 0.092476
+    },
+    {
+      "dataset": "mhealth",
+      "case": "mhealth-1-0.050-0.003",
+      "context": 0,
+      "stage": "initial",
+      "path": "point",
+      "legacy_ms": 21.321803,
+      "fast_ms": 0.131256
+    },
+    {
+      "dataset": "mhealth",
+      "case": "mhealth-1-0.050-0.003",
+      "context": 1,
+      "stage": "initial",
+      "path": "dominant",
+      "legacy_ms": 21.902783,
+      "fast_ms": 1.408421
+    },
+    {
+      "dataset": "mhealth",
+      "case": "mhealth-1-0.050-0.003",
+      "context": 2,
+      "stage": "initial",
+      "path": "dominant",
+      "legacy_ms": 20.561706,
+      "fast_ms": 1.48817
+    },
+    {
+      "dataset": "mhealth",
+      "case": "mhealth-1-0.050-0.003",
+      "context": 3,
+      "stage": "initial",
+      "path": "point",
+      "legacy_ms": 27.370606,
+      "fast_ms": 0.090024
+    },
+    {
+      "dataset": "mhealth",
+      "case": "mhealth-2-0.005-0.003",
+      "context": 0,
+      "stage": "initial",
+      "path": "point",
+      "legacy_ms": 25.192553,
+      "fast_ms": 0.128469
+    },
+    {
+      "dataset": "mhealth",
+      "case": "mhealth-2-0.005-0.003",
+      "context": 1,
+      "stage": "initial",
+      "path": "point",
+      "legacy_ms": 21.816219,
+      "fast_ms": 0.126358
+    },
+    {
+      "dataset": "mhealth",
+      "case": "mhealth-2-0.005-0.003",
+      "context": 2,
+      "stage": "initial",
+      "path": "dominant",
+      "legacy_ms": 24.480579,
+      "fast_ms": 1.410561
+    },
+    {
+      "dataset": "mhealth",
+      "case": "mhealth-2-0.005-0.003",
+      "context": 3,
+      "stage": "initial",
+      "path": "point",
+      "legacy_ms": 22.288097,
+      "fast_ms": 0.090039
+    },
+    {
+      "dataset": "mhealth",
+      "case": "mhealth-2-0.005-0.003",
+      "context": 2,
+      "stage": "terminal",
+      "path": "dominant",
+      "legacy_ms": 25.764254,
+      "fast_ms": 1.558889
+    },
+    {
+      "dataset": "mhealth",
+      "case": "mhealth-2-0.020-0.003",
+      "context": 0,
+      "stage": "initial",
+      "path": "point",
+      "legacy_ms": 22.376002,
+      "fast_ms": 0.186273
+    },
+    {
+      "dataset": "mhealth",
+      "case": "mhealth-2-0.020-0.003",
+      "context": 1,
+      "stage": "initial",
+      "path": "point",
+      "legacy_ms": 21.522249,
+      "fast_ms": 0.162142
+    },
+    {
+      "dataset": "mhealth",
+      "case": "mhealth-2-0.020-0.003",
+      "context": 2,
+      "stage": "initial",
+      "path": "lp",
+      "legacy_ms": 23.634013,
+      "fast_ms": 28.244424
+    },
+    {
+      "dataset": "mhealth",
+      "case": "mhealth-2-0.020-0.003",
+      "context": 3,
+      "stage": "initial",
+      "path": "point",
+      "legacy_ms": 24.081056,
+      "fast_ms": 0.134662
+    },
+    {
+      "dataset": "mhealth",
+      "case": "mhealth-2-0.050-0.003",
+      "context": 0,
+      "stage": "initial",
+      "path": "point",
+      "legacy_ms": 20.130915,
+      "fast_ms": 0.115843
+    },
+    {
+      "dataset": "mhealth",
+      "case": "mhealth-2-0.050-0.003",
+      "context": 1,
+      "stage": "initial",
+      "path": "point",
+      "legacy_ms": 20.410969,
+      "fast_ms": 0.165085
+    },
+    {
+      "dataset": "mhealth",
+      "case": "mhealth-2-0.050-0.003",
+      "context": 2,
+      "stage": "initial",
+      "path": "dominant",
+      "legacy_ms": 24.996739,
+      "fast_ms": 1.463035
+    },
+    {
+      "dataset": "mhealth",
+      "case": "mhealth-2-0.050-0.003",
+      "context": 3,
+      "stage": "initial",
+      "path": "point",
+      "legacy_ms": 21.177944,
+      "fast_ms": 0.177745
+    },
+    {
+      "dataset": "mhealth",
+      "case": "mhealth-3-0.005-0.003",
+      "context": 0,
+      "stage": "initial",
+      "path": "point",
+      "legacy_ms": 22.684637,
+      "fast_ms": 0.116151
+    },
+    {
+      "dataset": "mhealth",
+      "case": "mhealth-3-0.005-0.003",
+      "context": 1,
+      "stage": "initial",
+      "path": "point",
+      "legacy_ms": 22.37636,
+      "fast_ms": 0.137196
+    },
+    {
+      "dataset": "mhealth",
+      "case": "mhealth-3-0.005-0.003",
+      "context": 2,
+      "stage": "initial",
+      "path": "dominant",
+      "legacy_ms": 22.784455,
+      "fast_ms": 1.359574
+    },
+    {
+      "dataset": "mhealth",
+      "case": "mhealth-3-0.005-0.003",
+      "context": 3,
+      "stage": "initial",
+      "path": "lp",
+      "legacy_ms": 21.967887,
+      "fast_ms": 23.318838
+    },
+    {
+      "dataset": "mhealth",
+      "case": "mhealth-3-0.020-0.003",
+      "context": 0,
+      "stage": "initial",
+      "path": "point",
+      "legacy_ms": 23.341462,
+      "fast_ms": 0.247475
+    },
+    {
+      "dataset": "mhealth",
+      "case": "mhealth-3-0.020-0.003",
+      "context": 1,
+      "stage": "initial",
+      "path": "point",
+      "legacy_ms": 22.650029,
+      "fast_ms": 0.222424
+    },
+    {
+      "dataset": "mhealth",
+      "case": "mhealth-3-0.020-0.003",
+      "context": 2,
+      "stage": "initial",
+      "path": "dominant",
+      "legacy_ms": 21.664513,
+      "fast_ms": 1.772421
+    },
+    {
+      "dataset": "mhealth",
+      "case": "mhealth-3-0.020-0.003",
+      "context": 3,
+      "stage": "initial",
+      "path": "dominant",
+      "legacy_ms": 21.042281,
+      "fast_ms": 1.392264
+    },
+    {
+      "dataset": "mhealth",
+      "case": "mhealth-3-0.050-0.003",
+      "context": 0,
+      "stage": "initial",
+      "path": "point",
+      "legacy_ms": 22.651262,
+      "fast_ms": 0.115552
+    },
+    {
+      "dataset": "mhealth",
+      "case": "mhealth-3-0.050-0.003",
+      "context": 1,
+      "stage": "initial",
+      "path": "point",
+      "legacy_ms": 22.055824,
+      "fast_ms": 0.14051
+    },
+    {
+      "dataset": "mhealth",
+      "case": "mhealth-3-0.050-0.003",
+      "context": 2,
+      "stage": "initial",
+      "path": "dominant",
+      "legacy_ms": 23.724026,
+      "fast_ms": 1.977442
+    },
+    {
+      "dataset": "mhealth",
+      "case": "mhealth-3-0.050-0.003",
+      "context": 3,
+      "stage": "initial",
+      "path": "dominant",
+      "legacy_ms": 21.778652,
+      "fast_ms": 1.82039
+    },
+    {
+      "dataset": "mhealth",
+      "case": "mhealth-4-0.005-0.003",
+      "context": 0,
+      "stage": "initial",
+      "path": "point",
+      "legacy_ms": 23.130176,
+      "fast_ms": 0.160334
+    },
+    {
+      "dataset": "mhealth",
+      "case": "mhealth-4-0.005-0.003",
+      "context": 1,
+      "stage": "initial",
+      "path": "dominant",
+      "legacy_ms": 23.1606,
+      "fast_ms": 1.433404
+    },
+    {
+      "dataset": "mhealth",
+      "case": "mhealth-4-0.005-0.003",
+      "context": 2,
+      "stage": "initial",
+      "path": "dominant",
+      "legacy_ms": 21.438057,
+      "fast_ms": 1.351167
+    },
+    {
+      "dataset": "mhealth",
+      "case": "mhealth-4-0.005-0.003",
+      "context": 3,
+      "stage": "initial",
+      "path": "point",
+      "legacy_ms": 23.064845,
+      "fast_ms": 0.186051
+    },
+    {
+      "dataset": "mhealth",
+      "case": "mhealth-4-0.020-0.003",
+      "context": 0,
+      "stage": "initial",
+      "path": "point",
+      "legacy_ms": 24.177155,
+      "fast_ms": 0.120998
+    },
+    {
+      "dataset": "mhealth",
+      "case": "mhealth-4-0.020-0.003",
+      "context": 1,
+      "stage": "initial",
+      "path": "dominant",
+      "legacy_ms": 21.679227,
+      "fast_ms": 1.362576
+    },
+    {
+      "dataset": "mhealth",
+      "case": "mhealth-4-0.020-0.003",
+      "context": 2,
+      "stage": "initial",
+      "path": "dominant",
+      "legacy_ms": 21.175748,
+      "fast_ms": 1.378886
+    },
+    {
+      "dataset": "mhealth",
+      "case": "mhealth-4-0.020-0.003",
+      "context": 3,
+      "stage": "initial",
+      "path": "point",
+      "legacy_ms": 20.891655,
+      "fast_ms": 0.125099
+    },
+    {
+      "dataset": "mhealth",
+      "case": "mhealth-4-0.050-0.003",
+      "context": 0,
+      "stage": "initial",
+      "path": "point",
+      "legacy_ms": 19.919752,
+      "fast_ms": 0.113609
+    },
+    {
+      "dataset": "mhealth",
+      "case": "mhealth-4-0.050-0.003",
+      "context": 1,
+      "stage": "initial",
+      "path": "dominant",
+      "legacy_ms": 22.53083,
+      "fast_ms": 1.656978
+    },
+    {
+      "dataset": "mhealth",
+      "case": "mhealth-4-0.050-0.003",
+      "context": 2,
+      "stage": "initial",
+      "path": "dominant",
+      "legacy_ms": 24.95505,
+      "fast_ms": 1.321964
+    },
+    {
+      "dataset": "mhealth",
+      "case": "mhealth-4-0.050-0.003",
+      "context": 3,
+      "stage": "initial",
+      "path": "point",
+      "legacy_ms": 21.800785,
+      "fast_ms": 0.124571
+    },
+    {
+      "dataset": "mhealth",
+      "case": "mhealth-5-0.005-0.003",
+      "context": 0,
+      "stage": "initial",
+      "path": "point",
+      "legacy_ms": 22.142958,
+      "fast_ms": 0.138747
+    },
+    {
+      "dataset": "mhealth",
+      "case": "mhealth-5-0.005-0.003",
+      "context": 1,
+      "stage": "initial",
+      "path": "point",
+      "legacy_ms": 21.163075,
+      "fast_ms": 0.13215
+    },
+    {
+      "dataset": "mhealth",
+      "case": "mhealth-5-0.005-0.003",
+      "context": 2,
+      "stage": "initial",
+      "path": "lp",
+      "legacy_ms": 22.346238,
+      "fast_ms": 23.638512
+    },
+    {
+      "dataset": "mhealth",
+      "case": "mhealth-5-0.005-0.003",
+      "context": 3,
+      "stage": "initial",
+      "path": "dominant",
+      "legacy_ms": 25.024893,
+      "fast_ms": 1.383917
+    },
+    {
+      "dataset": "mhealth",
+      "case": "mhealth-5-0.005-0.010",
+      "context": 2,
+      "stage": "terminal",
+      "path": "lp",
+      "legacy_ms": 21.619041,
+      "fast_ms": 22.583492
+    },
+    {
+      "dataset": "mhealth",
+      "case": "mhealth-5-0.020-0.003",
+      "context": 0,
+      "stage": "initial",
+      "path": "point",
+      "legacy_ms": 21.715274,
+      "fast_ms": 0.181031
+    },
+    {
+      "dataset": "mhealth",
+      "case": "mhealth-5-0.020-0.003",
+      "context": 1,
+      "stage": "initial",
+      "path": "point",
+      "legacy_ms": 21.032456,
+      "fast_ms": 0.069478
+    },
+    {
+      "dataset": "mhealth",
+      "case": "mhealth-5-0.020-0.003",
+      "context": 2,
+      "stage": "initial",
+      "path": "lp",
+      "legacy_ms": 21.761298,
+      "fast_ms": 21.945769
+    },
+    {
+      "dataset": "mhealth",
+      "case": "mhealth-5-0.020-0.003",
+      "context": 3,
+      "stage": "initial",
+      "path": "dominant",
+      "legacy_ms": 22.15715,
+      "fast_ms": 2.01463
+    },
+    {
+      "dataset": "mhealth",
+      "case": "mhealth-5-0.020-0.010",
+      "context": 2,
+      "stage": "terminal",
+      "path": "dominant",
+      "legacy_ms": 21.831263,
+      "fast_ms": 1.390044
+    },
+    {
+      "dataset": "mhealth",
+      "case": "mhealth-5-0.050-0.003",
+      "context": 0,
+      "stage": "initial",
+      "path": "point",
+      "legacy_ms": 26.186284,
+      "fast_ms": 0.118199
+    },
+    {
+      "dataset": "mhealth",
+      "case": "mhealth-5-0.050-0.003",
+      "context": 1,
+      "stage": "initial",
+      "path": "point",
+      "legacy_ms": 26.085551,
+      "fast_ms": 0.146135
+    },
+    {
+      "dataset": "mhealth",
+      "case": "mhealth-5-0.050-0.003",
+      "context": 2,
+      "stage": "initial",
+      "path": "dominant",
+      "legacy_ms": 24.368631,
+      "fast_ms": 1.468254
+    },
+    {
+      "dataset": "mhealth",
+      "case": "mhealth-5-0.050-0.003",
+      "context": 3,
+      "stage": "initial",
+      "path": "dominant",
+      "legacy_ms": 22.623928,
+      "fast_ms": 1.807065
+    },
+    {
+      "dataset": "dsa",
+      "case": "dsa-3-0.020-0.25",
+      "context": 0,
+      "stage": "initial",
+      "path": "point",
+      "legacy_ms": 21.967356,
+      "fast_ms": 0.118893
+    },
+    {
+      "dataset": "dsa",
+      "case": "dsa-3-0.020-0.25",
+      "context": 1,
+      "stage": "initial",
+      "path": "lp",
+      "legacy_ms": 22.551088,
+      "fast_ms": 24.28864
+    },
+    {
+      "dataset": "dsa",
+      "case": "dsa-3-0.020-0.25",
+      "context": 2,
+      "stage": "initial",
+      "path": "dominant",
+      "legacy_ms": 23.987675,
+      "fast_ms": 1.709881
+    },
+    {
+      "dataset": "dsa",
+      "case": "dsa-3-0.020-0.25",
+      "context": 3,
+      "stage": "initial",
+      "path": "point",
+      "legacy_ms": 22.922302,
+      "fast_ms": 0.117801
+    },
+    {
+      "dataset": "dsa",
+      "case": "dsa-3-0.020-0.25",
+      "context": 1,
+      "stage": "terminal",
+      "path": "dominant",
+      "legacy_ms": 24.48764,
+      "fast_ms": 1.438301
+    },
+    {
+      "dataset": "dsa",
+      "case": "dsa-3-0.020-0.5",
+      "context": 1,
+      "stage": "terminal",
+      "path": "dominant",
+      "legacy_ms": 22.394899,
+      "fast_ms": 1.603559
+    },
+    {
+      "dataset": "dsa",
+      "case": "dsa-3-0.020-0.75",
+      "context": 1,
+      "stage": "terminal",
+      "path": "dominant",
+      "legacy_ms": 24.439594,
+      "fast_ms": 2.200174
+    },
+    {
+      "dataset": "dsa",
+      "case": "dsa-4-0.005-0.25",
+      "context": 0,
+      "stage": "initial",
+      "path": "dominant",
+      "legacy_ms": 25.344127,
+      "fast_ms": 2.185696
+    },
+    {
+      "dataset": "dsa",
+      "case": "dsa-4-0.005-0.25",
+      "context": 1,
+      "stage": "initial",
+      "path": "dominant",
+      "legacy_ms": 22.854758,
+      "fast_ms": 1.658409
+    },
+    {
+      "dataset": "dsa",
+      "case": "dsa-4-0.005-0.25",
+      "context": 2,
+      "stage": "initial",
+      "path": "dominant",
+      "legacy_ms": 24.410569,
+      "fast_ms": 2.02498
+    },
+    {
+      "dataset": "dsa",
+      "case": "dsa-4-0.005-0.25",
+      "context": 3,
+      "stage": "initial",
+      "path": "lp",
+      "legacy_ms": 21.328019,
+      "fast_ms": 23.083914
+    },
+    {
+      "dataset": "dsa",
+      "case": "dsa-4-0.005-0.25",
+      "context": 1,
+      "stage": "terminal",
+      "path": "dominant",
+      "legacy_ms": 22.921012,
+      "fast_ms": 1.71147
+    },
+    {
+      "dataset": "dsa",
+      "case": "dsa-4-0.005-0.25",
+      "context": 3,
+      "stage": "terminal",
+      "path": "lp",
+      "legacy_ms": 24.621728,
+      "fast_ms": 22.213274
+    },
+    {
+      "dataset": "dsa",
+      "case": "dsa-4-0.005-0.5",
+      "context": 1,
+      "stage": "terminal",
+      "path": "dominant",
+      "legacy_ms": 24.345045,
+      "fast_ms": 1.931572
+    },
+    {
+      "dataset": "dsa",
+      "case": "dsa-4-0.005-0.75",
+      "context": 1,
+      "stage": "terminal",
+      "path": "dominant",
+      "legacy_ms": 26.857226,
+      "fast_ms": 2.131761
+    },
+    {
+      "dataset": "dsa",
+      "case": "dsa-4-0.020-0.25",
+      "context": 0,
+      "stage": "initial",
+      "path": "dominant",
+      "legacy_ms": 23.948357,
+      "fast_ms": 1.524039
+    },
+    {
+      "dataset": "dsa",
+      "case": "dsa-4-0.020-0.25",
+      "context": 1,
+      "stage": "initial",
+      "path": "dominant",
+      "legacy_ms": 22.267351,
+      "fast_ms": 1.61329
+    },
+    {
+      "dataset": "dsa",
+      "case": "dsa-4-0.020-0.25",
+      "context": 2,
+      "stage": "initial",
+      "path": "dominant",
+      "legacy_ms": 21.467095,
+      "fast_ms": 1.403912
+    },
+    {
+      "dataset": "dsa",
+      "case": "dsa-4-0.020-0.25",
+      "context": 3,
+      "stage": "initial",
+      "path": "dominant",
+      "legacy_ms": 24.968373,
+      "fast_ms": 1.455489
+    },
+    {
+      "dataset": "dsa",
+      "case": "dsa-4-0.020-0.25",
+      "context": 1,
+      "stage": "terminal",
+      "path": "dominant",
+      "legacy_ms": 23.074795,
+      "fast_ms": 1.464583
+    },
+    {
+      "dataset": "dsa",
+      "case": "dsa-4-0.020-0.25",
+      "context": 3,
+      "stage": "terminal",
+      "path": "dominant",
+      "legacy_ms": 24.979451,
+      "fast_ms": 1.38245
+    },
+    {
+      "dataset": "dsa",
+      "case": "dsa-4-0.020-0.5",
+      "context": 1,
+      "stage": "terminal",
+      "path": "dominant",
+      "legacy_ms": 25.096347,
+      "fast_ms": 1.989406
+    },
+    {
+      "dataset": "dsa",
+      "case": "dsa-4-0.020-0.75",
+      "context": 1,
+      "stage": "terminal",
+      "path": "dominant",
+      "legacy_ms": 21.038201,
+      "fast_ms": 1.570981
+    },
+    {
+      "dataset": "dsa",
+      "case": "dsa-4-0.050-0.25",
+      "context": 0,
+      "stage": "initial",
+      "path": "dominant",
+      "legacy_ms": 21.336116,
+      "fast_ms": 1.538602
+    },
+    {
+      "dataset": "dsa",
+      "case": "dsa-4-0.050-0.25",
+      "context": 1,
+      "stage": "initial",
+      "path": "dominant",
+      "legacy_ms": 22.058404,
+      "fast_ms": 1.610394
+    },
+    {
+      "dataset": "dsa",
+      "case": "dsa-4-0.050-0.25",
+      "context": 2,
+      "stage": "initial",
+      "path": "dominant",
+      "legacy_ms": 23.620152,
+      "fast_ms": 2.140002
+    },
+    {
+      "dataset": "dsa",
+      "case": "dsa-4-0.050-0.25",
+      "context": 3,
+      "stage": "initial",
+      "path": "dominant",
+      "legacy_ms": 22.699209,
+      "fast_ms": 1.760869
+    },
+    {
+      "dataset": "dsa",
+      "case": "dsa-4-0.050-0.25",
+      "context": 1,
+      "stage": "terminal",
+      "path": "dominant",
+      "legacy_ms": 21.585635,
+      "fast_ms": 1.828837
+    },
+    {
+      "dataset": "dsa",
+      "case": "dsa-4-0.050-0.5",
+      "context": 1,
+      "stage": "terminal",
+      "path": "dominant",
+      "legacy_ms": 25.012883,
+      "fast_ms": 1.589708
+    },
+    {
+      "dataset": "dsa",
+      "case": "dsa-4-0.050-0.75",
+      "context": 1,
+      "stage": "terminal",
+      "path": "dominant",
+      "legacy_ms": 23.816385,
+      "fast_ms": 1.530248
+    }
+  ]
+}
