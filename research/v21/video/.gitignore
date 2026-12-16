@@ -1,0 +1,6 @@
+__pycache__/
+*.onnx
+*.mp4
+.venv/
+data/
+.ruff_cache/

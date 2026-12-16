@@ -1,0 +1,22 @@
+{
+  "Movies": {
+    "n": 7799,
+    "calls": 6206,
+    "correct": 5808
+  },
+  "Events": {
+    "n": 24890,
+    "calls": 9330,
+    "correct": 20657
+  },
+  "Activity": {
+    "n": 2947,
+    "calls": 869,
+    "correct": 2772
+  },
+  "Digits": {
+    "n": 800,
+    "calls": 766,
+    "correct": 788
+  }
+}

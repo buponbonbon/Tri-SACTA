@@ -1,0 +1,134 @@
+{
+  "AReM_1": {
+    "ceiling": 95.73319327726027,
+    "oracle": 38.44644866281425,
+    "design": {
+      "rank": "learned",
+      "length": 2688,
+      "budget": 235,
+      "reuse": true
+    },
+    "pilot": 3360,
+    "control": 35.63635894710912
+  },
+  "AReM_2": {
+    "ceiling": 95.73319327726027,
+    "oracle": 38.59062185321773,
+    "design": {
+      "rank": "entropy",
+      "length": 2688,
+      "budget": 235,
+      "reuse": true
+    },
+    "pilot": 3360,
+    "control": 36.46177257208243
+  },
+  "AReM_3": {
+    "ceiling": 95.73319327726027,
+    "oracle": 41.23528293364199,
+    "design": {
+      "rank": "blend",
+      "length": 2184,
+      "budget": 100,
+      "reuse": true
+    },
+    "pilot": 3360,
+    "control": 35.74033254911325
+  },
+  "Activity": {
+    "ceiling": 95.09804025486416,
+    "oracle": 66.55547124107217,
+    "design": {
+      "rank": "gap",
+      "length": 2947,
+      "budget": 294,
+      "reuse": true
+    },
+    "pilot": 1877,
+    "control": 66.52231738582813
+  },
+  "Digits": {
+    "ceiling": 84.00556150061442,
+    "oracle": 27.627935090706227,
+    "design": {
+      "rank": "learned",
+      "length": 400,
+      "budget": 136,
+      "reuse": true
+    },
+    "pilot": 400,
+    "control": 25.00914601939854
+  },
+  "Events": {
+    "ceiling": 99.40625419733807,
+    "oracle": 60.38138418289377,
+    "design": {
+      "rank": "confidence",
+      "length": 19912,
+      "budget": 1244,
+      "reuse": true
+    },
+    "pilot": 4130,
+    "control": 60.13134259310908
+  },
+  "Movies": {
+    "ceiling": 98.11692945150756,
+    "oracle": 23.910723764998924,
+    "design": {
+      "rank": "blend",
+      "length": 2729,
+      "budget": 389,
+      "reuse": true
+    },
+    "pilot": 2608,
+    "control": 23.122747983391147
+  },
+  "Occupancy_1": {
+    "ceiling": 94.12792980992994,
+    "oracle": 91.52251619894524,
+    "design": {
+      "rank": "learned",
+      "length": 2438,
+      "budget": 170,
+      "reuse": true
+    },
+    "pilot": 2600,
+    "control": 89.35507463476992
+  },
+  "Occupancy_2": {
+    "ceiling": 94.12792980992994,
+    "oracle": 92.6737541486274,
+    "design": {
+      "rank": "learned",
+      "length": 2438,
+      "budget": 170,
+      "reuse": true
+    },
+    "pilot": 2600,
+    "control": 89.83790904398813
+  },
+  "Occupancy_3": {
+    "ceiling": 94.12792980992994,
+    "oracle": 92.76498833830577,
+    "design": {
+      "rank": "blend",
+      "length": 2438,
+      "budget": 170,
+      "reuse": true
+    },
+    "pilot": 2600,
+    "control": 89.8850547592544
+  },
+  "Occupancy_4": {
+    "ceiling": 94.12792980992994,
+    "oracle": 92.64609213090392,
+    "design": {
+      "rank": "blend",
+      "length": 2438,
+      "budget": 170,
+      "reuse": true
+    },
+    "pilot": 2600,
+    "control": 89.8418837486447
+  }
+}

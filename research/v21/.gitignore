@@ -1,0 +1,15 @@
+__pycache__/
+.venv/
+data/
+cache/
+*.npz
+*.pkl
+*.onnx
+*.mp4
+*.aux
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.spl
