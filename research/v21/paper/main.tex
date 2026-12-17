@@ -8,13 +8,13 @@
 \pdfstringdefDisableCommands{\def\corref#1{}}
 \begin{document}
 \begin{frontmatter}
-\title{The Cost of Skipping Fusion}
+\title{The Cost of Verifying Early Exits}
 \author[fpt]{Tran An Khang\corref{cor}}
 \ead{khangtase201860@fpt.edu.vn}
 \cortext[cor]{Corresponding author}
 \affiliation[fpt]{organization={FPT University},city={Ho Chi Minh City},country={Vietnam}}
 \begin{abstract}
-How much verification can a decision system afford before it loses the benefit of skipping full fusion? We derive a sharp bound on expected savings when an audit limits the probability of exceeding a batch-wide disagreement allowance. The bound extends to unequal call costs and batches with existing disagreements. Pilot-based ranking missed a five-point improvement target across eight datasets. On four occupancy batches the target was mathematically unattainable. We then optimized when to stop querying under a limit on expected excess disagreements. Sequential stopping improved on a randomized single look by 1.25 percentage points in an exploratory analysis of 1,320 blocks. On five additional datasets the gain fell to 0.44 points, below the one-point target. Checking after every call saved 0.60 points over checking every five calls, with gains on all five datasets. A separate video experiment shows why call counts alone can mislead. Stopping the decoder early raised time savings from under 18\% to 38\% and 36\% on two tasks while preserving all 40 reference predictions.
+An early exit can match every observed reference decision and still save little computation once those decisions require verification. We derive a sharp upper bound on the expected number of reference calls that a randomized audit can skip under a batch disagreement constraint. The bound extends to unequal call costs and existing disagreements. Across eight datasets, pilot-based ranking missed a five-point improvement target that was provably infeasible on four occupancy batches. We then optimize sequential stopping under a limit on expected excess disagreements. On five additional datasets, the policy saved 5.08\% of calls, compared with 4.64\% for an optimized single look and 4.48\% for periodic checks. The single-look gain fell short of the one-point target. In two audiovisual tasks, an unaudited gate matched all 40 reference decisions while reducing visual evaluations from 100 to 44 per task. Requiring at most a 5\% chance of any disagreement raised the expected count to 97.2 under a randomized audit. Measured time savings with verification were $-0.22\%$ and $3.54\%$, providing no consistent speed advantage on these small batches.
 \end{abstract}
 \begin{keyword}
 Multimodal fusion \sep Model cascades \sep Finite-population inference \sep Model disagreement \sep Video inference
@@ -22,9 +22,33 @@ Multimodal fusion \sep Model cascades \sep Finite-population inference \sep Mode
 \end{frontmatter}
 
 \section{Introduction}
-An occupancy system may classify a room from light readings and call a larger model on other sensors only when needed. A video system may decide an activity from a preview frame and inspect later frames selectively. In both cases a potentially expensive model provides a reference for decisions made before ground truth is available. The practical question is how many full predictions can be skipped after paying for verification. A separate question is how much computation those skips actually avoid.
+A video archive can label a clip from its audio and one preview frame,
+or pay to inspect four more frames. Suppose its operator needs to reproduce
+a slower reference system's decisions before releasing a batch. Even a
+preview that has never failed on a validation sample leaves a practical
+question. How many clips must the operator still check in the new batch?
 
-We study a fixed collection with a known inexpensive prediction and an unknown reference prediction per record. The auditor may query reference outputs without imposing a distribution on the hidden outputs. Risk is the probability that final decisions disagree with the reference on more than a specified number of records. Our first result gives an upper bound on expected savings and exhibits a policy attaining it when the cheap model agrees everywhere. Our second result computes expected savings for a particular rank-based audit, allowing a disjoint pilot to inform its design. The comparison tests whether planning helps under shift, when the pilot may predict the wrong disagreement pattern. We also ask whether repeated verification decisions can improve savings when the size of a failure matters. A separate application tests how much early exit saves on raw video when the decoder can stop and resume.
+We study offline decisions for which a fixed reference is the operational
+standard. Every query serves two purposes. It reveals a possible error
+and supplies the corrected decision for that record. A useful stopping
+rule must therefore account for the discrepancies left among the records
+it releases unchecked. Agreement with a reference and accuracy against
+ground truth are different objectives. A reference can itself be wrong.
+Streaming decisions that cannot wait for a batch are outside our setting.
+
+We first derive a ceiling on expected calls saved under a bound on the
+probability of exceeding a disagreement allowance. This gives an operator
+a way to reject unattainable savings targets before training a router.
+A cost-weighted extension measures what would be possible with knowledge
+of a specified reference pattern. We then test how well a pilot can guide
+a ranked audit when that pattern is unknown.
+
+A second decision arises when even rare, large failures are costly.
+We optimize when to stop after each query under an expected excess
+constraint. We compare this policy with a single decision, periodic
+checks and a confidence sequence. Finally, we apply the count ceiling
+to audiovisual batches and time the verification step. This separates
+the cost of matching the reference from the speed of the preview alone.
 
 Figure~\ref{fig:architecture} follows twelve records through the audit. The first sampled disagreement stops the cheap route at rank eight. The system reuses all six sampled predictions and saves three calls.
 
@@ -35,11 +59,11 @@ Figure~\ref{fig:architecture} follows twelve records through the audit. The firs
 \end{figure}
 
 \section{Related work}
-Multimodal routing includes learning which modality to acquire next \citep{semarc}, optimizing feature acquisition under a cost constraint \citep{bingham}, and allocating modalities across a cohort \citep{cama}. \citet{v20jazbec} define both signed performance gaps and reference consistency. \citet{v20dong} use ordered harm tests, building on fixed-sequence ideas such as \citet{v20ltt}. Batch ordering and learned benefit scores are also studied in ARoute \citep{aroute}. \citet{lipei} address disagreement-weighted confidence learning for cascades. Their published bibliographic record identifies the task, and a method-level comparison requires access to the article.
+Multimodal routing includes learning which modality to acquire next \citep{semarc}, optimizing feature acquisition under a cost constraint \citep{bingham}, and allocating modalities across a cohort \citep{cama}. \citet{v20jazbec} define both signed performance gaps and reference consistency. \citet{v20dong} use ordered harm tests, building on fixed-sequence ideas such as \citet{v20ltt}. Batch ordering and learned benefit scores are also studied in ARoute \citep{aroute}. Teacher-anchored confidence learning addresses overconfident bypasses in language-model cascades \citep{lipei}. Here we hold the predictor fixed and decide which outputs to verify.
 
 Semantic filtering studies the same operational trade-off between a cheap proxy and a costly oracle. SUPG \citep{supg} allocates oracle calls to satisfy selection guarantees. BARGAIN \citep{bargain} reuses oracle observations and accounts for oracle-handled items in a collection-wide accuracy target. GAMCAL \citep{sqlcascade} samples a targeted region and keeps sampled oracle answers. CascadeFilter \citep{cascadefilter} handles finite deployment collections and ordered testing. Falcon \citep{falcon} uses a score-stratified pilot to allocate follow-up samples. ACTIS \citep{actis} estimates the marginal benefit of additional sampling, and Oasis \citep{oasis} adapts sampling to filtering difficulty. We compute the exact expected number of unpaid predictions for a specified residual rank rule and evaluate how planning with that expectation transfers.
 
-The hypergeometric zero-hit expression is classical in acceptance sampling and statistical audits \citep{aslam07,acceptance}. Tolerance limits and finite test-set coverage use related rank laws \citep{hulsman,marques}. Time-uniform inference for sampling without replacement \citep{wor} can support additional looks. Our implemented audit chooses one size before opening target outputs. Prior work in agent and surrogate audits couples transcripts up to an informative query \citep{gateaudit,surrogate}. \citet{twophase} derive efficiency limits based on per-record Bayes error. We count every possible set of \(m+1\) concealed discrepancies to bound expected savings, then characterize when the bound is tight under adaptive transcript access.
+The hypergeometric zero-hit expression is classical in acceptance sampling and statistical audits \citep{aslam07,acceptance}. Tolerance limits and finite test-set coverage use related rank laws \citep{hulsman,marques}. Time-uniform inference for sampling without replacement \citep{wor} can support additional looks. Our ranked audit fixes its sample size before opening target outputs. The sequential comparison instead permits a decision after each query. Prior work in agent and surrogate audits couples transcripts up to an informative query \citep{gateaudit,surrogate}. \citet{twophase} derive efficiency limits based on per-record Bayes error. We count every possible set of \(m+1\) concealed discrepancies to bound expected savings, then characterize when the bound is tight under adaptive transcript access.
 
 \section{A sharp limit on expected savings}\label{sec:bound}
 There are \(N\) fixed cheap labels \(c_i\) and inaccessible full labels \(f_i\). A policy may use fixed side information and internal randomness, and may select the next query from previous answers. It returns \(f_i\) for queried records and \(c_i\) for unqueried records. Let \(S\) be the number of records left unpaid. Each label can take at least two values. The required guarantee is
@@ -98,9 +122,30 @@ Estimating the disagreement positions from a pilot gives a forecast of that
 expectation. All evaluation results use the realized target tape only after design selection.
 
 \section{Experimental design}
-We use the four V20 development tasks, movie genre on MM-IMDb \citep{arevalo2020gated}, event presence on AVE \citep{tian2018ave}, HAR activity \citep{har} and classification on the UCI Multiple Features digits \citep{duin1998}. Four chronological Occupancy batches \citep{occupancy} and three held-out AReM recording groups \citep{arem} provide seven new evaluation batches. Their reference ensembles use additional sensor channels. Feature histories use only current and prior measurements within each recording or declared partition. Accuracy on these datasets uses their original reference labels. Full call counts measure model invocations on prepared features.
+We use four development tasks covering movie genre on MM-IMDb \citep{arevalo2020gated}, event presence on AVE \citep{tian2018ave}, HAR activity \citep{har} and classification on the UCI Multiple Features digits \citep{duin1998}. Four chronological Occupancy batches \citep{occupancy} and three held-out AReM recording groups \citep{arem} provide seven new evaluation batches. Their reference ensembles use additional sensor channels. Feature histories use only current and prior measurements within each recording or declared partition. Accuracy on these datasets uses their original reference labels. Full call counts measure model invocations on prepared features.
 
-The local protocol sets \(\alpha=.05\), \(m=\lfloor.02N\rfloor\), \(b\le\lfloor.20N\rfloor\) and a five-percentage-point target over the strongest control on at least three datasets and five of seven new batches. Train an extra-trees disagreement predictor on half the pilot. Use the other half to estimate disagreement curves ordered by confidence, entropy, top-two gap, predicted disagreement or a blend. Quantile-align the curves to the target size. Maximize forecast saved calls over the prespecified region fractions and budgets. The strongest control is evaluated among confidence audits at 5\%, 10\% or 20\%, entropy, gap, learned and random rankings, a fixed half-prefix audit and the deterministic counting fallback. We also compare a whole-prefix controller whose paid outputs are discarded within the accepted prefix. Under common inputs this has no more savings than the 20\% residual control. The benchmarks report fixed-sample expectations and validate the oracle plumbing with 512 paired draws per batch and four direct executions.
+\paragraph{Predictors and inputs.}
+For movies, events, activity and digits the cheap inputs are respectively
+300 text features, 128 audio features, accelerometer features and Fourier
+descriptors. The reference adds 4,096 poster features, 512 visual features,
+gyroscope features and pixel averages, respectively. The cheap classifier
+uses standardized logistic regression ($C=0.3$, 2,000 iteration limit).
+The reference averages class probabilities from the same specification
+refit on concatenated inputs and an Extra Trees classifier (96 trees,
+minimum leaf size 2, seed 20001). We use the second binary genre column
+for movies and one-second event indicators grouped by source for splitting.
+
+For Occupancy and AReM we use the current value, trailing mean and
+standard deviation over up to 10 and 40 observations, respectively.
+The cheap models use light alone or the first pair of AReM channels
+and 64 Extra Trees (minimum leaf size 8, seed 21110). The references
+average probabilities from Extra Trees and a random forest on all
+channels, each with 128 trees and minimum leaf size 2 (seeds 21111 and
+21112). Sensor and descriptor subsets simulate extra information
+acquisition. They do not measure physical sensor costs.
+
+\paragraph{Audit design.}
+The initial protocol sets \(\alpha=.05\), \(m=\lfloor.02N\rfloor\), \(b\le\lfloor.20N\rfloor\) and a five-percentage-point target over the strongest control on at least three datasets and five of seven new batches. The five-point margin is a prespecified engineering target equivalent to one extra saved call per 20 records. It has no universal economic significance. We report continuous differences and compare the target with the feasible headroom. We train an Extra Trees disagreement predictor (80 trees, minimum leaf size 5, seed 21018) on half the pilot. We use the other half to estimate disagreement curves ordered by confidence, entropy, top-two gap, predicted disagreement or a blend. We align quantiles to the target size and maximize forecast saved calls over the prespecified region fractions and budgets. The strongest control is evaluated among confidence audits at 5\%, 10\% or 20\%, entropy, gap, learned and random rankings, a fixed half-prefix audit and the deterministic counting fallback. We also compare a whole-prefix controller whose paid outputs are discarded within the accepted prefix. Under common inputs this has no more savings than the 20\% residual control. The benchmarks report fixed-sample expectations and validate the oracle plumbing with 512 paired draws per batch and four direct executions.
 
 \section{Savings and limits under shift}
 \begin{table}[t]
@@ -133,7 +178,7 @@ Figure~\ref{fig:headroom} shows that even the largest possible gain over the Occ
 \input{replication}
 \section{Application to raw video}
 \label{sec:video}
-We test separate binary decisions on four classes from a pinned Kinetics-mini release \citep{kinetics}. Forty training clips determine a linear audio score and a margin threshold for each task. The trained CLIP ViT-B/32 vision and text encoders \citep{clip} supply prompt similarity. On every clip, the fast route combines the audio score with one central visual frame. When its absolute margin is below the threshold, it uses the mean of five visual scores, retaining the center score. The reference computes all five scores. An eager implementation always decodes the video through the last requested frame. After profiling a training clip, we added an implementation that can pause the decoder at the center and resume on escalation, holding the learned route fixed.
+We test separate binary decisions on four classes from a pinned Kinetics-mini release \citep{kinetics}. For each task, 20 training clips determine a ridge audio score (penalty 64) from the standardized means and standard deviations of 32 log spectral bands. The threshold is the training 20th percentile of the absolute combined margin. The trained CLIP ViT-B/32 vision and text encoders \citep{clip} supply prompt similarity. On every clip, the fast route combines the audio score with one central visual frame. When its absolute margin is below the threshold, it uses the mean of five visual scores, retaining the center score. The reference computes all five scores. An eager implementation always decodes the video through the last requested frame. After profiling a training clip, we added an implementation that can pause the decoder at the center and resume on escalation, holding the learned route fixed.
 
 \begin{figure}[t]
 \centering
@@ -141,12 +186,47 @@ We test separate binary decisions on four classes from a pinned Kinetics-mini re
 \caption{Measured decoding and classification time on each 20-clip validation batch. Each segment pairs two measurements from the same warm pass, ordered from top to bottom within each decoder. Savings compare the medians of the three passes within each row.}\label{fig:video}
 \end{figure}
 
-Each early-exit implementation scored 44 frames per task. The reference scored 100. With eager decoding, the wall-time reduction was 14.80\% and 17.61\%. With early decoder termination it was 37.91\% and 36.18\% (Figure~\ref{fig:video}). Charging the same measured initialization to both methods gave estimated cold savings of 35.78\% and 33.92\%. Timing starts from compressed bytes in memory and includes decoding, feature extraction and inference. It excludes transfer, upload and training. The model was single-threaded on a shared CPU host. Eager and lazy execution gave identical predictions on all 40 test clips. Both routes had 100\% accuracy on the archery or bowling task and 85\% on the high jump or marching task. These are descriptive outcomes on two small tasks from one video dataset. The fixed-batch statistical guarantee covers the audit in Section~\ref{sec:plan}, while the video demonstration uses a calibrated margin heuristic with no target audit.
+Each early-exit implementation scored 44 frames per task. The reference scored 100. With eager decoding, the wall-time reduction was 14.80\% and 17.61\%. With early decoder termination it was 37.91\% and 36.18\% (Figure~\ref{fig:video}). Charging the same measured initialization to both methods gave estimated cold savings of 35.78\% and 33.92\%. Timing starts from compressed bytes in memory and includes decoding, feature extraction and inference. It excludes transfer, upload and training. The model was single-threaded on a shared CPU host. Eager and lazy execution gave identical predictions on all 40 test clips. Both routes had 100\% accuracy on the archery or bowling task and 85\% on the high jump or marching task. These measurements describe the gate alone. Its agreement on the observed clips provides no distribution-free guarantee for a new batch.
+
+\subsection{What remains after verification?}
+We applied Theorem~\ref{thm:limit} to the same two batches. With
+$N=20$, $m=\lfloor .02N\rfloor=0$ and $\alpha=.05$, its first-moment
+bound is $\E S\le1$. The guarantee concerns each task separately.
+Before seeing reference outputs, we set aside one uniformly random clip.
+For the other 19 we computed both the gate and reference decisions,
+sharing the audio features and center score. If any pair differed,
+we ran the full reference on the reserved clip. Otherwise we applied
+the gate to that clip. With one hidden discrepancy, failure requires
+reserving precisely that clip, an event of probability $1/20$.
+With two or more discrepancies at least one is detected.
+
+Both observed batches had zero discrepancies. The gate escalated six
+times per task. Thus the 19 mandatory calls cost 95 frame evaluations,
+and the last clip costs one or five, for an expectation of
+$95+(14+6\cdot5)/20=97.2$. A reserved clip that escalates still pays
+for all five frames. The bound concerns skipped calls, so it does not
+imply a matching percentage reduction in time.
+\input{verified-time}
 
 The local interface supports clips with audio, prediction timelines and export. Comparing the fast route with the five-frame reference on the same clip shows where it pays for more visual evidence. The two choices per task are fixed, so unfamiliar activities require other models or abstention logic before real use.
 
 \section{Conclusion}
-Even an adaptive audit has an information limit when full outputs are hidden. The count and price-weighted bounds identify how much room remains for improved allocation under a specified risk requirement. In the tested cohorts, a disjoint pilot forecast did not deliver the locked savings gains. Under an additional constraint on failure severity, sequential stopping improved on a single look by 1.25 percentage points on average in exploratory blocks, falling to 0.44 points on five further datasets. In video, the same early-exit decisions became substantially faster when the implementation could avoid decoding late frames. Evaluation of future routing systems should measure audit headroom and the runtime of the input stages that their decisions can actually avoid.
+For a batch service, first convert the permitted disagreement fraction
+to an integer. If it is zero, even perfect pilot agreement leaves a
+distribution-free ceiling of $\alpha N$ expected skips. The video batches
+illustrate why full evaluation may then be simpler. For larger allowances,
+compare the ceiling with the incumbent before investing in a ranking model.
+Where excess failures matter, a single optimized check is a practical
+starting point. The observed incremental benefit of sequential stopping
+over a single look was only 0.22 calls per 50 records on the external
+datasets. Additional scheduling costs must fit within that saving.
+
+Our results concern fixed-reference fidelity on offline batches.
+They do not imply improved ground-truth accuracy, a general failure of
+pilot transfer, or a speed advantage over state-of-the-art routing systems.
+The video study uses two small tasks on one CPU host and tests the
+zero-allowance audit only. Testing sequential excess control under
+real acquisition costs remains open.
 
 \section*{Data and code availability}
 The companion package provides protocols, input checksums, source scripts, per-draw outcomes and the local video implementation. Original datasets and pretrained weights remain at their providers.
@@ -158,7 +238,7 @@ This research did not receive any specific grant from funding agencies in the pu
 The author declares no competing interests.
 
 \section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
-During the preparation of this work the author used ChatGPT (GPT-6, OpenAI) to improve the language and organization of the manuscript. OpenAI Codex also assisted literature screening, mathematical drafting, software implementation, and analysis. The author takes full responsibility for the manuscript and its claims.
+The author used ChatGPT (GPT-6, OpenAI) for language editing and code debugging. OpenAI Codex assisted with literature searches, mathematical and manuscript drafting, software development, and experimental analysis. The author takes responsibility for the content of the article.
 
 \input{apa-references}
 \end{document}

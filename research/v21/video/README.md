@@ -92,3 +92,16 @@ eager implementation missed the 25% timing criterion on both tasks. The lazy
 implementation cleared it on both, including in the cold-start sensitivity
 (35.78% and 33.92%). The two tasks use the same dataset. No conclusions
 about a third task or an unfamiliar upload follow from these timings.
+
+## Audited playback
+
+With the same models, config, clips and thread limits as above, run
+python audit_batch.py data followed by python check_audit.py here.
+The batch runner checks the pinned files and uses audio.json. It checks
+19 uniformly selected clips against the preview gate before releasing
+the last one. Any hit forces the five-frame reference on the last clip.
+The agreement assertions are regression checks specific to the saved data.
+The web demo itself is an unaudited stream. Timing includes one warmup
+reference pass excluded from medians, then three alternating paired passes.
+The fixed seed supports reproduction. A deployment must use fresh private
+randomness independent of the batch. Times depend on the host.

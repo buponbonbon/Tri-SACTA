@@ -1,4 +1,7 @@
-# The Cost of Skipping Fusion
+# The Cost of Verifying Early Exits
+
+The revised manuscript links the count ceiling to an audited video batch.
+See [video replay](video/README.md) and the exploratory [PPR comparator](v23/README.md).
 
 See [V23 external evaluation](v23/README.md), [overlap review](v23/OVERLAP.md) and [V22 solver](v22/README.md).
 

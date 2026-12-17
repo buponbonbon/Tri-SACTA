@@ -165,7 +165,7 @@ def fit(clip, data, task):
     )
 
 
-def predict(clip, config, task, blob, start, stop, full=False, eager=False):
+def predict(clip, config, task, blob, start, stop, full=False, eager=False, audit=False):
     before = perf_counter()
     settings = config[task]
     features = audio_features(blob, start, stop)
@@ -192,4 +192,7 @@ def predict(clip, config, task, blob, start, stop, full=False, eager=False):
         label=int(np.mean(scores) + audio > 0),
         calls=len(scores),
         margin=round(abs(preview + audio), 3),
+        **({"proxy": int(np.mean(scores) + audio > 0)
+             if abs(preview + audio) < settings["threshold"]
+             else int(preview + audio > 0)} if audit else {}),
     )

@@ -1,10 +1,10 @@
 Dear Editors of Expert Systems with Applications,
 
-Please consider “The Cost of Skipping Fusion” as a research article.
+Please consider “The Cost of Verifying Early Exits” as a research article.
 
 The manuscript asks how much computation a decision system can avoid when its full-model outputs must be queried. We characterize the maximum expected savings under a batch-wide disagreement guarantee and extend the result to different call prices and reference tapes with existing disagreements. The proofs also show why an apparently modest improvement over a strong control can be unattainable at the same risk tolerance.
 
-We test pilot-based audit planning on eight datasets and report its limitations, including two additional holdouts. In an exploratory reanalysis of 1,320 blocks, sequential stopping saved 9.44% of calls versus 8.19% for an optimized randomized single look under the same expected excess constraint. On five further datasets, the gain over a single look fell to 0.44 percentage points, below our one-point target. Sequential checking gained 0.60 points over five-call intervals. In a separate video case study, a decoder that stopped early reduced processing time by 38% and 36% on two action classification tasks while preserving all 40 predictions of the five-frame reference. The companion materials include the proof checks, evaluation scripts and a local video interface.
+We test pilot-based audit planning on eight datasets and report its limitations, including two additional holdouts. In an exploratory reanalysis of 1,320 blocks, sequential stopping saved 9.44% of calls versus 8.19% for an optimized randomized single look under the same expected excess constraint. On five further datasets, the gain over a single look fell to 0.44 percentage points, below our one-point target. Sequential checking gained 0.60 points over five-call intervals. In an exploratory comparison with a calibrated confidence sequence, the sequential policy saved 5.08% of calls versus 4.20%. We also implemented the zero-allowance audit on two audiovisual batches. Verification raised the expected number of evaluated frames from 44 to 97.2 per 100, despite agreement on all 40 clips. The companion materials include the proof checks, evaluation scripts and a local video interface.
 
 Sincerely,
 

@@ -2,7 +2,7 @@
 We fixed the next protocol before fitting on five additional UCI datasets
 \citep{spam23,wave23,wine23,sat23,page23}. We used the 21-feature waveform
 data, white wine with its original quality classes, and the Landsat training
-file. For each seed (23, 42, 101), two stratified splits allocated roughly
+file. For each seed (23, 42, 101), shared by both classifiers and splits, two stratified splits allocated roughly
 50\%, 20\% and 30\% of the records to training, pilot and test. We trained
 100-tree Extra Trees classifiers on the first four and all features.
 Each test partition supplied disjoint blocks of 50 in shuffled order,
@@ -59,3 +59,47 @@ $1+v_{00}+.05\sum_D\lambda_D$ on the pilot objective. A separately solved
 dual program and forward replay differed by less than $10^{-7}$ calls
 across all 15 fits. This checks optimization under the pilot model.
 It does not bound generalization error.
+
+\paragraph{External statistical comparator.}
+After the primary evaluation, we implemented the binary prior-posterior
+ratio (PPR) confidence sequence of \citet{wor} (Theorem 2.1).
+We use a beta-binomial working prior $w$ on $D$ with shapes $1+50p$
+and $1+50(1-p)$ for pilot mismatch rate $p$. We stop when
+\[
+\max_{D>h+1} H_D(t,h) \ \le\
+ a\sum_{j=0}^{50}w_j H_j(t,h).
+\]
+At $a=.05$ this excludes every total that could leave more than one
+disagreement. The confidence sequence controls breach probability.
+We checked expected excess separately by forward propagation.
+All 15 fits satisfied both constraints, but this rule spent little
+of the available risk budget.
+
+To separate conservatism from the choice of statistic, we also calibrated
+the cutoff using the known sampling law. Increasing $a$ can only stop
+earlier on each path. We mixed the largest feasible breakpoint and the
+next one, maximizing the probability of the latter subject to the
+excess constraint at every total. This calibration is our adaptation.
+It uses no test outcomes. Table~\ref{tab:ppr} compares both variants.
+The difference from calibrated PPR averaged 0.872 percentage points.
+These comparisons address uniform sampling of binary disagreements.
+They cannot establish superiority over score-based semantic filters.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Exploratory comparison on the same external splits. All entries
+are expected percentages of calls saved.}\label{tab:ppr}
+\begin{tabular}{lrrr}
+\toprule
+Dataset & PPR ($a=.05$) & Calibrated PPR & Sequential\\
+\midrule
+Spambase &2.000&2.385&3.379\\
+Waveform &2.000&2.100&2.418\\
+White wine &2.000&2.134&3.039\\
+Landsat &2.000&3.560&4.349\\
+Page Blocks &4.783&10.840&12.197\\
+\midrule
+Macro average &2.557&4.204&5.076\\
+\bottomrule
+\end{tabular}
+\end{table}

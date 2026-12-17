@@ -1,8 +1,8 @@
 \subsection{Independent test of a split audit}
 Exact stratified finite-population inference has established precedents \citep{wendell}. To test whether the pilot planner benefits from separating two risk
 regions, we froze a design on two additional datasets, Dry Bean and
-Letter Recognition \citep{beans,letter}. We trained separate tree
-ensembles on the first four features and all sixteen features, with
+Letter Recognition \citep{beans,letter}. We trained separate Extra Trees
+ensembles (128 trees, minimum leaf size 4, seeds 22022 and 22023) on the first four features and all sixteen features, with
 stratified training, pilot and holdout partitions. The planner chooses
 a split in the cheap ranking on the pilot. Each region draws its
 own uniform sample and retains all queried predictions. Its rank rule
@@ -14,7 +14,7 @@ probability that at least one regional allowance is breached, at
 most \(\alpha\). Pilot selection can therefore maximize expected
 savings over paired allocations without using target reference
 answers. The comparison uses the same global risk, allowance and
-20\% audit cap as V21.
+20\% audit cap as the initial ranked audit.
 
 \begin{table}[ht]
 \centering\small
