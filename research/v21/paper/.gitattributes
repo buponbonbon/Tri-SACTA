@@ -1,0 +1,3 @@
+# Preserve the original Elsevier distribution, including its whitespace.
+elsarticle.cls -whitespace
+elsarticle-harv.bst -whitespace

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Switchboard · Video lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f4;color:#132e32;font:16px/1.5 system-ui,sans-serif}
+main,header div{width:min(1100px,92%);margin:auto}
+header{background:#122f34;color:white;padding:20px 0}
+header div,.row{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header strong{letter-spacing:-.5px;font-size:20px}header span{font-size:14px;color:#8be6c4}
+h1{font-size:clamp(32px,4vw,48px);line-height:1.12;letter-spacing:-1.7px;margin:38px 0 10px}
+h2{margin:0;font-size:21px;letter-spacing:-.5px}
+p{color:#486266;margin:4px 0 20px}section{margin:24px 0;padding:24px;border:1px solid #cfdfdb;border-radius:18px;background:white}
+.grid{display:grid;grid-template-columns:1.5fr 1fr;gap:24px}
+#stage{background:#162e33;border-radius:10px;display:grid;place-items:center;overflow:hidden;min-height:220px}
+#stage p{margin:0;color:#c7dad6;font-size:14px}
+video{width:100%;max-height:410px;background:#12262a}
+button,select,input{font:inherit;color:inherit;cursor:pointer;width:100%;min-width:0}
+select,button{border:1px solid #b9cfca;border-radius:9px;background:#f4f8f7;padding:11px}
+label{display:block;font-weight:630;margin-bottom:8px}label+select,input{margin-bottom:20px}
+input::file-selector-button{font:inherit;color:#006b56;background:#e5f3ee;border:0;padding:10px;border-radius:7px;cursor:pointer}
+#run{background:#086551;border-color:#086551;color:#fff;font-weight:650}
+#run:disabled{opacity:.55;cursor:default}
+small,#message{font-size:14px;color:#526d70}#message{margin:12px 0 0;overflow-wrap:anywhere}
+#track,.metrics{display:flex;gap:8px;margin:18px 0}
+#track button{background:#d7f1e7;border:1px solid #acded2;color:#075a4c;white-space:nowrap;min-width:74px}
+#track .extra{background:#fce6d6;border-color:#f1c7ab;color:#88420f}
+#track{overflow:auto}#save{width:auto;font-size:14px}.metrics{gap:16px;flex-wrap:wrap}
+.metrics div{flex:auto;background:#f4f7f6;padding:16px;border-radius:12px}
+.metrics b{font-size:27px;display:block;line-height:1.45}
+td,th{text-align:left;padding:11px 0;border-bottom:1px solid #e4ece9}table{width:100%;font-size:14px;border-collapse:collapse}
+footer{padding:0 0 36px}.grid>div{min-width:0}
+@media(max-width:740px){.grid{grid-template-columns:1fr}section{padding:16px}table{font-size:12px}th,td{padding-right:7px}}
+</style>
+</head>
+<body>
+<header><div><strong>Switchboard</strong><span>Tri-SACTA · Video lab</span></div></header>
+<main>
+<h1>Which frames need a closer look?</h1>
+<p>Choose a clip of one of the two activities in your selected pair. Each window receives one of those labels.</p>
+<section class="grid">
+<div id="stage"><p id="empty">Your clip will appear here</p><video controls playsinline hidden></video></div>
+<div>
+<label for="task">Activity pair</label>
+<select id="task"><option value="target">Archery or bowling</option><option value="movement">High jump or marching</option></select>
+<label for="file">Video with sound</label>
+<input type="file" id="file" accept="video/mp4,video/quicktime,video/webm">
+<button disabled id="run">Analyze video</button>
+<p id="message" role="status">MP4, MOV or WebM · up to 60 s, 1080p and 64 MiB</p>
+</div>
+</section>
+<section id="result" hidden>
+<div class="row"><h2>Frame decisions</h2><button id="save">Export JSON</button></div>
+<div class="metrics" id="metrics"></div>
+<button id="compare">Run five frames per window for comparison</button>
+<p id="comparison" role="status"></p>
+<small>Select a window to jump to its start. Green uses the preview. Ochre adds four frames.</small>
+<div id="track"></div>
+<table><thead><tr><th>Window</th><th>Audio vote</th><th>Final label</th><th>Frames</th><th>Time</th></tr></thead><tbody></tbody></table>
+</section>
+<footer><h2>How the decision works</h2>
+<p>Each 10-second window starts with an audio score and a single CLIP frame. A small margin triggers four more frames. Trailing fragments under half a second are ignored. The thresholds come from Kinetics-mini training clips. Performance on another video can differ.</p>
+<small>Processing stays on your local Python server. Runtime includes decoding and prediction. It excludes upload and model startup.</small></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+const player=document.querySelector('video'), file=el("file"), run=el("run"), task=el("task");
+let current, previewURL;
+function clearResult(){el("result").hidden=true;current=null}
+task.onchange=clearResult;
+file.onchange=()=>{
+ clearResult();
+ if(previewURL)URL.revokeObjectURL(previewURL);
+ const clip=file.files[0];
+ player.hidden=!clip;el("empty").hidden=!!clip;
+ run.disabled=!clip || clip.size>64*1024*1024;
+ if(!clip)return;
+ previewURL=URL.createObjectURL(clip);player.src=previewURL;
+ el("message").textContent=run.disabled?"Choose a smaller file.":"Ready for local analysis.";
+};
+el("compare").onclick=async()=>{
+ const compare=el("compare"), status=el("comparison");
+ compare.disabled=run.disabled=file.disabled=task.disabled=true;
+ status.textContent="Scoring all five frames per window…";
+ try{
+   const response=await fetch("/analyze/"+task.value,{method:"POST",headers:{"X-Video-Lab":"local","X-Reference":"yes"},body:file.files[0]});
+   const ref=await response.json();
+   if(!response.ok)throw Error(ref.error);
+   current.reference=ref;
+   const matched=ref.windows.filter((w,i)=>w.label===current.windows[i].label).length;
+   const delta=100*(1-current.ms/ref.ms);
+   status.textContent="Full run "+Math.round(ref.ms)+" ms · routed run "+Math.abs(delta).toFixed(1)+"% "+(delta>=0?"faster":"slower")+" · matching decisions "+matched+" / "+ref.windows.length+". This compares model outputs on one run. True labels are unknown.";
+ }catch(e){status.textContent=e.message}
+ finally{compare.disabled=run.disabled=file.disabled=task.disabled=false}
+};
+function render(d){
+ el("comparison").textContent="";
+ const count=d.windows.length, calls=d.windows.reduce((a,w)=>a+w.calls,0);
+ const metrics=[["Frames scored",calls+" / "+5*count],["Frames saved",Math.round(100*(1-calls/(5*count)))+"%"],["Elapsed time",Math.round(d.ms)+" ms"]];
+ el("metrics").innerHTML=metrics.map(([k,v])=>"<div><small>"+k+"</small><b>"+v+"</b></div>").join("");
+ const track=el("track"), rows=document.querySelector("tbody");
+ track.replaceChildren();rows.replaceChildren();
+ for(const w of d.windows){
+   const jump=document.createElement("button");
+   jump.textContent=w.start+" s";jump.onclick=()=>{player.currentTime=w.start};
+   if(w.calls===5)jump.className="extra";
+   track.append(jump);
+   const row=rows.insertRow();
+   for(const value of [w.start+"–"+w.stop+" s",d.classes[w.audio].replace("_"," "),d.classes[w.label].replace("_"," "),w.calls,Math.round(w.ms)+" ms"])
+      row.insertCell().textContent=value;
+ }
+ el("result").hidden=false;
+}
+run.onclick=async()=>{
+ clearResult();run.disabled=file.disabled=task.disabled=true;
+ el("message").textContent="Decoding audio and scoring frames…";
+ try{
+   const response=await fetch("/analyze/"+task.value,{method:"POST",headers:{"X-Video-Lab":"local"},body:file.files[0]});
+   current=await response.json();
+   if(!response.ok)throw Error(current.error);
+   render(current);el("message").textContent="Analysis complete.";
+ }catch(e){el("message").textContent=e.message}
+ finally{run.disabled=file.disabled=task.disabled=false}
+};
+el("save").onclick=()=>{
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(current,null,2)],{type:"application/json"}));
+ a.download="video-decisions.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500);
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+\documentclass[preprint,12pt,authoryear]{elsarticle}
+\input{style}
+\journal{Expert Systems with Applications}
+\begin{document}
+\begin{frontmatter}
+\title{How Much Fusion Can We Skip? A Sharp Batch Limit and a Video Case Study}
+\begin{abstract}
+An inexpensive classifier can agree with multimodal fusion on almost every input. Verifying that agreement still takes work when full predictions are hidden. We derive a sharp upper bound on the expected calls that any randomized audit can avoid in a finite batch while controlling the probability of excessive disagreements. The bound applies to adaptive audits with access only to queried outputs. We also derive the exact expected savings of a specified two-stage audit and use a separate pilot to select its ranking, audit region and sample size. Across six datasets, the pilot-based method fell short of a five-percentage-point gain over the strongest matched control. On all four occupancy batches, even the theoretical ceiling was less than five points above the strongest control. In a separate video implementation, computing fewer visual embeddings reduced end-to-end runtime only modestly until decoding also stopped early. The resulting demo processed two action classification tasks 38\% and 36\% faster than five-frame fusion and matched its predictions on all 40 held-out clips. The results illustrate two different limits on efficiency set by the information needed to certify a route and by the computation that the implementation can actually skip.
+\end{abstract}
+\begin{keyword}
+Multimodal fusion \sep Model cascades \sep Finite-population inference \sep Model disagreement \sep Video inference
+\end{keyword}
+\end{frontmatter}
+
+\section{Introduction}
+An occupancy system may classify a room from light readings and call a larger model on other sensors only when needed. A video system may decide an activity from a preview frame and inspect later frames selectively. In both cases a potentially expensive model provides a reference for decisions made before ground truth is available. The practical question is how many full predictions can be skipped after paying for verification. A separate question is how much computation those skips actually avoid.
+
+We study a fixed collection with a known inexpensive prediction and an unknown reference prediction per record. The auditor may query reference outputs without imposing a distribution on the hidden outputs. Risk is the probability that final decisions disagree with the reference on more than a specified number of records. Our first result gives an upper bound on expected savings and exhibits a policy attaining it when the cheap model agrees everywhere. Our second result computes expected savings for a particular rank-based audit, allowing a disjoint pilot to inform its design. The comparison tests whether planning helps under shift, when the pilot may predict the wrong disagreement pattern. A separate application tests how much early exit saves on raw video when the decoder can stop and resume.
+
+\section{Related work}
+Multimodal routing includes learning which modality to acquire next \citep{semarc}, optimizing feature acquisition under a cost constraint \citep{bingham}, and allocating modalities across a cohort \citep{cama}. \citet{v20jazbec} define both signed performance gaps and reference consistency. \citet{v20dong} use ordered harm tests, building on fixed-sequence ideas such as \citet{v20ltt}. Batch ordering and learned benefit scores are also studied in ARoute \citep{aroute}. \citet{lipei} address disagreement-weighted confidence learning for cascades. Their published bibliographic record identifies the task, and a method-level comparison requires access to the article.
+
+Semantic filtering studies the same operational trade-off between a cheap proxy and a costly oracle. SUPG \citep{supg} allocates oracle calls to satisfy selection guarantees. BARGAIN \citep{bargain} reuses oracle observations and accounts for oracle-handled items in a collection-wide accuracy target. GAMCAL \citep{sqlcascade} samples a targeted region and keeps sampled oracle answers. CascadeFilter \citep{cascadefilter} handles finite deployment collections and ordered testing. Falcon \citep{falcon} uses a score-stratified pilot to allocate follow-up samples. ACTIS \citep{actis} estimates the marginal benefit of additional sampling, and Oasis \citep{oasis} adapts sampling to filtering difficulty. We compute the exact expected number of unpaid predictions for a specified residual rank rule and evaluate how planning with that expectation transfers.
+
+The hypergeometric zero-hit expression is classical in acceptance sampling and statistical audits \citep{aslam07,acceptance}. Tolerance limits and finite test-set coverage use related rank laws \citep{hulsman,marques}. Time-uniform inference for sampling without replacement \citep{wor} can support additional looks. Our implemented audit chooses one size before opening target outputs. Prior work in agent and surrogate audits couples transcripts up to an informative query \citep{gateaudit,surrogate}. \citet{twophase} derive efficiency limits based on per-record Bayes error. We count every possible set of \(m+1\) concealed discrepancies to bound expected savings, then characterize when the bound is tight under adaptive transcript access.
+
+\section{A sharp limit on expected savings}\label{sec:bound}
+There are \(N\) fixed cheap labels \(c_i\) and inaccessible full labels \(f_i\). A policy may use fixed side information and internal randomness, and may select the next query from previous answers. It returns \(f_i\) for queried records and \(c_i\) for unqueried records. Let \(S\) be the number of records left unpaid. Each label can take at least two values. The required guarantee is
+\[
+ \Pr_f\{\textstyle\sum_{i\,\mathrm{unpaid}}1\{c_i\ne f_i\}>m\}\le\alpha
+ \quad\text{for every fixed } f,\qquad 0\le m<N.
+\]
+The probability is over the audit's randomization, including every input used to determine its final queries. Units of cost are distinct full calls, and the full reference is held fixed.
+
+\begin{theorem}\label{thm:limit}
+Set \(k=m+1\). Every policy satisfying the guarantee obeys
+\(\mathbb E_f{\binom{S}{k}}\le\alpha\binom Nk\) for every \(f\).
+Let \(B_k\) be the linear interpolation of \(s\mapsto\binom{s}{k}\) on integer \(s\) from \(0\) to \(N\), with zero values below \(k\). Then
+\[
+ \mathbb E_f S \le \max\{s\in[0,N]\mid B_k(s)\le\alpha\binom Nk\}.
+\]
+This upper bound is attainable on an all-agreement batch by a zero-hit audit with a randomized sample size and full fallback.
+\end{theorem}
+\begin{proof}
+Fix \(f\) and any set \(T\) of \(k\) records. Form an alternative \(f^T\) by assigning a label different from \(c_i\) on \(T\) and leaving all other records unchanged. Couple the two executions using the same random seed. A seed that never queries \(T\) on \(f\) gives the same transcript and skips every record in \(T\) on \(f^T\). This is a violation on \(f^T\), so the probability of skipping \(T\) on \(f\) is at most \(\alpha\). Summing over all \(k\)-subsets gives the moment bound. The successive differences of \(B_k\) are binomial coefficients and are nondecreasing. Convexity and Jensen's inequality give the bound on the mean.
+
+For equality, mix the two adjacent unpaid counts that bracket the bound, with weights giving the interpolated value. Select the unpaid set uniformly and audit its complement. Escalate every remaining item if any audited label disagrees. For a batch with \(D\ge k\) disagreements and fixed unpaid count \(s\), failure requires all \(D\) to fall in the unpaid set. This has probability \(\binom{s}{D}/\binom ND\), at most \(\binom{s}{k}/\binom Nk\). Averaging over the mixture ensures the required guarantee. On an all-agreement batch the policy never escalates beyond its initial sample, attaining the upper bound.
+\end{proof}
+The ceiling concerns a fixed cheap proxy and an unrestricted reference tape consistent with the observed information. Extra assumptions restricting alternative outputs could change it. The tightness example allows fallback to process the full batch and requires the initial sample size appropriate to \(N,m,\alpha\). It is an upper bound under a stricter audit budget as well.
+
+\section{Planning from a disjoint pilot}\label{sec:plan}
+Rank the target by a cheap score and fix the first \(L\) records as the audit region. The remaining records receive full predictions. Draw \(b\) uniformly from the audit region, retain every paid full answer, and let \(q\) be the largest nonnegative integer with
+\[
+ \Pr\{\mathrm{Hyp}(L,m+1+q,b)\le q\}\le\alpha.
+\]
+Here the parameters are population size, marked count and sample size. If \(L-b\le m\), skip all unpaid records in the region. Otherwise \(q=-1\) represents the counting fallback of \(m\) unpaid records when no nonnegative quota passes. If \(q\ge0\), skip unpaid records preceding the \((q+1)\)st sampled disagreement and extend to at least \(m\) unpaid records where available. If the stopping disagreement is absent, skip all unpaid records in the region. This residual rule follows the V20 derivation.
+
+For a fixed region containing \(D>m\) disagreements, failure occurs exactly when the first \(t=\min(D,m+1+q)\) disagreements contain at least \(m+1\) unpaid records. Their sampled count is hypergeometric and the probability is
+\(\Pr\{\mathrm{Hyp}(L,t,b)\le t-m-1\}\).
+Extending to \(m+1+q\) disagreement positions can only increase the event probability. The result holds conditionally on the ranking, region and audit size selected without target full outputs. It also bounds the unconditional risk under a disjoint pilot. If \(D\le m\), \(L-b\le m\) or \(q=-1\), failure is impossible.
+
+\paragraph{Expected savings.}
+Let the \((j+1)\)st disagreement occupy position \(p_j+1\), with \(j\) preceding disagreements and \(p_j\) preceding positions. The probability that this position is the stopping disagreement is
+\[
+ w_j = \frac b L
+   \Pr\{\mathrm{Hyp}(L-1,j,b-1)=q\}.
+\]
+Given this event, \(j-q\) of the preceding disagreements are unpaid.
+Among the remaining \(L-1-j\) positions there are \(p_j-j\) before the
+stop and \(L-b-j+q\) unpaid. The number \(Z_j\) of these preceding unpaid
+positions has the corresponding hypergeometric distribution. With
+\(s_0=\min(m,L-b)\), the exact expected saved calls are
+\[
+ (1-\textstyle\sum_j w_j)(L-b)
+ +\textstyle\sum_j w_j\,\mathbb E[\max(s_0,j-q+Z_j)].
+\]
+The first term corresponds to a sample that never reaches the stopping
+disagreement. This formula gives an exact expectation for a fixed tape.
+Estimating the disagreement positions from a pilot gives a forecast of that
+expectation. All evaluation results use the realized target tape only after design selection.
+
+\section{Experimental design}
+We use the four V20 development tasks, movie genre on MM-IMDb \citep{arevalo2020gated}, event presence on AVE \citep{tian2018ave}, HAR activity \citep{har} and classification on the UCI Multiple Features digits \citep{duin1998}. Four chronological Occupancy batches \citep{occupancy} and three held-out AReM recording groups \citep{arem} provide seven new evaluation batches. Their reference ensembles use additional sensor channels. Feature histories use only current and prior measurements within each recording or declared partition. Accuracy on these datasets uses their original reference labels. Full call counts measure model invocations on prepared features.
+
+The local protocol sets \(\alpha=.05\), \(m=\lfloor.02N\rfloor\), \(b\le\lfloor.20N\rfloor\) and a five-percentage-point target over the strongest control on at least three datasets and five of seven new batches. Train an extra-trees disagreement predictor on half the pilot. Use the other half to estimate disagreement curves ordered by confidence, entropy, top-two gap, predicted disagreement or a blend. Quantile-align the curves to the target size. Maximize forecast saved calls over the prespecified region fractions and budgets. The strongest control is evaluated among confidence audits at 5\%, 10\% or 20\%, entropy, gap, learned and random rankings, a fixed half-prefix audit and the deterministic counting fallback. We also compare a whole-prefix controller whose paid outputs are discarded within the accepted prefix. Under common inputs this has no more savings than the 20\% residual control. The benchmarks report fixed-sample expectations and validate the oracle plumbing with 512 paired draws per batch and four direct executions.
+
+\section{Savings and limits under shift}
+\begin{table}[t]
+\centering\small
+\caption{Percentage of full calls saved, including target audit calls. Gain is planned minus best matched control in percentage points. The hindsight column is the best within the original candidate grid using the target tape. The refined planner uses a second pilot design. The ceiling applies to every policy in Theorem~\ref{thm:limit}.}\label{tab:results}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Batch & \(N\) & Best control & Planned & Gain & Hindsight & Refined & Ceiling\\
+\midrule
+\input{rows}
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:results} reports every batch. The planned method gained on two of the six datasets after equally averaging batches within each dataset. It reached the five-point threshold on none. The single worst result was HAR activity, where learned disagreement ordered the evaluation batch poorly, trailing the fixed 10\% confidence audit by 13.44 points. On AReM, the full predictor had substantially higher accuracy on two of the three groups. The planned audit gained on two groups and lost on one. The average gain was \(-0.51\) points. Exact per-batch disagreement risk for the planned method was at most 5\% throughout.
+
+Occupancy illustrates saturation. The cheap and full models disagreed on 9--27 records per batch, fewer than the allowed 48. The distribution-free ceiling is 94.13\% for all four batches. At observed baseline savings of 89.36--89.89\%, the most any admissible policy can gain is 4.24--4.77 points. Requiring five of seven new batches to gain five points was infeasible for this access model. This ceiling uses the locked risk and allowance. It does not depend on the planner.
+
+As an exploratory follow-up, we tested cross-fitted pilot rankings with class-conditioned confidence and audit sizes at quota change points. It gained a mean 3.83 points on Occupancy and still missed the original goals. A hindsight choice in the original grid gained 5.49 points on AReM group 3 and less than five points on each other batch. This suggests that improving pilot transfer alone would seldom yield a five-point gain within the tested grid. Neither the hindsight grid nor the refined planner supplies a prospective comparative win. Pilot predictions are treated as already available. When they require \(P\) new full calls and serve \(J\) equally sized deployments, subtract \(P/(JN)\) from the fraction of target calls saved.
+
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[paperaxis,width=.85\linewidth,height=5.7cm,
+  xmin=.7,xmax=4.3,ymin=88.5,ymax=95.4,
+  ylabel={Full calls saved (\%)},
+  xtick={1,2,3,4},xticklabels={Batch 1,Batch 2,Batch 3,Batch 4},
+  ymajorgrids,legend style={at={(.5,1.02)},anchor=south,legend columns=2,draw=none}]
+\addplot[Ocean,mark=*] coordinates {(1,89.355) (2,89.838) (3,89.885) (4,89.842)};
+\addplot[Teal,mark=square*] coordinates {(1,92.830) (2,93.768) (3,93.884) (4,93.751)};
+\addplot[Ochre,thick,dashed] coordinates {(.7,94.128) (4.3,94.128)};
+\legend{Best control,Refined planner,Sharp ceiling}
+\end{axis}
+\end{tikzpicture}
+\caption{The Occupancy control lies less than five points below the theoretical ceiling on all four batches. The refined planner approaches the ceiling in three batches.}\label{fig:headroom}
+\end{figure}
+Figure~\ref{fig:headroom} visualizes the limited remaining headroom in Occupancy.
+
+\section{Application to raw video}
+\label{sec:video}
+We test separate binary decisions on four classes from a pinned Kinetics-mini release \citep{kinetics}. Forty training clips determine a linear audio score and a margin threshold for each task. The trained CLIP ViT-B/32 vision and text encoders \citep{clip} supply prompt similarity. On every clip, the fast route combines the audio score with one central visual frame. When its absolute margin is below the threshold, it uses the mean of five visual scores, retaining the center score. The reference computes all five scores. An eager implementation always decodes the video through the last requested frame. After profiling a training clip, we added an implementation that can pause the decoder at the center and resume on escalation, holding the learned route fixed.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  paperaxis, width=.87\linewidth,height=6.0cm,
+  ybar=7pt,bar width=10pt,ymin=0,ymax=17,
+  ylabel={Batch time (seconds)},
+  symbolic x coords={Archery or bowling,High jump or marching},
+  xtick=data,enlarge x limits=.35,ymajorgrids,
+  legend style={at={(.5,1.02)},anchor=south,legend columns=2,draw=none}]
+\addplot[fill=Ocean,draw=none] coordinates {(Archery or bowling,15.086) (High jump or marching,13.461)};
+\addplot[fill=Teal,draw=none] coordinates {(Archery or bowling,9.367) (High jump or marching,8.590)};
+\legend{Five frames,Early exit}
+\end{axis}
+\end{tikzpicture}
+\caption{Measured decoding and classification time on each 20-clip validation batch. Bars show the median of the last three paired warm passes per method.}\label{fig:video}
+\end{figure}
+
+Each early-exit implementation scored 44 frames per task. The reference scored 100. With eager decoding, the wall-time reduction was 14.80\% and 17.61\%. With early decoder termination it was 37.91\% and 36.18\% (Figure~\ref{fig:video}). Charging the same measured initialization to both methods gave estimated cold savings of 35.78\% and 33.92\%. Timing starts from compressed bytes in memory and includes decoding, feature extraction and inference. It excludes transfer, upload and training. The model was single-threaded on a shared CPU host. Eager and lazy execution gave identical predictions on all 40 test clips. Both routes had 100\% accuracy on the archery or bowling task and 85\% on the high jump or marching task. These are descriptive outcomes on two small tasks from one video dataset. The fixed-batch statistical guarantee covers the audit in Section~\ref{sec:plan}, while the video demonstration uses a calibrated margin heuristic with no target audit.
+
+The local interface supports clips with audio, prediction timelines and export. Comparing the fast route with the five-frame reference on the same clip shows where it pays for more visual evidence. The two choices per task are fixed, so unfamiliar activities require other models or abstention logic before real use.
+
+\section{Conclusion}
+Even an adaptive audit has an information limit when full outputs are hidden. The exact expectation enables comparisons at equal batch risk and shows where a new allocation has little room to improve. In the tested cohorts, a disjoint pilot forecast did not deliver the locked savings gains. In video, the same early-exit decisions became substantially faster when the implementation could avoid decoding late frames. Evaluation of future routing systems should measure audit headroom and the runtime of the input stages that their decisions can actually avoid.
+
+\section*{Data and code availability}
+The companion package provides protocols, input checksums, source scripts, per-draw outcomes and the local video implementation. Original datasets and pretrained weights remain at their providers.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+OpenAI Codex assisted the literature review, mathematical derivation, implementation, analysis and drafting. The author is responsible for the final manuscript and its claims.
+
+\bibliographystyle{elsarticle-harv}
+\bibliography{foundation,../related,datasets}
+\end{document}
