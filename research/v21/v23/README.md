@@ -33,3 +33,20 @@ Each seed produces 144 blocks. Leave-one-dataset-out ranges are
 replication of the exploratory effect size. These classifiers simulate
 feature acquisition. Query savings do not establish latency savings.
 See [overlap review](OVERLAP.md) for scope.
+
+## Exploratory confidence-sequence comparison
+
+Run OPENBLAS_NUM_THREADS=1 python v23/ppr.py after the primary check.
+The working prior is Beta-Binomial(50,1+50p,1+50(1-p)), with pilot rate p.
+The posterior/prior mass ratio at D is the hypergeometric likelihood
+divided by the mixture likelihood. Stop when every D above h+1 has
+ratio at most a, or at 49. This maps Theorem 2.1 of Waudby-Smith and
+Ramdas (arXiv:2006.04347v4) to the residual task. We use the current
+confidence set, without running intersection. The standard cutoff is .05.
+The second variant is our own finite-tape calibration. It randomizes once
+per batch between adjacent cutoff policies. Its risk comes from forward
+enumeration, not the nominal PPR threshold. Entries in ppr.json give
+cutoff, savings percent, worst breach probability and worst mean excess.
+Calibrated entries append the upper cutoff and its mixing probability.
+This was added after the locked study. No target histogram enters the cutoff
+choice. These are statistical baselines, not reproductions of semantic filters.

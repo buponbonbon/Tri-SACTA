@@ -25,3 +25,20 @@ is optimized over a fixed grid. It does not represent all batched policies.
 The test does not establish first publication, general dominance, ground
 truth accuracy or a wall-time gain. More coverage of operations research
 archives and the unresolved full texts would be needed for priority claims.
+
+## External comparator added after review
+
+We implemented the current confidence set in Theorem 2.1 of Waudby-Smith
+and Ramdas (arXiv:2006.04347v4), using pilot-centered beta-binomial
+weights. The residual stopping rule and the randomized calibration are
+our adaptations. Run python v23/check_ppr.py for an independent check
+using posterior mass ratios rather than mixture likelihoods.
+The calibrated comparator saved 4.204% and the LP saved 5.076%. This
+contrast is exploratory, conditional on uniform ordering and the chosen
+prior. We also inspected BARGAIN (arXiv:2509.02896v2, section 4.1,
+Algorithm 3). Its threshold search uses confidence scores and a
+collection-wide accuracy target. It is relevant to the ranked audit,
+but its published accuracy guarantee alone does not imply the
+expected-excess constraint. We did not run it or Falcon. Keep this
+limitation explicit. Li and Pei is cited for the topic identified
+by the bibliographic record only.

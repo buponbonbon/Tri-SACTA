@@ -27,6 +27,10 @@ def build():
     body = rendered.split(r"\begin{CSLReferences}",1)[1].split(r"\end{CSLReferences}",1)[0]
     body = body.split("\n",1)[1]
 
+    # Show the complete identifier as a single clickable object.
+    body = re.sub(r"arXiv:([0-9.]+(?:v\d+)?)\.\s*\\url\{https://arxiv.org/abs/\1\}",
+                  lambda m: r"\href{https://arxiv.org/abs/"+m[1]+r"}{\mbox{arXiv:"+m[1]+"}}.",body)
+
     def label(match):
         key = match[1]
         entry = records[key]

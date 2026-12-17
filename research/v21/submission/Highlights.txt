@@ -1,5 +1,5 @@
-- Sharp limits quantify the full-model calls a batch audit can save.
-- The limit extends to varying call costs and existing disagreements.
-- Pilot planning missed the five-point savings target on eight datasets.
-- Sequential checks gained 0.60 points over five-call intervals on new datasets.
-- Early decoder termination cut video processing time by 38% and 36%.
+- A sharp bound identifies when an audit cannot meet a savings target.
+- Sequential stopping saved 5.08% of calls on five external datasets.
+- The 0.44-point gain over a single look fell short of the one-point target.
+- An unaudited video gate matched the reference on all 40 test clips.
+- Verification raised expected frame evaluations from 44 to 97.2 per task.
