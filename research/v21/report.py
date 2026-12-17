@@ -39,13 +39,14 @@ if __name__=="__main__":
         writer=csv.DictWriter(f,fieldnames=rows[0],lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
-    with open("paper/rows.tex","w") as f:
-        for row in rows:
-            name=row["batch"].replace("_"," ")
-            values=" & ".join(f"{row[k]:.2f}" for k in
-                               ["baseline","primary","gain","oracle","refined","ceiling"])
-            print(name,"&",row["n"],"&",values,r"\\",file=f)
-        print(r"\bottomrule",file=f)
+    if Path("paper").is_dir():
+        with open("paper/rows.tex","w") as f:
+            for row in rows:
+                name=row["batch"].replace("_"," ")
+                values=" & ".join(f"{row[k]:.2f}" for k in
+                                   ["baseline","primary","gain","oracle","refined","ceiling"])
+                print(name,"&",row["n"],"&",values,r"\\",file=f)
+            print(r"\bottomrule",file=f)
     for key in ("primary","refined","oracle","ceiling"):
         datasets={r["batch"].split("_")[0] for r in rows}
         gains={name:mean(r[key]-r["baseline"] for r in rows

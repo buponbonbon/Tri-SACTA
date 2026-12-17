@@ -12,14 +12,10 @@ datasets and tests an early-exit decoder on raw videos.
 
 ## ESWA revision
 
-The revised manuscript adds a sharp tape-specific bound and two new
-independent holdouts. See the [revision report](revision/README.md),
-[format verification](submission/ESWA-Format.md) and the editable
-[highlights](submission/Highlights.docx).
+The revised manuscript adds a sharp tape-specific bound, exact operating-regime thresholds, and two new independent holdouts. See the [revision report](revision/README.md). Manuscript LaTeX sources, PDFs, and submission drafts have been moved out of this git repository to private storage.
 
 ## Original V21 results
 
-- [Manuscript](paper/main.pdf) and [source](paper/main.tex)
 - [Per-batch comparison](results.csv), [evaluation protocol](PROTOCOL.md)
   and [novelty review](PRIOR_ART.md)
 - [Video benchmark and local upload app](video/README.md)

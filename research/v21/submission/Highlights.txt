@@ -1,5 +1,0 @@
-- A sharp bound identifies when an audit cannot meet a savings target.
-- Sequential stopping saved 5.08% of calls on five external datasets.
-- The 0.44-point gain over a single look fell short of the one-point target.
-- An unaudited video gate matched the reference on all 40 test clips.
-- Verification raised expected frame evaluations from 44 to 97.2 per task.
