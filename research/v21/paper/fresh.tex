@@ -1,0 +1,41 @@
+\subsection{Independent test of a split audit}
+Exact stratified finite-population inference has established precedents \citep{wendell}. To test whether the pilot planner benefits from separating two risk
+regions, we froze a design on two additional datasets, Dry Bean and
+Letter Recognition \citep{beans,letter}. We trained separate tree
+ensembles on the first four features and all sixteen features, with
+stratified training, pilot and holdout partitions. The planner chooses
+a split in the cheap ranking on the pilot. Each region draws its
+own uniform sample and retains all queried predictions. Its rank rule
+uses a prespecified integer allowance \(m_j\), with \(m_1+m_2=m\).
+Each region is assigned risk \(1-\sqrt{1-\alpha}\). Conditional on
+the frozen designs and target tape, the two sampling events are
+independent. The probability of a global breach is bounded by the
+probability that at least one regional allowance is breached, at
+most \(\alpha\). Pilot selection can therefore maximize expected
+savings over paired allocations without using target reference
+answers. The comparison uses the same global risk, allowance and
+20\% audit cap as V21.
+
+\begin{table}[ht]
+\centering\small
+\caption{Independent holdouts. Savings count unique full calls and include the audit. The two-region rule loses on both holdouts.}\label{tab:fresh}
+\begin{tabular}{lrrrrr}
+\toprule
+Dataset & \(N\) & Full accuracy & Best control & Two regions & Gain (pp)\\
+\midrule
+Dry Bean & 4,084 & 91.87\% & 85.48\% & 80.84\% & \(-4.63\)\\
+Letter Recognition & 6,000 & 94.32\% & 4.69\% & 4.16\% & \(-0.53\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The strongest control was the single-region pilot planner on both
+holdouts (Table~\ref{tab:fresh}). The split rule reserved samples and
+disagreement allowance for regions that did not yield enough exits
+to offset those costs. On Letter Recognition the cheap model was
+only 15.60\% accurate with this fixed feature subset. Both methods
+saved fewer than 5\% of calls against the high-performing full
+model. The test used two views of tabular features drawn from the
+same original records. It measures the interaction of model
+agreement and audit allocation. Additional validation on acquisition
+hardware would be needed to estimate financial or energy savings.

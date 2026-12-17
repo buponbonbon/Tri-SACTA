@@ -1,0 +1,177 @@
+[
+  {
+    "n": 100,
+    "anchor_disagreements": 0,
+    "m": 2,
+    "alpha": 0.05,
+    "saved": 37.472972972972975,
+    "max_breach": 0.05,
+    "mixture": [
+      {
+        "unpaid_agree": 37,
+        "unpaid_disagree": 0,
+        "probability": 0.5270270270270275
+      },
+      {
+        "unpaid_agree": 38,
+        "unpaid_disagree": 0,
+        "probability": 0.4729729729729725
+      }
+    ]
+  },
+  {
+    "n": 100,
+    "anchor_disagreements": 10,
+    "m": 2,
+    "alpha": 0.05,
+    "saved": 34.69723707664884,
+    "max_breach": 0.05,
+    "mixture": [
+      {
+        "unpaid_agree": 33,
+        "unpaid_disagree": 1,
+        "probability": 0.07196969696969567
+      },
+      {
+        "unpaid_agree": 33,
+        "unpaid_disagree": 2,
+        "probability": 0.08636363636363638
+      },
+      {
+        "unpaid_agree": 33,
+        "unpaid_disagree": 10,
+        "probability": 0.05
+      },
+      {
+        "unpaid_agree": 34,
+        "unpaid_disagree": 0,
+        "probability": 0.6307932263814616
+      },
+      {
+        "unpaid_agree": 34,
+        "unpaid_disagree": 1,
+        "probability": 0.16087344028520623
+      }
+    ]
+  },
+  {
+    "n": 100,
+    "anchor_disagreements": 25,
+    "m": 2,
+    "alpha": 0.05,
+    "saved": 29.921164021164024,
+    "max_breach": 0.05,
+    "mixture": [
+      {
+        "unpaid_agree": 27,
+        "unpaid_disagree": 1,
+        "probability": 0.2288359788359773
+      },
+      {
+        "unpaid_agree": 27,
+        "unpaid_disagree": 2,
+        "probability": 0.08888888888888889
+      },
+      {
+        "unpaid_agree": 27,
+        "unpaid_disagree": 25,
+        "probability": 0.05
+      },
+      {
+        "unpaid_agree": 28,
+        "unpaid_disagree": 1,
+        "probability": 0.025604686318973436
+      },
+      {
+        "unpaid_agree": 29,
+        "unpaid_disagree": 0,
+        "probability": 0.6066704459561603
+      }
+    ]
+  },
+  {
+    "n": 100,
+    "anchor_disagreements": 50,
+    "m": 2,
+    "alpha": 0.05,
+    "saved": 21.96140350877193,
+    "max_breach": 0.05,
+    "mixture": [
+      {
+        "unpaid_agree": 18,
+        "unpaid_disagree": 1,
+        "probability": 0.26143790849673204
+      },
+      {
+        "unpaid_agree": 18,
+        "unpaid_disagree": 2,
+        "probability": 0.08888888888888889
+      },
+      {
+        "unpaid_agree": 18,
+        "unpaid_disagree": 50,
+        "probability": 0.05
+      },
+      {
+        "unpaid_agree": 19,
+        "unpaid_disagree": 0,
+        "probability": 0.17715858273133625
+      },
+      {
+        "unpaid_agree": 20,
+        "unpaid_disagree": 0,
+        "probability": 0.4225146198830426
+      }
+    ]
+  },
+  {
+    "n": 100,
+    "anchor_disagreements": 75,
+    "m": 2,
+    "alpha": 0.05,
+    "saved": 14.01111111111111,
+    "max_breach": 0.05,
+    "mixture": [
+      {
+        "unpaid_agree": 9,
+        "unpaid_disagree": 2,
+        "probability": 0.08888888888888889
+      },
+      {
+        "unpaid_agree": 9,
+        "unpaid_disagree": 75,
+        "probability": 0.05
+      },
+      {
+        "unpaid_agree": 10,
+        "unpaid_disagree": 0,
+        "probability": 0.6388888888888885
+      },
+      {
+        "unpaid_agree": 10,
+        "unpaid_disagree": 1,
+        "probability": 0.22222222222222227
+      }
+    ]
+  },
+  {
+    "n": 100,
+    "anchor_disagreements": 100,
+    "m": 2,
+    "alpha": 0.05,
+    "saved": 6.9,
+    "max_breach": 0.05,
+    "mixture": [
+      {
+        "unpaid_agree": 0,
+        "unpaid_disagree": 2,
+        "probability": 0.95
+      },
+      {
+        "unpaid_agree": 0,
+        "unpaid_disagree": 100,
+        "probability": 0.05
+      }
+    ]
+  }
+]

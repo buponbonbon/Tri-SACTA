@@ -1,0 +1,62 @@
+\subsection{An exact frontier for a specified reference tape}
+The count ceiling is tight on an all-agreement tape. Price-weighted
+auditing already has an exact subset linear program in election audits
+\citep{aslam08}. Randomized certificate verification also studies a specified candidate input and queries that can reveal a mismatch \citep{aaronson}. Our risk depends on both the hidden tape and the locations left unpaid. The following result generalizes the adaptive transcript
+converse to a specified tape that contains disagreements and allows a
+different cost for each full call.
+
+Fix a possible reference tape \(f\) and let \(D=\{i:f_i\ne c_i\}\).
+Write \(p_U\) for the probability that the unpaid set on this tape is \(U\).
+Let \(k=m+1\) and \(w_i>0\) be the full-call cost for record \(i\).
+
+\begin{proposition}\label{prop:tape}
+The pointwise maximum expected saved cost over uniformly valid, potentially
+adaptive audit policies equals the optimum of the linear program
+\[
+\begin{split}
+&\max_{p_U\ge0,\ \sum_U p_U=1}
+\sum_U p_U\sum_{i\in U}w_i,\\
+&\sum_{U:T\subseteq U,\ |U\cap D|+|T|\ge k}p_U \le\alpha
+\quad\text{for every }T\subseteq D^c,\ |T|\le k .
+\end{split}
+\]
+\end{proposition}
+
+\begin{proof}
+For necessity, couple the original tape with one that changes the
+reference label to a disagreement on each position of \(T\). If the
+original skips \(T\), the alternative has the same transcript and the
+same unpaid set. On the event in the constraint, the alternative
+disagrees on at least \(k\) unpaid records. The constraint for \(T\)
+empty applies the guarantee to the original tape.
+
+For sufficiency, fix the specified tape as an anchor. Draw \(U\) from
+the mixture and query its complement. If any queried label differs
+from the anchor, query all remaining records. On another tape with
+new disagreements on \(T\subseteq D^c\), any failure without fallback
+requires \(T\subseteq U\) and at least \(k\) total unpaid disagreements.
+At most \(|U\cap D|\) of those are inherited from the anchor.
+If \(|T|>k\), inclusion of any fixed \(k\)-subset of \(T\) suffices for
+the probability bound. These cases are covered by the constraints.
+On the anchor the policy never falls back, attaining the objective.
+\end{proof}
+
+The optimizing policy is allowed to hard-code the anchor and must
+remain valid on every other tape. Thus this is an oracle ceiling for
+each tape. A deployable system usually lacks a reliable anchor. The
+linear program can pool equal-price records within agreement and
+disagreement groups by symmetry, replacing each subset inclusion
+indicator by a product of binomial ratios. For example, with 100
+equal-cost records, \(m=2\) and \(\alpha=.05\), the exact frontier
+drops from 37.47 saved calls at zero anchor disagreements to 21.96
+at 50 disagreements and 6.90 at 100. With an all-agreement tape,
+80 calls priced at one and 20 priced at ten, the LP saves 38.62\% of
+full-call cost versus 37.47\% for the uniform zero-hit design in the
+example. Both optima permit full fallback. These are exact design
+illustrations with specified inputs. At 50 disagreements, the pointwise bound rules out 15.51 of the expected skips allowed by the global bound (Figure~\ref{fig:anchor}).
+
+\begin{figure}[t]
+\centering
+\input{anchor}
+\caption{Sharp ceilings for a 100-record example with equal call costs, a two-disagreement allowance and a 5\% risk limit. Dots are solved instances with different anchor tapes. Connecting lines guide the eye. The horizontal line shows the ceiling when the tape is unrestricted and no tape-specific information is used in the bound.}\label{fig:anchor}
+\end{figure}
