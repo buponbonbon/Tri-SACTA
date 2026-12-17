@@ -1,0 +1,21 @@
+\begin{tikzpicture}[x=1.65cm,y=.86cm,font=\sffamily\footnotesize,text=Ink]
+\foreach \x in {89,...,94} \draw[Grid] (\x-89,0.5)--(\x-89,4.45);
+\foreach \x in {89,...,94} \node[text=Muted] at (\x-89,.16){\x};
+\fill[Sand] (5.128,.5) rectangle (5.18,4.45);
+\draw[Ochre,thick,dashed] (5.128,.5)--(5.128,4.45) node[above left,text=Ochre]{94.13\% ceiling};
+\node[anchor=west,font=\sffamily\bfseries\footnotesize] at (-1.1,4.8){Full calls saved (\%)};
+\node[align=center] at (6.48,4.75){Gap (pp)};
+\foreach \y/\i/\a/\b/\u/\v/\g/\h in {4/1/.355/3.830/89.36/92.83/4.77/1.30,3/2/.838/4.768/89.84/93.77/4.29/0.36,2/3/.885/4.884/89.89/93.88/4.24/0.24,1/4/.842/4.751/89.84/93.75/4.29/0.38}{
+ \node at (-.71,\y){Batch \i};
+ \draw[Muted!60,line width=1pt] (\a,\y)--(\b,\y);
+ \fill[Ocean] (\a,\y) circle (3pt) node[right=4pt,fill=white,text=Ocean]{\u};
+ \fill[Teal] (\b-.055,\y-.105) rectangle (\b+.055,\y+.105);
+ \node[left=4pt,fill=white,text=Teal] at (\b,\y){\v};
+ \node[text=Ocean] at (6.07,\y){\g};
+ \node[text=Teal] at (6.89,\y){\h};
+}
+\foreach \x/\c/\t in {1.4/Ocean/Best control,3.55/Teal/Refined planner}
+\node[right,text=\c] at (\x,-.43){\t};
+\fill[Ocean] (1.29,-.43) circle (3pt);
+\fill[Teal] (3.39,-.535) rectangle (3.50,-.325);
+\end{tikzpicture}

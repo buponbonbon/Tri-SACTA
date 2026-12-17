@@ -1,11 +1,20 @@
-# How Much Fusion Can We Skip?
+# The Cost of Skipping Fusion
+
+See [V23 external evaluation](v23/README.md), [overlap review](v23/OVERLAP.md) and [V22 solver](v22/README.md).
 
 V21 studies how much a system can save when its cheap predictions are
 available and its full predictions must be purchased. The paper derives a
 sharp ceiling for a fixed batch, evaluates a pilot-planned audit on six
 datasets and tests an early-exit decoder on raw videos.
 
-## Read the results
+## ESWA revision
+
+The revised manuscript adds a sharp tape-specific bound and two new
+independent holdouts. See the [revision report](revision/README.md),
+[format verification](submission/ESWA-Format.md) and the editable
+[highlights](submission/Highlights.docx).
+
+## Original V21 results
 
 - [Manuscript](paper/main.pdf) and [source](paper/main.tex)
 - [Per-batch comparison](results.csv), [evaluation protocol](PROTOCOL.md)

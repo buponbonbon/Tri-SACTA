@@ -1,0 +1,61 @@
+\subsection{How often should the system reconsider stopping?}
+We fixed the next protocol before fitting on five additional UCI datasets
+\citep{spam23,wave23,wine23,sat23,page23}. We used the 21-feature waveform
+data, white wine with its original quality classes, and the Landsat training
+file. For each seed (23, 42, 101), two stratified splits allocated roughly
+50\%, 20\% and 30\% of the records to training, pilot and test. We trained
+100-tree Extra Trees classifiers on the first four and all features.
+Each test partition supplied disjoint blocks of 50 in shuffled order,
+dropping the remainder. Repeated splits overlap. The 432 block evaluations
+therefore do not constitute 432 independent replications.
+
+A grouped policy optimizes the same objective with early stopping allowed
+at $t=0,5,\ldots,45$. All policies end by 49 calls. A single look can
+choose an off-grid time, so either comparator can outperform the other.
+We averaged expected savings within splits, then across seeds and datasets
+with equal weights at each stage.
+
+\begin{table}[htbp]
+\centering\small
+\caption{External checks. Values are percentages of calls saved. The last
+two columns subtract each comparator from sequential stopping in percentage
+points before rounding.}\label{tab:external}
+\begin{tabular}{lrrrrr}
+\toprule
+Dataset & Single & Grouped & Sequential & vs.\ single & vs.\ grouped\\
+\midrule
+Spambase & 3.361 & 2.737 & 3.379 & 0.018 & 0.642\\
+Waveform & 2.418 & 2.270 & 2.418 & 0.000 & 0.148\\
+White wine & 3.036 & 2.567 & 3.039 & 0.003 & 0.471\\
+Landsat & 4.148 & 3.346 & 4.349 & 0.201 & 1.003\\
+Page Blocks & 10.233 & 11.474 & 12.197 & 1.963 & 0.723\\
+\midrule
+Macro average & 4.639 & 4.479 & 5.076 & 0.437 & 0.597\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Both criteria required positive gains on at least four datasets.
+Table~\ref{tab:external} shows that the one-point target over a single
+look failed. Removing Page Blocks reduces the gain to 0.055 points.
+The 0.25-point target over grouped stopping passed on average, with
+positive gains on all five datasets. The mean gain remained between
+0.496 and 0.710 points when omitting any one dataset. Even the full
+0.597-point gain amounts to only 0.30 calls per block. A system that
+pays synchronization costs at each decision may prefer grouped checks.
+
+\paragraph{Numerical check.}
+For nonnegative prices $\lambda_D$ on the excess constraints, define
+$r_{th}=\sum_D H_D(t,h)[\pi_D(49-t)-\lambda_D(D-h-1)_+]$.
+Starting with $v_{49,h}=0$, compute
+\[
+v_{th}=\max\left\{r_{th},
+\frac{(t+1-h)v_{t+1,h}+(h+1)v_{t+1,h+1}}{t+1}\right\}.
+\]
+The continuation term collects the two coefficients of $y_{th}$ in the
+next flow equations. Thus backward maximization bounds the priced reward
+per unit of incoming flow. Adding back the budgets gives the upper bound
+$1+v_{00}+.05\sum_D\lambda_D$ on the pilot objective. A separately solved
+dual program and forward replay differed by less than $10^{-7}$ calls
+across all 15 fits. This checks optimization under the pilot model.
+It does not bound generalization error.
