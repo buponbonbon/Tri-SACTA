@@ -1,0 +1,69 @@
+{
+  "status": "PASS",
+  "checks": {
+    "G0_protocol_lock": {
+      "pass": true,
+      "files": {
+        "G0_PRIOR_ART_AND_CLAIMS.md": {
+          "expected": "0d43dd53860c6e219b6134d650518678d824633e6355f8913a8fbee8f5d76a08",
+          "actual": "0d43dd53860c6e219b6134d650518678d824633e6355f8913a8fbee8f5d76a08",
+          "match": true
+        },
+        "PROTOCOL.md": {
+          "expected": "afdba501aeeec0a5c35728d9ad5237a5b91a637afef27ea6d9ad3380839dde9f",
+          "actual": "afdba501aeeec0a5c35728d9ad5237a5b91a637afef27ea6d9ad3380839dde9f",
+          "match": true
+        }
+      }
+    },
+    "G1_exact_math": {
+      "pass": true,
+      "tests_run": 8,
+      "failures": 0,
+      "errors": 0
+    },
+    "zero_leakage_and_git_boundary": {
+      "pass": true,
+      "issues": [],
+      "build_pilot_strata_sig": [
+        "pilot_scores",
+        "pilot_diffs",
+        "target_scores",
+        "max_strata",
+        "min_stratum_size"
+      ]
+    },
+    "G2_algorithm_strength": {
+      "pass": true,
+      "issues": [],
+      "clean_arv_exact_pct": 42.58,
+      "clean_ppr_pct": 26.12,
+      "clean_gain_over_ppr_pp": 16.46,
+      "shift_arv_exact_pct": 21.82,
+      "shift_v21_pct": 14.2,
+      "shift_gain_over_v21_pp": 7.62
+    },
+    "G3_gpu_transformer": {
+      "pass": true,
+      "issues": [],
+      "gpu_name": "NVIDIA GeForce RTX 2050",
+      "max_wall_sav_pct_N_ge_1000": 36.0,
+      "n_scenarios": 5
+    },
+    "G4_sota_showdown": {
+      "pass": true,
+      "issues": [],
+      "clean_arv_exact_pct": 42.92,
+      "shift_arv_exact_pct": 21.14,
+      "shift_best_df_comp_pct": 14.56,
+      "exp4a_macro_excess": 0.0,
+      "exp4b_mean_cost_gain_pp": 0.72
+    },
+    "deterministic_replay": {
+      "pass": true,
+      "saved_calls": 99,
+      "audit_calls": 174,
+      "residual_errors": 5
+    }
+  }
+}

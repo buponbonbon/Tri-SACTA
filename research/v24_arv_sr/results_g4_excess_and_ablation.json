@@ -1,0 +1,1807 @@
+{
+  "exp4a_expected_excess": [
+    {
+      "dataset": "DryBean",
+      "N": 50,
+      "m": 1,
+      "K": 2,
+      "beta": 0.05,
+      "saved_pct": 2.95,
+      "mean_excess": 0.0,
+      "max_excess": 0,
+      "breach_rate": 0.0,
+      "runtime_ms": 50.79
+    },
+    {
+      "dataset": "DryBean",
+      "N": 200,
+      "m": 4,
+      "K": 4,
+      "beta": 0.05,
+      "saved_pct": 13.45,
+      "mean_excess": 0.0,
+      "max_excess": 0,
+      "breach_rate": 0.0,
+      "runtime_ms": 745.26
+    },
+    {
+      "dataset": "DryBean",
+      "N": 500,
+      "m": 10,
+      "K": 6,
+      "beta": 0.05,
+      "saved_pct": 37.19,
+      "mean_excess": 0.0,
+      "max_excess": 0,
+      "breach_rate": 0.0,
+      "runtime_ms": 1596.62
+    },
+    {
+      "dataset": "DryBean",
+      "N": 1000,
+      "m": 20,
+      "K": 6,
+      "beta": 0.05,
+      "saved_pct": 52.94,
+      "mean_excess": 0.0,
+      "max_excess": 0,
+      "breach_rate": 0.0,
+      "runtime_ms": 1218.32
+    },
+    {
+      "dataset": "DryBean",
+      "N": 2000,
+      "m": 40,
+      "K": 6,
+      "beta": 0.05,
+      "saved_pct": 62.88,
+      "mean_excess": 0.0,
+      "max_excess": 0,
+      "breach_rate": 0.0,
+      "runtime_ms": 979.49
+    },
+    {
+      "dataset": "Occupancy_1",
+      "N": 50,
+      "m": 1,
+      "K": 1,
+      "beta": 0.05,
+      "saved_pct": 14.0,
+      "mean_excess": 0.0,
+      "max_excess": 0,
+      "breach_rate": 0.0,
+      "runtime_ms": 29.84
+    },
+    {
+      "dataset": "Occupancy_1",
+      "N": 200,
+      "m": 4,
+      "K": 1,
+      "beta": 0.05,
+      "saved_pct": 41.0,
+      "mean_excess": 0.0,
+      "max_excess": 0,
+      "breach_rate": 0.0,
+      "runtime_ms": 93.47
+    },
+    {
+      "dataset": "Occupancy_1",
+      "N": 500,
+      "m": 10,
+      "K": 2,
+      "beta": 0.05,
+      "saved_pct": 54.22,
+      "mean_excess": 0.0,
+      "max_excess": 0,
+      "breach_rate": 0.0,
+      "runtime_ms": 103.92
+    },
+    {
+      "dataset": "Occupancy_1",
+      "N": 1000,
+      "m": 20,
+      "K": 2,
+      "beta": 0.05,
+      "saved_pct": 71.78,
+      "mean_excess": 0.0,
+      "max_excess": 0,
+      "breach_rate": 0.0,
+      "runtime_ms": 117.67
+    },
+    {
+      "dataset": "Occupancy_1",
+      "N": 2000,
+      "m": 40,
+      "K": 2,
+      "beta": 0.05,
+      "saved_pct": 64.72,
+      "mean_excess": 0.0,
+      "max_excess": 0,
+      "breach_rate": 0.0,
+      "runtime_ms": 169.46
+    },
+    {
+      "dataset": "Covertype",
+      "N": 50,
+      "m": 1,
+      "K": 2,
+      "beta": 0.05,
+      "saved_pct": 2.95,
+      "mean_excess": 0.0,
+      "max_excess": 0,
+      "breach_rate": 0.0,
+      "runtime_ms": 17.19
+    },
+    {
+      "dataset": "Covertype",
+      "N": 200,
+      "m": 4,
+      "K": 4,
+      "beta": 0.05,
+      "saved_pct": 5.33,
+      "mean_excess": 0.0,
+      "max_excess": 0,
+      "breach_rate": 0.0,
+      "runtime_ms": 46.28
+    },
+    {
+      "dataset": "Covertype",
+      "N": 500,
+      "m": 10,
+      "K": 6,
+      "beta": 0.05,
+      "saved_pct": 4.18,
+      "mean_excess": 0.0,
+      "max_excess": 0,
+      "breach_rate": 0.0,
+      "runtime_ms": 61.08
+    },
+    {
+      "dataset": "Covertype",
+      "N": 1000,
+      "m": 20,
+      "K": 6,
+      "beta": 0.05,
+      "saved_pct": 8.81,
+      "mean_excess": 0.0,
+      "max_excess": 0,
+      "breach_rate": 0.0,
+      "runtime_ms": 60.38
+    },
+    {
+      "dataset": "Covertype",
+      "N": 2000,
+      "m": 40,
+      "K": 6,
+      "beta": 0.05,
+      "saved_pct": 11.05,
+      "mean_excess": 0.0,
+      "max_excess": 0,
+      "breach_rate": 0.0,
+      "runtime_ms": 82.14
+    }
+  ],
+  "exp4b_heterogeneous_cost": [
+    {
+      "dataset": "Occupancy_1",
+      "N": 2438,
+      "m": 48,
+      "cost_cv": 0.84,
+      "ARV_CostAware_cost_pct": 87.54,
+      "ARV_CostBlind_cost_pct": 89.99,
+      "gain_cost_aware_pp": -2.45,
+      "ARV_CostAware_calls_pct": 84.74,
+      "ARV_CostAware_breach": 0.0,
+      "V21_cost_pct": 89.41,
+      "PPR_cost_pct": 65.56
+    },
+    {
+      "dataset": "AReM_1",
+      "N": 8159,
+      "m": 163,
+      "cost_cv": 0.85,
+      "ARV_CostAware_cost_pct": 41.83,
+      "ARV_CostBlind_cost_pct": 40.26,
+      "gain_cost_aware_pp": 1.57,
+      "ARV_CostAware_calls_pct": 39.05,
+      "ARV_CostAware_breach": 0.06,
+      "V21_cost_pct": 40.91,
+      "PPR_cost_pct": 4.68
+    },
+    {
+      "dataset": "DryBean",
+      "N": 4084,
+      "m": 81,
+      "cost_cv": 0.85,
+      "ARV_CostAware_cost_pct": 85.03,
+      "ARV_CostBlind_cost_pct": 84.33,
+      "gain_cost_aware_pp": 0.71,
+      "ARV_CostAware_calls_pct": 82.75,
+      "ARV_CostAware_breach": 0.06,
+      "V21_cost_pct": 85.56,
+      "PPR_cost_pct": 36.6
+    },
+    {
+      "dataset": "Spambase",
+      "N": 1381,
+      "m": 27,
+      "cost_cv": 0.84,
+      "ARV_CostAware_cost_pct": 6.27,
+      "ARV_CostBlind_cost_pct": 4.26,
+      "gain_cost_aware_pp": 2.02,
+      "ARV_CostAware_calls_pct": 4.17,
+      "ARV_CostAware_breach": 0.06,
+      "V21_cost_pct": 4.47,
+      "PPR_cost_pct": 3.59
+    },
+    {
+      "dataset": "PageBlocks",
+      "N": 1642,
+      "m": 32,
+      "cost_cv": 0.9,
+      "ARV_CostAware_cost_pct": 45.8,
+      "ARV_CostBlind_cost_pct": 43.28,
+      "gain_cost_aware_pp": 2.52,
+      "ARV_CostAware_calls_pct": 42.56,
+      "ARV_CostAware_breach": 0.06,
+      "V21_cost_pct": 39.91,
+      "PPR_cost_pct": 22.75
+    },
+    {
+      "dataset": "Covertype",
+      "N": 5000,
+      "m": 100,
+      "cost_cv": 0.87,
+      "ARV_CostAware_cost_pct": 20.1,
+      "ARV_CostBlind_cost_pct": 20.17,
+      "gain_cost_aware_pp": -0.07,
+      "ARV_CostAware_calls_pct": 18.37,
+      "ARV_CostAware_breach": 0.04,
+      "V21_cost_pct": 22.63,
+      "PPR_cost_pct": 6.83
+    }
+  ],
+  "exp4c_sensitivity": [
+    {
+      "name": "Occupancy_1",
+      "domain": "sensor_shift",
+      "N": 2438,
+      "m": 24,
+      "eps": 0.01,
+      "alpha": 0.05,
+      "pilot_diff_rate": 0.0062,
+      "target_diff_rate": 0.0111,
+      "ceiling_pct": 88.76,
+      "methods": {
+        "Uniform_PPR": {
+          "saved_pct": 35.05,
+          "saved_std": 6.61,
+          "breach_rate": 0.0333,
+          "mean_excess": 0.0333,
+          "audit_pct": 64.95,
+          "runtime_ms": 120.91
+        },
+        "SpertusStark_GlobalSM": {
+          "saved_pct": 57.15,
+          "saved_std": 3.31,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 42.85,
+          "runtime_ms": 103.35
+        },
+        "V21_StaticRanked": {
+          "saved_pct": 78.04,
+          "saved_std": 7.76,
+          "breach_rate": 0.0333,
+          "mean_excess": 0.1,
+          "audit_pct": 15.01,
+          "runtime_ms": 52.04
+        },
+        "LTT_Calibration": {
+          "saved_pct": 99.79,
+          "saved_std": 0.0,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 0.0,
+          "runtime_ms": 3.16
+        },
+        "SUPG_IS": {
+          "saved_pct": 88.03,
+          "saved_std": 0.66,
+          "breach_rate": 0.1,
+          "mean_excess": 0.1333,
+          "audit_pct": 10.01,
+          "runtime_ms": 2.07
+        },
+        "BARGAIN_Search": {
+          "saved_pct": 1.97,
+          "saved_std": 10.62,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 10.01,
+          "runtime_ms": 4.15
+        },
+        "ARV_SR_Anytime": {
+          "saved_pct": 55.64,
+          "saved_std": 3.49,
+          "breach_rate": 0.0333,
+          "mean_excess": 0.1,
+          "audit_pct": 36.55,
+          "runtime_ms": 158.46
+        },
+        "ARV_SR_Exact": {
+          "saved_pct": 83.17,
+          "saved_std": 4.28,
+          "breach_rate": 0.0333,
+          "mean_excess": 0.1,
+          "audit_pct": 14.36,
+          "runtime_ms": 142.1
+        }
+      }
+    },
+    {
+      "name": "AReM_1",
+      "domain": "sensor_shift",
+      "N": 8159,
+      "m": 81,
+      "eps": 0.01,
+      "alpha": 0.05,
+      "pilot_diff_rate": 0.2759,
+      "target_diff_rate": 0.3116,
+      "ceiling_pct": 96.43,
+      "methods": {
+        "Uniform_PPR": {
+          "saved_pct": 2.05,
+          "saved_std": 0.0,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 97.95,
+          "runtime_ms": 348.28
+        },
+        "SpertusStark_GlobalSM": {
+          "saved_pct": 23.11,
+          "saved_std": 0.66,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 76.89,
+          "runtime_ms": 470.58
+        },
+        "V21_StaticRanked": {
+          "saved_pct": 37.7,
+          "saved_std": 1.79,
+          "breach_rate": 0.0667,
+          "mean_excess": 3.4667,
+          "audit_pct": 5.0,
+          "runtime_ms": 219.15
+        },
+        "LTT_Calibration": {
+          "saved_pct": 36.97,
+          "saved_std": 0.0,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 0.0,
+          "runtime_ms": 4.16
+        },
+        "SUPG_IS": {
+          "saved_pct": 36.55,
+          "saved_std": 1.75,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 10.0,
+          "runtime_ms": 4.05
+        },
+        "BARGAIN_Search": {
+          "saved_pct": 34.74,
+          "saved_std": 1.73,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 10.0,
+          "runtime_ms": 11.14
+        },
+        "ARV_SR_Anytime": {
+          "saved_pct": 26.38,
+          "saved_std": 0.0,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 9.93,
+          "runtime_ms": 121.74
+        },
+        "ARV_SR_Exact": {
+          "saved_pct": 36.6,
+          "saved_std": 1.38,
+          "breach_rate": 0.0333,
+          "mean_excess": 0.0667,
+          "audit_pct": 7.58,
+          "runtime_ms": 582.43
+        }
+      }
+    },
+    {
+      "name": "DryBean",
+      "domain": "tabular",
+      "N": 4084,
+      "m": 40,
+      "eps": 0.01,
+      "alpha": 0.05,
+      "pilot_diff_rate": 0.0224,
+      "target_diff_rate": 0.0316,
+      "ceiling_pct": 92.99,
+      "methods": {
+        "Uniform_PPR": {
+          "saved_pct": 15.97,
+          "saved_std": 0.62,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 84.03,
+          "runtime_ms": 195.13
+        },
+        "SpertusStark_GlobalSM": {
+          "saved_pct": 55.47,
+          "saved_std": 1.68,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 44.53,
+          "runtime_ms": 176.67
+        },
+        "V21_StaticRanked": {
+          "saved_pct": 78.84,
+          "saved_std": 2.91,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 9.99,
+          "runtime_ms": 95.37
+        },
+        "LTT_Calibration": {
+          "saved_pct": 95.89,
+          "saved_std": 0.0,
+          "breach_rate": 1.0,
+          "mean_excess": 13.0,
+          "audit_pct": 0.0,
+          "runtime_ms": 7.39
+        },
+        "SUPG_IS": {
+          "saved_pct": 81.99,
+          "saved_std": 2.2,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 9.99,
+          "runtime_ms": 3.25
+        },
+        "BARGAIN_Search": {
+          "saved_pct": 77.49,
+          "saved_std": 3.09,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 9.99,
+          "runtime_ms": 10.02
+        },
+        "ARV_SR_Anytime": {
+          "saved_pct": 54.32,
+          "saved_std": 0.33,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 28.52,
+          "runtime_ms": 241.64
+        },
+        "ARV_SR_Exact": {
+          "saved_pct": 79.42,
+          "saved_std": 3.36,
+          "breach_rate": 0.0667,
+          "mean_excess": 0.2667,
+          "audit_pct": 10.16,
+          "runtime_ms": 253.99
+        }
+      }
+    },
+    {
+      "name": "Covertype",
+      "domain": "remote_sensing",
+      "N": 5000,
+      "m": 50,
+      "eps": 0.01,
+      "alpha": 0.05,
+      "pilot_diff_rate": 0.205,
+      "target_diff_rate": 0.2014,
+      "ceiling_pct": 94.32,
+      "methods": {
+        "Uniform_PPR": {
+          "saved_pct": 2.96,
+          "saved_std": 0.12,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 97.04,
+          "runtime_ms": 239.65
+        },
+        "SpertusStark_GlobalSM": {
+          "saved_pct": 3.88,
+          "saved_std": 0.2,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 96.12,
+          "runtime_ms": 422.74
+        },
+        "V21_StaticRanked": {
+          "saved_pct": 13.61,
+          "saved_std": 1.4,
+          "breach_rate": 0.0333,
+          "mean_excess": 0.1667,
+          "audit_pct": 15.0,
+          "runtime_ms": 133.54
+        },
+        "LTT_Calibration": {
+          "saved_pct": 13.9,
+          "saved_std": 0.0,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 0.0,
+          "runtime_ms": 2.29
+        },
+        "SUPG_IS": {
+          "saved_pct": 11.59,
+          "saved_std": 6.32,
+          "breach_rate": 0.0667,
+          "mean_excess": 0.8667,
+          "audit_pct": 10.0,
+          "runtime_ms": 3.6
+        },
+        "BARGAIN_Search": {
+          "saved_pct": 8.58,
+          "saved_std": 5.35,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 10.0,
+          "runtime_ms": 10.66
+        },
+        "ARV_SR_Anytime": {
+          "saved_pct": 9.92,
+          "saved_std": 1.43,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 6.42,
+          "runtime_ms": 43.62
+        },
+        "ARV_SR_Exact": {
+          "saved_pct": 10.8,
+          "saved_std": 3.03,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 15.53,
+          "runtime_ms": 469.62
+        }
+      }
+    },
+    {
+      "name": "Occupancy_1",
+      "domain": "sensor_shift",
+      "N": 2438,
+      "m": 48,
+      "eps": 0.02,
+      "alpha": 0.01,
+      "pilot_diff_rate": 0.0062,
+      "target_diff_rate": 0.0111,
+      "ceiling_pct": 91.12,
+      "methods": {
+        "Uniform_PPR": {
+          "saved_pct": 64.04,
+          "saved_std": 9.28,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 35.96,
+          "runtime_ms": 73.2
+        },
+        "SpertusStark_GlobalSM": {
+          "saved_pct": 67.58,
+          "saved_std": 1.84,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 32.42,
+          "runtime_ms": 82.17
+        },
+        "V21_StaticRanked": {
+          "saved_pct": 85.88,
+          "saved_std": 6.64,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 10.01,
+          "runtime_ms": 92.32
+        },
+        "LTT_Calibration": {
+          "saved_pct": 99.79,
+          "saved_std": 0.0,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 0.0,
+          "runtime_ms": 2.88
+        },
+        "SUPG_IS": {
+          "saved_pct": 89.07,
+          "saved_std": 1.06,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 10.01,
+          "runtime_ms": 1.87
+        },
+        "BARGAIN_Search": {
+          "saved_pct": 87.23,
+          "saved_std": 3.64,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 10.01,
+          "runtime_ms": 4.04
+        },
+        "ARV_SR_Anytime": {
+          "saved_pct": 71.21,
+          "saved_std": 4.5,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 27.91,
+          "runtime_ms": 118.95
+        },
+        "ARV_SR_Exact": {
+          "saved_pct": 84.37,
+          "saved_std": 6.02,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 12.14,
+          "runtime_ms": 157.37
+        }
+      }
+    },
+    {
+      "name": "AReM_1",
+      "domain": "sensor_shift",
+      "N": 8159,
+      "m": 163,
+      "eps": 0.02,
+      "alpha": 0.01,
+      "pilot_diff_rate": 0.2759,
+      "target_diff_rate": 0.3116,
+      "ceiling_pct": 97.26,
+      "methods": {
+        "Uniform_PPR": {
+          "saved_pct": 4.69,
+          "saved_std": 0.0,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 95.31,
+          "runtime_ms": 345.69
+        },
+        "SpertusStark_GlobalSM": {
+          "saved_pct": 28.87,
+          "saved_std": 0.28,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 71.13,
+          "runtime_ms": 874.72
+        },
+        "V21_StaticRanked": {
+          "saved_pct": 38.39,
+          "saved_std": 2.49,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 2.0,
+          "runtime_ms": 448.49
+        },
+        "LTT_Calibration": {
+          "saved_pct": 39.18,
+          "saved_std": 0.0,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 0.0,
+          "runtime_ms": 4.51
+        },
+        "SUPG_IS": {
+          "saved_pct": 38.79,
+          "saved_std": 1.85,
+          "breach_rate": 0.0333,
+          "mean_excess": 0.9,
+          "audit_pct": 10.0,
+          "runtime_ms": 4.28
+        },
+        "BARGAIN_Search": {
+          "saved_pct": 37.35,
+          "saved_std": 1.75,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 10.0,
+          "runtime_ms": 11.7
+        },
+        "ARV_SR_Anytime": {
+          "saved_pct": 34.32,
+          "saved_std": 0.0,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 1.99,
+          "runtime_ms": 33.24
+        },
+        "ARV_SR_Exact": {
+          "saved_pct": 38.51,
+          "saved_std": 1.63,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 7.0,
+          "runtime_ms": 592.52
+        }
+      }
+    },
+    {
+      "name": "DryBean",
+      "domain": "tabular",
+      "N": 4084,
+      "m": 81,
+      "eps": 0.02,
+      "alpha": 0.01,
+      "pilot_diff_rate": 0.0224,
+      "target_diff_rate": 0.0316,
+      "ceiling_pct": 94.59,
+      "methods": {
+        "Uniform_PPR": {
+          "saved_pct": 34.95,
+          "saved_std": 1.32,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 65.05,
+          "runtime_ms": 168.97
+        },
+        "SpertusStark_GlobalSM": {
+          "saved_pct": 66.22,
+          "saved_std": 0.22,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 33.78,
+          "runtime_ms": 196.39
+        },
+        "V21_StaticRanked": {
+          "saved_pct": 83.19,
+          "saved_std": 1.99,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 9.99,
+          "runtime_ms": 190.26
+        },
+        "LTT_Calibration": {
+          "saved_pct": 95.89,
+          "saved_std": 0.0,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 0.0,
+          "runtime_ms": 8.02
+        },
+        "SUPG_IS": {
+          "saved_pct": 85.36,
+          "saved_std": 1.61,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 9.99,
+          "runtime_ms": 3.29
+        },
+        "BARGAIN_Search": {
+          "saved_pct": 81.66,
+          "saved_std": 2.62,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 9.99,
+          "runtime_ms": 9.94
+        },
+        "ARV_SR_Anytime": {
+          "saved_pct": 71.2,
+          "saved_std": 3.82,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 17.67,
+          "runtime_ms": 585.39
+        },
+        "ARV_SR_Exact": {
+          "saved_pct": 81.15,
+          "saved_std": 2.52,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 8.95,
+          "runtime_ms": 278.39
+        }
+      }
+    },
+    {
+      "name": "Covertype",
+      "domain": "remote_sensing",
+      "N": 5000,
+      "m": 100,
+      "eps": 0.02,
+      "alpha": 0.01,
+      "pilot_diff_rate": 0.205,
+      "target_diff_rate": 0.2014,
+      "ceiling_pct": 95.59,
+      "methods": {
+        "Uniform_PPR": {
+          "saved_pct": 6.28,
+          "saved_std": 0.0,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 93.72,
+          "runtime_ms": 238.76
+        },
+        "SpertusStark_GlobalSM": {
+          "saved_pct": 10.67,
+          "saved_std": 0.64,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 89.33,
+          "runtime_ms": 621.88
+        },
+        "V21_StaticRanked": {
+          "saved_pct": 20.68,
+          "saved_std": 2.09,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 10.0,
+          "runtime_ms": 250.9
+        },
+        "LTT_Calibration": {
+          "saved_pct": 22.34,
+          "saved_std": 0.0,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 0.0,
+          "runtime_ms": 2.84
+        },
+        "SUPG_IS": {
+          "saved_pct": 20.43,
+          "saved_std": 6.81,
+          "breach_rate": 0.0667,
+          "mean_excess": 0.9667,
+          "audit_pct": 10.0,
+          "runtime_ms": 3.33
+        },
+        "BARGAIN_Search": {
+          "saved_pct": 14.62,
+          "saved_std": 5.15,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 10.0,
+          "runtime_ms": 10.61
+        },
+        "ARV_SR_Anytime": {
+          "saved_pct": 12.55,
+          "saved_std": 1.45,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 17.78,
+          "runtime_ms": 141.34
+        },
+        "ARV_SR_Exact": {
+          "saved_pct": 17.83,
+          "saved_std": 3.72,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 20.55,
+          "runtime_ms": 476.26
+        }
+      }
+    },
+    {
+      "name": "Occupancy_1",
+      "domain": "sensor_shift",
+      "N": 2438,
+      "m": 48,
+      "eps": 0.02,
+      "alpha": 0.05,
+      "pilot_diff_rate": 0.0062,
+      "target_diff_rate": 0.0111,
+      "ceiling_pct": 94.13,
+      "methods": {
+        "Uniform_PPR": {
+          "saved_pct": 71.01,
+          "saved_std": 11.08,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 28.99,
+          "runtime_ms": 64.5
+        },
+        "SpertusStark_GlobalSM": {
+          "saved_pct": 70.88,
+          "saved_std": 4.89,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 29.12,
+          "runtime_ms": 78.61
+        },
+        "V21_StaticRanked": {
+          "saved_pct": 89.47,
+          "saved_std": 0.57,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 10.01,
+          "runtime_ms": 119.56
+        },
+        "LTT_Calibration": {
+          "saved_pct": 99.79,
+          "saved_std": 0.0,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 0.0,
+          "runtime_ms": 3.15
+        },
+        "SUPG_IS": {
+          "saved_pct": 89.64,
+          "saved_std": 0.78,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 10.01,
+          "runtime_ms": 2.06
+        },
+        "BARGAIN_Search": {
+          "saved_pct": 88.21,
+          "saved_std": 1.08,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 10.01,
+          "runtime_ms": 4.34
+        },
+        "ARV_SR_Anytime": {
+          "saved_pct": 74.82,
+          "saved_std": 6.15,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 24.6,
+          "runtime_ms": 110.75
+        },
+        "ARV_SR_Exact": {
+          "saved_pct": 87.44,
+          "saved_std": 6.2,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 9.19,
+          "runtime_ms": 188.13
+        }
+      }
+    },
+    {
+      "name": "AReM_1",
+      "domain": "sensor_shift",
+      "N": 8159,
+      "m": 163,
+      "eps": 0.02,
+      "alpha": 0.05,
+      "pilot_diff_rate": 0.2759,
+      "target_diff_rate": 0.3116,
+      "ceiling_pct": 98.21,
+      "methods": {
+        "Uniform_PPR": {
+          "saved_pct": 4.69,
+          "saved_std": 0.0,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 95.31,
+          "runtime_ms": 363.9
+        },
+        "SpertusStark_GlobalSM": {
+          "saved_pct": 29.02,
+          "saved_std": 0.0,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 70.98,
+          "runtime_ms": 935.44
+        },
+        "V21_StaticRanked": {
+          "saved_pct": 40.94,
+          "saved_std": 1.54,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 5.0,
+          "runtime_ms": 507.38
+        },
+        "LTT_Calibration": {
+          "saved_pct": 39.18,
+          "saved_std": 0.0,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 0.0,
+          "runtime_ms": 4.73
+        },
+        "SUPG_IS": {
+          "saved_pct": 40.16,
+          "saved_std": 2.07,
+          "breach_rate": 0.0333,
+          "mean_excess": 0.9,
+          "audit_pct": 10.0,
+          "runtime_ms": 4.35
+        },
+        "BARGAIN_Search": {
+          "saved_pct": 38.08,
+          "saved_std": 1.83,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 10.0,
+          "runtime_ms": 12.13
+        },
+        "ARV_SR_Anytime": {
+          "saved_pct": 34.98,
+          "saved_std": 0.0,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 1.32,
+          "runtime_ms": 22.91
+        },
+        "ARV_SR_Exact": {
+          "saved_pct": 39.49,
+          "saved_std": 2.18,
+          "breach_rate": 0.0333,
+          "mean_excess": 0.2,
+          "audit_pct": 4.45,
+          "runtime_ms": 651.88
+        }
+      }
+    },
+    {
+      "name": "DryBean",
+      "domain": "tabular",
+      "N": 4084,
+      "m": 81,
+      "eps": 0.02,
+      "alpha": 0.05,
+      "pilot_diff_rate": 0.0224,
+      "target_diff_rate": 0.0316,
+      "ceiling_pct": 96.45,
+      "methods": {
+        "Uniform_PPR": {
+          "saved_pct": 37.15,
+          "saved_std": 1.54,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 62.85,
+          "runtime_ms": 172.28
+        },
+        "SpertusStark_GlobalSM": {
+          "saved_pct": 69.17,
+          "saved_std": 1.12,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 30.83,
+          "runtime_ms": 187.96
+        },
+        "V21_StaticRanked": {
+          "saved_pct": 85.59,
+          "saved_std": 3.59,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 5.0,
+          "runtime_ms": 220.68
+        },
+        "LTT_Calibration": {
+          "saved_pct": 95.89,
+          "saved_std": 0.0,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 0.0,
+          "runtime_ms": 8.17
+        },
+        "SUPG_IS": {
+          "saved_pct": 85.99,
+          "saved_std": 1.44,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 9.99,
+          "runtime_ms": 3.3
+        },
+        "BARGAIN_Search": {
+          "saved_pct": 83.69,
+          "saved_std": 2.5,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 9.99,
+          "runtime_ms": 10.81
+        },
+        "ARV_SR_Anytime": {
+          "saved_pct": 72.9,
+          "saved_std": 4.03,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 15.97,
+          "runtime_ms": 480.33
+        },
+        "ARV_SR_Exact": {
+          "saved_pct": 85.12,
+          "saved_std": 4.04,
+          "breach_rate": 0.0333,
+          "mean_excess": 0.8667,
+          "audit_pct": 6.88,
+          "runtime_ms": 312.97
+        }
+      }
+    },
+    {
+      "name": "Covertype",
+      "domain": "remote_sensing",
+      "N": 5000,
+      "m": 100,
+      "eps": 0.02,
+      "alpha": 0.05,
+      "pilot_diff_rate": 0.205,
+      "target_diff_rate": 0.2014,
+      "ceiling_pct": 97.11,
+      "methods": {
+        "Uniform_PPR": {
+          "saved_pct": 6.76,
+          "saved_std": 0.29,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 93.24,
+          "runtime_ms": 252.25
+        },
+        "SpertusStark_GlobalSM": {
+          "saved_pct": 10.91,
+          "saved_std": 0.59,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 89.09,
+          "runtime_ms": 682.08
+        },
+        "V21_StaticRanked": {
+          "saved_pct": 22.42,
+          "saved_std": 3.59,
+          "breach_rate": 0.0333,
+          "mean_excess": 0.2333,
+          "audit_pct": 20.0,
+          "runtime_ms": 295.89
+        },
+        "LTT_Calibration": {
+          "saved_pct": 22.34,
+          "saved_std": 0.0,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 0.0,
+          "runtime_ms": 3.0
+        },
+        "SUPG_IS": {
+          "saved_pct": 23.69,
+          "saved_std": 7.26,
+          "breach_rate": 0.1333,
+          "mean_excess": 2.7667,
+          "audit_pct": 10.0,
+          "runtime_ms": 3.81
+        },
+        "BARGAIN_Search": {
+          "saved_pct": 19.14,
+          "saved_std": 6.11,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 10.0,
+          "runtime_ms": 11.38
+        },
+        "ARV_SR_Anytime": {
+          "saved_pct": 13.15,
+          "saved_std": 1.78,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 17.28,
+          "runtime_ms": 146.58
+        },
+        "ARV_SR_Exact": {
+          "saved_pct": 19.95,
+          "saved_std": 4.39,
+          "breach_rate": 0.0667,
+          "mean_excess": 0.6667,
+          "audit_pct": 17.41,
+          "runtime_ms": 567.4
+        }
+      }
+    },
+    {
+      "name": "Occupancy_1",
+      "domain": "sensor_shift",
+      "N": 2438,
+      "m": 48,
+      "eps": 0.02,
+      "alpha": 0.1,
+      "pilot_diff_rate": 0.0062,
+      "target_diff_rate": 0.0111,
+      "ceiling_pct": 95.45,
+      "methods": {
+        "Uniform_PPR": {
+          "saved_pct": 76.02,
+          "saved_std": 11.57,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 23.98,
+          "runtime_ms": 53.81
+        },
+        "SpertusStark_GlobalSM": {
+          "saved_pct": 72.04,
+          "saved_std": 5.01,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 27.96,
+          "runtime_ms": 78.69
+        },
+        "V21_StaticRanked": {
+          "saved_pct": 93.61,
+          "saved_std": 3.45,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 5.0,
+          "runtime_ms": 138.78
+        },
+        "LTT_Calibration": {
+          "saved_pct": 99.79,
+          "saved_std": 0.0,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 0.0,
+          "runtime_ms": 3.34
+        },
+        "SUPG_IS": {
+          "saved_pct": 89.78,
+          "saved_std": 0.63,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 10.01,
+          "runtime_ms": 2.06
+        },
+        "BARGAIN_Search": {
+          "saved_pct": 89.11,
+          "saved_std": 1.15,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 10.01,
+          "runtime_ms": 4.67
+        },
+        "ARV_SR_Anytime": {
+          "saved_pct": 76.02,
+          "saved_std": 6.25,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 23.4,
+          "runtime_ms": 106.44
+        },
+        "ARV_SR_Exact": {
+          "saved_pct": 90.67,
+          "saved_std": 3.39,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 7.92,
+          "runtime_ms": 193.74
+        }
+      }
+    },
+    {
+      "name": "AReM_1",
+      "domain": "sensor_shift",
+      "N": 8159,
+      "m": 163,
+      "eps": 0.02,
+      "alpha": 0.1,
+      "pilot_diff_rate": 0.2759,
+      "target_diff_rate": 0.3116,
+      "ceiling_pct": 98.62,
+      "methods": {
+        "Uniform_PPR": {
+          "saved_pct": 4.69,
+          "saved_std": 0.0,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 95.31,
+          "runtime_ms": 348.86
+        },
+        "SpertusStark_GlobalSM": {
+          "saved_pct": 29.02,
+          "saved_std": 0.0,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 70.98,
+          "runtime_ms": 886.09
+        },
+        "V21_StaticRanked": {
+          "saved_pct": 38.01,
+          "saved_std": 0.0,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 2.0,
+          "runtime_ms": 501.81
+        },
+        "LTT_Calibration": {
+          "saved_pct": 39.18,
+          "saved_std": 0.0,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 0.0,
+          "runtime_ms": 4.64
+        },
+        "SUPG_IS": {
+          "saved_pct": 40.77,
+          "saved_std": 1.83,
+          "breach_rate": 0.0333,
+          "mean_excess": 0.9,
+          "audit_pct": 10.0,
+          "runtime_ms": 4.12
+        },
+        "BARGAIN_Search": {
+          "saved_pct": 38.7,
+          "saved_std": 1.82,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 10.0,
+          "runtime_ms": 11.25
+        },
+        "ARV_SR_Anytime": {
+          "saved_pct": 34.98,
+          "saved_std": 0.0,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 1.32,
+          "runtime_ms": 23.73
+        },
+        "ARV_SR_Exact": {
+          "saved_pct": 40.61,
+          "saved_std": 2.52,
+          "breach_rate": 0.0667,
+          "mean_excess": 1.3333,
+          "audit_pct": 4.45,
+          "runtime_ms": 629.69
+        }
+      }
+    },
+    {
+      "name": "DryBean",
+      "domain": "tabular",
+      "N": 4084,
+      "m": 81,
+      "eps": 0.02,
+      "alpha": 0.1,
+      "pilot_diff_rate": 0.0224,
+      "target_diff_rate": 0.0316,
+      "ceiling_pct": 97.26,
+      "methods": {
+        "Uniform_PPR": {
+          "saved_pct": 38.32,
+          "saved_std": 1.71,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 61.68,
+          "runtime_ms": 181.49
+        },
+        "SpertusStark_GlobalSM": {
+          "saved_pct": 69.52,
+          "saved_std": 0.22,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 30.48,
+          "runtime_ms": 199.71
+        },
+        "V21_StaticRanked": {
+          "saved_pct": 88.63,
+          "saved_std": 2.75,
+          "breach_rate": 0.0333,
+          "mean_excess": 0.2,
+          "audit_pct": 5.0,
+          "runtime_ms": 250.46
+        },
+        "LTT_Calibration": {
+          "saved_pct": 95.89,
+          "saved_std": 0.0,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 0.0,
+          "runtime_ms": 8.44
+        },
+        "SUPG_IS": {
+          "saved_pct": 86.32,
+          "saved_std": 1.21,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 9.99,
+          "runtime_ms": 3.84
+        },
+        "BARGAIN_Search": {
+          "saved_pct": 84.04,
+          "saved_std": 1.9,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 9.99,
+          "runtime_ms": 11.17
+        },
+        "ARV_SR_Anytime": {
+          "saved_pct": 73.95,
+          "saved_std": 4.38,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 14.94,
+          "runtime_ms": 449.83
+        },
+        "ARV_SR_Exact": {
+          "saved_pct": 86.63,
+          "saved_std": 3.81,
+          "breach_rate": 0.1,
+          "mean_excess": 2.7333,
+          "audit_pct": 6.19,
+          "runtime_ms": 326.71
+        }
+      }
+    },
+    {
+      "name": "Covertype",
+      "domain": "remote_sensing",
+      "N": 5000,
+      "m": 100,
+      "eps": 0.02,
+      "alpha": 0.1,
+      "pilot_diff_rate": 0.205,
+      "target_diff_rate": 0.2014,
+      "ceiling_pct": 97.77,
+      "methods": {
+        "Uniform_PPR": {
+          "saved_pct": 6.94,
+          "saved_std": 0.0,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 93.06,
+          "runtime_ms": 249.17
+        },
+        "SpertusStark_GlobalSM": {
+          "saved_pct": 11.03,
+          "saved_std": 0.67,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 88.97,
+          "runtime_ms": 672.62
+        },
+        "V21_StaticRanked": {
+          "saved_pct": 24.42,
+          "saved_std": 2.73,
+          "breach_rate": 0.1333,
+          "mean_excess": 1.5,
+          "audit_pct": 10.0,
+          "runtime_ms": 312.59
+        },
+        "LTT_Calibration": {
+          "saved_pct": 22.34,
+          "saved_std": 0.0,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 0.0,
+          "runtime_ms": 3.11
+        },
+        "SUPG_IS": {
+          "saved_pct": 24.77,
+          "saved_std": 6.5,
+          "breach_rate": 0.1333,
+          "mean_excess": 2.7667,
+          "audit_pct": 10.0,
+          "runtime_ms": 3.92
+        },
+        "BARGAIN_Search": {
+          "saved_pct": 21.62,
+          "saved_std": 5.14,
+          "breach_rate": 0.0333,
+          "mean_excess": 0.3667,
+          "audit_pct": 10.0,
+          "runtime_ms": 11.69
+        },
+        "ARV_SR_Anytime": {
+          "saved_pct": 13.45,
+          "saved_std": 1.81,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 16.97,
+          "runtime_ms": 140.95
+        },
+        "ARV_SR_Exact": {
+          "saved_pct": 19.35,
+          "saved_std": 3.86,
+          "breach_rate": 0.0667,
+          "mean_excess": 0.2,
+          "audit_pct": 13.31,
+          "runtime_ms": 536.5
+        }
+      }
+    },
+    {
+      "name": "Occupancy_1",
+      "domain": "sensor_shift",
+      "N": 2438,
+      "m": 121,
+      "eps": 0.05,
+      "alpha": 0.05,
+      "pilot_diff_rate": 0.0062,
+      "target_diff_rate": 0.0111,
+      "ceiling_pct": 97.63,
+      "methods": {
+        "Uniform_PPR": {
+          "saved_pct": 94.22,
+          "saved_std": 2.92,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 5.78,
+          "runtime_ms": 15.11
+        },
+        "SpertusStark_GlobalSM": {
+          "saved_pct": 89.85,
+          "saved_std": 6.51,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 10.15,
+          "runtime_ms": 47.41
+        },
+        "V21_StaticRanked": {
+          "saved_pct": 94.94,
+          "saved_std": 0.17,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 5.0,
+          "runtime_ms": 373.62
+        },
+        "LTT_Calibration": {
+          "saved_pct": 99.79,
+          "saved_std": 0.0,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 0.0,
+          "runtime_ms": 3.41
+        },
+        "SUPG_IS": {
+          "saved_pct": 89.99,
+          "saved_std": 0.0,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 10.01,
+          "runtime_ms": 2.29
+        },
+        "BARGAIN_Search": {
+          "saved_pct": 89.99,
+          "saved_std": 0.0,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 10.01,
+          "runtime_ms": 5.09
+        },
+        "ARV_SR_Anytime": {
+          "saved_pct": 84.54,
+          "saved_std": 7.06,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 15.36,
+          "runtime_ms": 92.63
+        },
+        "ARV_SR_Exact": {
+          "saved_pct": 92.6,
+          "saved_std": 0.99,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 6.97,
+          "runtime_ms": 221.36
+        }
+      }
+    },
+    {
+      "name": "AReM_1",
+      "domain": "sensor_shift",
+      "N": 8159,
+      "m": 407,
+      "eps": 0.05,
+      "alpha": 0.05,
+      "pilot_diff_rate": 0.2759,
+      "target_diff_rate": 0.3116,
+      "ceiling_pct": 99.29,
+      "methods": {
+        "Uniform_PPR": {
+          "saved_pct": 13.3,
+          "saved_std": 0.0,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 86.7,
+          "runtime_ms": 309.8
+        },
+        "SpertusStark_GlobalSM": {
+          "saved_pct": 36.02,
+          "saved_std": 0.8,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 63.98,
+          "runtime_ms": 4674.14
+        },
+        "V21_StaticRanked": {
+          "saved_pct": 48.79,
+          "saved_std": 1.88,
+          "breach_rate": 0.0333,
+          "mean_excess": 1.2667,
+          "audit_pct": 5.0,
+          "runtime_ms": 1051.45
+        },
+        "LTT_Calibration": {
+          "saved_pct": 46.72,
+          "saved_std": 0.0,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 0.0,
+          "runtime_ms": 4.72
+        },
+        "SUPG_IS": {
+          "saved_pct": 47.56,
+          "saved_std": 1.63,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 10.0,
+          "runtime_ms": 3.66
+        },
+        "BARGAIN_Search": {
+          "saved_pct": 46.23,
+          "saved_std": 1.9,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 10.0,
+          "runtime_ms": 8.8
+        },
+        "ARV_SR_Anytime": {
+          "saved_pct": 46.39,
+          "saved_std": 0.58,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 2.78,
+          "runtime_ms": 122.57
+        },
+        "ARV_SR_Exact": {
+          "saved_pct": 47.39,
+          "saved_std": 2.45,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 6.06,
+          "runtime_ms": 513.12
+        }
+      }
+    },
+    {
+      "name": "DryBean",
+      "domain": "tabular",
+      "N": 4084,
+      "m": 204,
+      "eps": 0.05,
+      "alpha": 0.05,
+      "pilot_diff_rate": 0.0224,
+      "target_diff_rate": 0.0316,
+      "ceiling_pct": 98.59,
+      "methods": {
+        "Uniform_PPR": {
+          "saved_pct": 85.46,
+          "saved_std": 7.0,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 14.54,
+          "runtime_ms": 47.56
+        },
+        "SpertusStark_GlobalSM": {
+          "saved_pct": 76.22,
+          "saved_std": 0.0,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 23.78,
+          "runtime_ms": 407.49
+        },
+        "V21_StaticRanked": {
+          "saved_pct": 92.12,
+          "saved_std": 2.9,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 2.01,
+          "runtime_ms": 367.61
+        },
+        "LTT_Calibration": {
+          "saved_pct": 99.98,
+          "saved_std": 0.0,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 0.0,
+          "runtime_ms": 8.25
+        },
+        "SUPG_IS": {
+          "saved_pct": 90.01,
+          "saved_std": 0.0,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 9.99,
+          "runtime_ms": 3.38
+        },
+        "BARGAIN_Search": {
+          "saved_pct": 89.19,
+          "saved_std": 1.49,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 9.99,
+          "runtime_ms": 10.16
+        },
+        "ARV_SR_Anytime": {
+          "saved_pct": 88.67,
+          "saved_std": 2.38,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 11.33,
+          "runtime_ms": 301.18
+        },
+        "ARV_SR_Exact": {
+          "saved_pct": 90.44,
+          "saved_std": 2.13,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 7.2,
+          "runtime_ms": 305.93
+        }
+      }
+    },
+    {
+      "name": "Covertype",
+      "domain": "remote_sensing",
+      "N": 5000,
+      "m": 250,
+      "eps": 0.05,
+      "alpha": 0.05,
+      "pilot_diff_rate": 0.205,
+      "target_diff_rate": 0.2014,
+      "ceiling_pct": 98.84,
+      "methods": {
+        "Uniform_PPR": {
+          "saved_pct": 19.35,
+          "saved_std": 0.31,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 80.65,
+          "runtime_ms": 197.27
+        },
+        "SpertusStark_GlobalSM": {
+          "saved_pct": 28.21,
+          "saved_std": 1.15,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 71.79,
+          "runtime_ms": 1450.25
+        },
+        "V21_StaticRanked": {
+          "saved_pct": 42.95,
+          "saved_std": 4.25,
+          "breach_rate": 0.1,
+          "mean_excess": 1.8667,
+          "audit_pct": 15.0,
+          "runtime_ms": 391.61
+        },
+        "LTT_Calibration": {
+          "saved_pct": 42.68,
+          "saved_std": 0.0,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 0.0,
+          "runtime_ms": 3.63
+        },
+        "SUPG_IS": {
+          "saved_pct": 44.66,
+          "saved_std": 5.1,
+          "breach_rate": 0.0667,
+          "mean_excess": 2.5,
+          "audit_pct": 10.0,
+          "runtime_ms": 3.17
+        },
+        "BARGAIN_Search": {
+          "saved_pct": 40.85,
+          "saved_std": 5.25,
+          "breach_rate": 0.0333,
+          "mean_excess": 1.2,
+          "audit_pct": 10.0,
+          "runtime_ms": 8.48
+        },
+        "ARV_SR_Anytime": {
+          "saved_pct": 35.45,
+          "saved_std": 3.48,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "audit_pct": 13.4,
+          "runtime_ms": 243.73
+        },
+        "ARV_SR_Exact": {
+          "saved_pct": 38.85,
+          "saved_std": 7.02,
+          "breach_rate": 0.0333,
+          "mean_excess": 0.2333,
+          "audit_pct": 12.08,
+          "runtime_ms": 442.19
+        }
+      }
+    }
+  ],
+  "elapsed_s": 450.31
+}

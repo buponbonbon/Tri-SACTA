@@ -1,0 +1,678 @@
+{
+  "meta": {
+    "proxy_model": "distilbert/distilbert-base-uncased-finetuned-sst-2-english",
+    "oracle_model": "siebert/sentiment-roberta-large-english",
+    "device": "cuda",
+    "gpu_name": "NVIDIA GeForce RTX 2050",
+    "datasets": [
+      "IMDB",
+      "Yelp",
+      "SST2"
+    ],
+    "batched_proxy_ms_per_item": {
+      "IMDB": 3.3221,
+      "Yelp": 2.2972,
+      "SST2": 0.5253
+    }
+  },
+  "scenarios": [
+    {
+      "scenario": "IMDB_InDomain",
+      "N": 2000,
+      "m": 40,
+      "pilot_diff_rate": 0.098,
+      "target_diff_rate": 0.093,
+      "proxy_acc": 0.889,
+      "oracle_acc": 0.949,
+      "proxy_ms_batched_mean": 3.322,
+      "proxy_ms_mean": 9.216,
+      "oracle_ms_mean": 34.652,
+      "speedup_ratio_batched": 10.43,
+      "speedup_ratio_bs1": 3.76,
+      "ceiling_pct": 93.02,
+      "methods": {
+        "Uniform_PPR": {
+          "saved_calls_pct": 11.63,
+          "saved_oracle_ms_pct": 11.65,
+          "end2end_wall_sav_pct": 1.9,
+          "end2end_wall_bs1_pct": -15.11,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "controller_ms": 111.4
+        },
+        "SpertusStark_GlobalSM": {
+          "saved_calls_pct": 25.89,
+          "saved_oracle_ms_pct": 25.85,
+          "end2end_wall_sav_pct": 15.94,
+          "end2end_wall_bs1_pct": -1.07,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "controller_ms": 222.02
+        },
+        "V21_StaticRanked": {
+          "saved_calls_pct": 51.3,
+          "saved_oracle_ms_pct": 51.29,
+          "end2end_wall_sav_pct": 41.59,
+          "end2end_wall_bs1_pct": 24.58,
+          "breach_rate": 0.025,
+          "mean_excess": 0.25,
+          "controller_ms": 78.62
+        },
+        "LTT_Calibration": {
+          "saved_calls_pct": 60.85,
+          "saved_oracle_ms_pct": 60.82,
+          "end2end_wall_sav_pct": 51.23,
+          "end2end_wall_bs1_pct": 34.22,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "controller_ms": 3.94
+        },
+        "SUPG_IS": {
+          "saved_calls_pct": 55.52,
+          "saved_oracle_ms_pct": 55.5,
+          "end2end_wall_sav_pct": 45.91,
+          "end2end_wall_bs1_pct": 28.9,
+          "breach_rate": 0.0625,
+          "mean_excess": 1.1625,
+          "controller_ms": 2.43
+        },
+        "BARGAIN_Search": {
+          "saved_calls_pct": 44.48,
+          "saved_oracle_ms_pct": 44.44,
+          "end2end_wall_sav_pct": 34.84,
+          "end2end_wall_bs1_pct": 17.83,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "controller_ms": 8.05
+        },
+        "ARV_SR_Anytime": {
+          "saved_calls_pct": 39.51,
+          "saved_oracle_ms_pct": 39.47,
+          "end2end_wall_sav_pct": 29.7,
+          "end2end_wall_bs1_pct": 12.69,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "controller_ms": 127.07
+        },
+        "ARV_SR_Exact": {
+          "saved_calls_pct": 45.85,
+          "saved_oracle_ms_pct": 45.82,
+          "end2end_wall_sav_pct": 36.0,
+          "end2end_wall_bs1_pct": 18.99,
+          "breach_rate": 0.0875,
+          "mean_excess": 1.4625,
+          "controller_ms": 161.03
+        }
+      }
+    },
+    {
+      "scenario": "Yelp_InDomain",
+      "N": 2000,
+      "m": 40,
+      "pilot_diff_rate": 0.106,
+      "target_diff_rate": 0.091,
+      "proxy_acc": 0.9075,
+      "oracle_acc": 0.9635,
+      "proxy_ms_batched_mean": 2.297,
+      "proxy_ms_mean": 9.082,
+      "oracle_ms_mean": 34.127,
+      "speedup_ratio_batched": 14.86,
+      "speedup_ratio_bs1": 3.76,
+      "ceiling_pct": 93.02,
+      "methods": {
+        "Uniform_PPR": {
+          "saved_calls_pct": 11.85,
+          "saved_oracle_ms_pct": 11.85,
+          "end2end_wall_sav_pct": 4.95,
+          "end2end_wall_bs1_pct": -14.93,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "controller_ms": 110.74
+        },
+        "SpertusStark_GlobalSM": {
+          "saved_calls_pct": 24.51,
+          "saved_oracle_ms_pct": 24.38,
+          "end2end_wall_sav_pct": 17.31,
+          "end2end_wall_bs1_pct": -2.57,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "controller_ms": 230.88
+        },
+        "V21_StaticRanked": {
+          "saved_calls_pct": 50.37,
+          "saved_oracle_ms_pct": 50.13,
+          "end2end_wall_sav_pct": 43.29,
+          "end2end_wall_bs1_pct": 23.4,
+          "breach_rate": 0.0375,
+          "mean_excess": 0.2375,
+          "controller_ms": 79.44
+        },
+        "LTT_Calibration": {
+          "saved_calls_pct": 59.0,
+          "saved_oracle_ms_pct": 58.71,
+          "end2end_wall_sav_pct": 51.97,
+          "end2end_wall_bs1_pct": 32.09,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "controller_ms": 3.71
+        },
+        "SUPG_IS": {
+          "saved_calls_pct": 54.33,
+          "saved_oracle_ms_pct": 54.09,
+          "end2end_wall_sav_pct": 47.36,
+          "end2end_wall_bs1_pct": 27.48,
+          "breach_rate": 0.0875,
+          "mean_excess": 1.6875,
+          "controller_ms": 2.41
+        },
+        "BARGAIN_Search": {
+          "saved_calls_pct": 43.01,
+          "saved_oracle_ms_pct": 42.79,
+          "end2end_wall_sav_pct": 36.04,
+          "end2end_wall_bs1_pct": 16.16,
+          "breach_rate": 0.0125,
+          "mean_excess": 0.2625,
+          "controller_ms": 7.95
+        },
+        "ARV_SR_Anytime": {
+          "saved_calls_pct": 34.8,
+          "saved_oracle_ms_pct": 34.62,
+          "end2end_wall_sav_pct": 27.67,
+          "end2end_wall_bs1_pct": 7.78,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "controller_ms": 153.99
+        },
+        "ARV_SR_Exact": {
+          "saved_calls_pct": 42.37,
+          "saved_oracle_ms_pct": 42.17,
+          "end2end_wall_sav_pct": 35.2,
+          "end2end_wall_bs1_pct": 15.32,
+          "breach_rate": 0.05,
+          "mean_excess": 0.3625,
+          "controller_ms": 160.21
+        }
+      }
+    },
+    {
+      "scenario": "SST2_InDomain",
+      "N": 1000,
+      "m": 20,
+      "pilot_diff_rate": 0.086,
+      "target_diff_rate": 0.091,
+      "proxy_acc": 0.947,
+      "oracle_acc": 0.922,
+      "proxy_ms_batched_mean": 0.525,
+      "proxy_ms_mean": 8.891,
+      "oracle_ms_mean": 32.433,
+      "speedup_ratio_batched": 61.74,
+      "speedup_ratio_bs1": 3.65,
+      "ceiling_pct": 86.84,
+      "methods": {
+        "Uniform_PPR": {
+          "saved_calls_pct": 9.52,
+          "saved_oracle_ms_pct": 9.52,
+          "end2end_wall_sav_pct": 7.64,
+          "end2end_wall_bs1_pct": -18.16,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "controller_ms": 86.26
+        },
+        "SpertusStark_GlobalSM": {
+          "saved_calls_pct": 9.21,
+          "saved_oracle_ms_pct": 9.21,
+          "end2end_wall_sav_pct": 6.89,
+          "end2end_wall_bs1_pct": -18.9,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "controller_ms": 227.35
+        },
+        "V21_StaticRanked": {
+          "saved_calls_pct": 21.7,
+          "saved_oracle_ms_pct": 21.83,
+          "end2end_wall_sav_pct": 20.1,
+          "end2end_wall_bs1_pct": -5.69,
+          "breach_rate": 0.0625,
+          "mean_excess": 0.2125,
+          "controller_ms": 35.35
+        },
+        "LTT_Calibration": {
+          "saved_calls_pct": 64.8,
+          "saved_oracle_ms_pct": 64.78,
+          "end2end_wall_sav_pct": 63.14,
+          "end2end_wall_bs1_pct": 37.35,
+          "breach_rate": 1.0,
+          "mean_excess": 3.0,
+          "controller_ms": 4.01
+        },
+        "SUPG_IS": {
+          "saved_calls_pct": 24.41,
+          "saved_oracle_ms_pct": 24.55,
+          "end2end_wall_sav_pct": 22.93,
+          "end2end_wall_bs1_pct": -2.87,
+          "breach_rate": 0.0875,
+          "mean_excess": 1.0,
+          "controller_ms": 2.14
+        },
+        "BARGAIN_Search": {
+          "saved_calls_pct": 3.59,
+          "saved_oracle_ms_pct": 3.63,
+          "end2end_wall_sav_pct": 1.98,
+          "end2end_wall_bs1_pct": -23.81,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "controller_ms": 7.27
+        },
+        "ARV_SR_Anytime": {
+          "saved_calls_pct": 10.92,
+          "saved_oracle_ms_pct": 10.97,
+          "end2end_wall_sav_pct": 8.04,
+          "end2end_wall_bs1_pct": -17.76,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "controller_ms": 424.73
+        },
+        "ARV_SR_Exact": {
+          "saved_calls_pct": 17.66,
+          "saved_oracle_ms_pct": 17.74,
+          "end2end_wall_sav_pct": 15.7,
+          "end2end_wall_bs1_pct": -10.1,
+          "breach_rate": 0.025,
+          "mean_excess": 0.1,
+          "controller_ms": 135.89
+        }
+      }
+    },
+    {
+      "scenario": "CrossDomain_SST2_to_IMDB",
+      "N": 2000,
+      "m": 40,
+      "pilot_diff_rate": 0.086,
+      "target_diff_rate": 0.093,
+      "proxy_acc": 0.889,
+      "oracle_acc": 0.949,
+      "proxy_ms_batched_mean": 3.322,
+      "proxy_ms_mean": 9.216,
+      "oracle_ms_mean": 34.652,
+      "speedup_ratio_batched": 10.43,
+      "speedup_ratio_bs1": 3.76,
+      "ceiling_pct": 93.02,
+      "methods": {
+        "Uniform_PPR": {
+          "saved_calls_pct": 11.63,
+          "saved_oracle_ms_pct": 11.65,
+          "end2end_wall_sav_pct": 1.9,
+          "end2end_wall_bs1_pct": -15.11,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "controller_ms": 112.97
+        },
+        "SpertusStark_GlobalSM": {
+          "saved_calls_pct": 26.8,
+          "saved_oracle_ms_pct": 26.78,
+          "end2end_wall_sav_pct": 16.86,
+          "end2end_wall_bs1_pct": -0.15,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "controller_ms": 233.06
+        },
+        "V21_StaticRanked": {
+          "saved_calls_pct": 51.3,
+          "saved_oracle_ms_pct": 51.29,
+          "end2end_wall_sav_pct": 41.58,
+          "end2end_wall_bs1_pct": 24.57,
+          "breach_rate": 0.025,
+          "mean_excess": 0.25,
+          "controller_ms": 81.51
+        },
+        "LTT_Calibration": {
+          "saved_calls_pct": 36.0,
+          "saved_oracle_ms_pct": 35.91,
+          "end2end_wall_sav_pct": 26.32,
+          "end2end_wall_bs1_pct": 9.31,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "controller_ms": 4.18
+        },
+        "SUPG_IS": {
+          "saved_calls_pct": 55.52,
+          "saved_oracle_ms_pct": 55.5,
+          "end2end_wall_sav_pct": 45.91,
+          "end2end_wall_bs1_pct": 28.9,
+          "breach_rate": 0.0625,
+          "mean_excess": 1.1625,
+          "controller_ms": 2.45
+        },
+        "BARGAIN_Search": {
+          "saved_calls_pct": 44.48,
+          "saved_oracle_ms_pct": 44.44,
+          "end2end_wall_sav_pct": 34.84,
+          "end2end_wall_bs1_pct": 17.83,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "controller_ms": 8.26
+        },
+        "ARV_SR_Anytime": {
+          "saved_calls_pct": 32.89,
+          "saved_oracle_ms_pct": 32.81,
+          "end2end_wall_sav_pct": 23.17,
+          "end2end_wall_bs1_pct": 6.16,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "controller_ms": 35.13
+        },
+        "ARV_SR_Exact": {
+          "saved_calls_pct": 41.43,
+          "saved_oracle_ms_pct": 41.42,
+          "end2end_wall_sav_pct": 31.56,
+          "end2end_wall_bs1_pct": 14.55,
+          "breach_rate": 0.05,
+          "mean_excess": 0.1875,
+          "controller_ms": 185.84
+        }
+      }
+    },
+    {
+      "scenario": "CrossDomain_SST2_to_Yelp",
+      "N": 2000,
+      "m": 40,
+      "pilot_diff_rate": 0.086,
+      "target_diff_rate": 0.091,
+      "proxy_acc": 0.9075,
+      "oracle_acc": 0.9635,
+      "proxy_ms_batched_mean": 2.297,
+      "proxy_ms_mean": 9.082,
+      "oracle_ms_mean": 34.127,
+      "speedup_ratio_batched": 14.86,
+      "speedup_ratio_bs1": 3.76,
+      "ceiling_pct": 93.02,
+      "methods": {
+        "Uniform_PPR": {
+          "saved_calls_pct": 11.85,
+          "saved_oracle_ms_pct": 11.85,
+          "end2end_wall_sav_pct": 4.95,
+          "end2end_wall_bs1_pct": -14.93,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "controller_ms": 111.29
+        },
+        "SpertusStark_GlobalSM": {
+          "saved_calls_pct": 25.56,
+          "saved_oracle_ms_pct": 25.43,
+          "end2end_wall_sav_pct": 18.35,
+          "end2end_wall_bs1_pct": -1.53,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "controller_ms": 233.51
+        },
+        "V21_StaticRanked": {
+          "saved_calls_pct": 50.37,
+          "saved_oracle_ms_pct": 50.13,
+          "end2end_wall_sav_pct": 43.28,
+          "end2end_wall_bs1_pct": 23.4,
+          "breach_rate": 0.0375,
+          "mean_excess": 0.2375,
+          "controller_ms": 82.32
+        },
+        "LTT_Calibration": {
+          "saved_calls_pct": 41.25,
+          "saved_oracle_ms_pct": 41.05,
+          "end2end_wall_sav_pct": 34.31,
+          "end2end_wall_bs1_pct": 14.43,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "controller_ms": 4.24
+        },
+        "SUPG_IS": {
+          "saved_calls_pct": 54.33,
+          "saved_oracle_ms_pct": 54.09,
+          "end2end_wall_sav_pct": 47.36,
+          "end2end_wall_bs1_pct": 27.48,
+          "breach_rate": 0.0875,
+          "mean_excess": 1.6875,
+          "controller_ms": 2.53
+        },
+        "BARGAIN_Search": {
+          "saved_calls_pct": 43.01,
+          "saved_oracle_ms_pct": 42.79,
+          "end2end_wall_sav_pct": 36.04,
+          "end2end_wall_bs1_pct": 16.16,
+          "breach_rate": 0.0125,
+          "mean_excess": 0.2625,
+          "controller_ms": 8.39
+        },
+        "ARV_SR_Anytime": {
+          "saved_calls_pct": 36.58,
+          "saved_oracle_ms_pct": 36.38,
+          "end2end_wall_sav_pct": 29.58,
+          "end2end_wall_bs1_pct": 9.69,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "controller_ms": 46.42
+        },
+        "ARV_SR_Exact": {
+          "saved_calls_pct": 41.21,
+          "saved_oracle_ms_pct": 41.05,
+          "end2end_wall_sav_pct": 34.04,
+          "end2end_wall_bs1_pct": 14.16,
+          "breach_rate": 0.025,
+          "mean_excess": 0.1,
+          "controller_ms": 189.25
+        }
+      }
+    }
+  ],
+  "phase_transition": [
+    {
+      "dataset": "IMDB",
+      "N": 20,
+      "m": 0,
+      "ceiling_pct": 5.0,
+      "ARV_SR_Exact_calls": 5.0,
+      "ARV_SR_Exact_wall": -4.98,
+      "ARV_SR_Exact_breach": 0.0,
+      "ARV_SR_Anytime_calls": 0.0,
+      "ARV_SR_Anytime_wall": -10.98,
+      "Uniform_PPR_calls": 0.0,
+      "Uniform_PPR_wall": -10.9,
+      "SpertusStark_calls": 0.0,
+      "V21_Static_calls": 0.0
+    },
+    {
+      "dataset": "IMDB",
+      "N": 50,
+      "m": 1,
+      "ceiling_pct": 23.14,
+      "ARV_SR_Exact_calls": 16.98,
+      "ARV_SR_Exact_wall": 6.66,
+      "ARV_SR_Exact_breach": 0.0375,
+      "ARV_SR_Anytime_calls": 3.33,
+      "ARV_SR_Anytime_wall": -7.38,
+      "Uniform_PPR_calls": 2.08,
+      "Uniform_PPR_wall": -8.58,
+      "SpertusStark_calls": 2.17,
+      "V21_Static_calls": 4.0
+    },
+    {
+      "dataset": "IMDB",
+      "N": 100,
+      "m": 2,
+      "ceiling_pct": 37.47,
+      "ARV_SR_Exact_calls": 28.95,
+      "ARV_SR_Exact_wall": 18.84,
+      "ARV_SR_Exact_breach": 0.0375,
+      "ARV_SR_Anytime_calls": 16.0,
+      "ARV_SR_Anytime_wall": 6.06,
+      "Uniform_PPR_calls": 4.25,
+      "Uniform_PPR_wall": -6.45,
+      "SpertusStark_calls": 6.0,
+      "V21_Static_calls": 5.0
+    },
+    {
+      "dataset": "IMDB",
+      "N": 200,
+      "m": 4,
+      "ceiling_pct": 55.38,
+      "ARV_SR_Exact_calls": 29.31,
+      "ARV_SR_Exact_wall": 19.12,
+      "ARV_SR_Exact_breach": 0.0375,
+      "ARV_SR_Anytime_calls": 16.16,
+      "ARV_SR_Anytime_wall": 1.94,
+      "Uniform_PPR_calls": 5.66,
+      "Uniform_PPR_wall": -5.07,
+      "SpertusStark_calls": 5.39,
+      "V21_Static_calls": 19.43
+    },
+    {
+      "dataset": "IMDB",
+      "N": 500,
+      "m": 10,
+      "ceiling_pct": 76.4,
+      "ARV_SR_Exact_calls": 37.13,
+      "ARV_SR_Exact_wall": 26.64,
+      "ARV_SR_Exact_breach": 0.05,
+      "ARV_SR_Anytime_calls": 22.8,
+      "ARV_SR_Anytime_wall": 10.7,
+      "Uniform_PPR_calls": 6.78,
+      "Uniform_PPR_wall": -3.37,
+      "SpertusStark_calls": 10.43,
+      "V21_Static_calls": 34.75
+    },
+    {
+      "dataset": "IMDB",
+      "N": 1000,
+      "m": 20,
+      "ceiling_pct": 86.84,
+      "ARV_SR_Exact_calls": 41.69,
+      "ARV_SR_Exact_wall": 31.57,
+      "ARV_SR_Exact_breach": 0.0125,
+      "ARV_SR_Anytime_calls": 29.45,
+      "ARV_SR_Anytime_wall": 18.78,
+      "Uniform_PPR_calls": 8.39,
+      "Uniform_PPR_wall": -1.47,
+      "SpertusStark_calls": 18.31,
+      "V21_Static_calls": 45.98
+    },
+    {
+      "dataset": "IMDB",
+      "N": 2000,
+      "m": 40,
+      "ceiling_pct": 93.02,
+      "ARV_SR_Exact_calls": 45.85,
+      "ARV_SR_Exact_wall": 36.0,
+      "ARV_SR_Exact_breach": 0.0875,
+      "ARV_SR_Anytime_calls": 39.51,
+      "ARV_SR_Anytime_wall": 29.7,
+      "Uniform_PPR_calls": 11.63,
+      "Uniform_PPR_wall": 1.9,
+      "SpertusStark_calls": 25.89,
+      "V21_Static_calls": 51.3
+    },
+    {
+      "dataset": "Yelp",
+      "N": 20,
+      "m": 0,
+      "ceiling_pct": 5.0,
+      "ARV_SR_Exact_calls": 0.0,
+      "ARV_SR_Exact_wall": -6.8,
+      "ARV_SR_Exact_breach": 0.0,
+      "ARV_SR_Anytime_calls": 0.0,
+      "ARV_SR_Anytime_wall": -8.04,
+      "Uniform_PPR_calls": 0.0,
+      "Uniform_PPR_wall": -7.99,
+      "SpertusStark_calls": 0.0,
+      "V21_Static_calls": 0.0
+    },
+    {
+      "dataset": "Yelp",
+      "N": 50,
+      "m": 1,
+      "ceiling_pct": 23.14,
+      "ARV_SR_Exact_calls": 10.05,
+      "ARV_SR_Exact_wall": 2.64,
+      "ARV_SR_Exact_breach": 0.025,
+      "ARV_SR_Anytime_calls": 1.95,
+      "ARV_SR_Anytime_wall": -6.04,
+      "Uniform_PPR_calls": 2.0,
+      "Uniform_PPR_wall": -6.0,
+      "SpertusStark_calls": 2.0,
+      "V21_Static_calls": 4.0
+    },
+    {
+      "dataset": "Yelp",
+      "N": 100,
+      "m": 2,
+      "ceiling_pct": 37.47,
+      "ARV_SR_Exact_calls": 14.96,
+      "ARV_SR_Exact_wall": 7.69,
+      "ARV_SR_Exact_breach": 0.025,
+      "ARV_SR_Anytime_calls": 5.7,
+      "ARV_SR_Anytime_wall": -1.55,
+      "Uniform_PPR_calls": 3.0,
+      "Uniform_PPR_wall": -4.86,
+      "SpertusStark_calls": 2.23,
+      "V21_Static_calls": 5.0
+    },
+    {
+      "dataset": "Yelp",
+      "N": 200,
+      "m": 4,
+      "ceiling_pct": 55.38,
+      "ARV_SR_Exact_calls": 27.02,
+      "ARV_SR_Exact_wall": 19.8,
+      "ARV_SR_Exact_breach": 0.05,
+      "ARV_SR_Anytime_calls": 11.22,
+      "ARV_SR_Anytime_wall": -0.46,
+      "Uniform_PPR_calls": 4.61,
+      "Uniform_PPR_wall": -3.3,
+      "SpertusStark_calls": 4.21,
+      "V21_Static_calls": 20.0
+    },
+    {
+      "dataset": "Yelp",
+      "N": 500,
+      "m": 10,
+      "ceiling_pct": 76.4,
+      "ARV_SR_Exact_calls": 37.63,
+      "ARV_SR_Exact_wall": 30.24,
+      "ARV_SR_Exact_breach": 0.0875,
+      "ARV_SR_Anytime_calls": 24.97,
+      "ARV_SR_Anytime_wall": 17.17,
+      "Uniform_PPR_calls": 7.66,
+      "Uniform_PPR_wall": 0.48,
+      "SpertusStark_calls": 9.82,
+      "V21_Static_calls": 34.09
+    },
+    {
+      "dataset": "Yelp",
+      "N": 1000,
+      "m": 20,
+      "ceiling_pct": 86.84,
+      "ARV_SR_Exact_calls": 38.95,
+      "ARV_SR_Exact_wall": 31.66,
+      "ARV_SR_Exact_breach": 0.075,
+      "ARV_SR_Anytime_calls": 29.79,
+      "ARV_SR_Anytime_wall": 22.47,
+      "Uniform_PPR_calls": 9.87,
+      "Uniform_PPR_wall": 2.86,
+      "SpertusStark_calls": 16.23,
+      "V21_Static_calls": 43.04
+    },
+    {
+      "dataset": "Yelp",
+      "N": 2000,
+      "m": 40,
+      "ceiling_pct": 93.02,
+      "ARV_SR_Exact_calls": 42.37,
+      "ARV_SR_Exact_wall": 35.23,
+      "ARV_SR_Exact_breach": 0.05,
+      "ARV_SR_Anytime_calls": 34.8,
+      "ARV_SR_Anytime_wall": 27.7,
+      "Uniform_PPR_calls": 11.85,
+      "Uniform_PPR_wall": 4.97,
+      "SpertusStark_calls": 24.51,
+      "V21_Static_calls": 50.37
+    }
+  ],
+  "elapsed_s": 224.99
+}
