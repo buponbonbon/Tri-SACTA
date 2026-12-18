@@ -16,9 +16,11 @@ from __future__ import annotations
 import math
 import sys
 from dataclasses import dataclass
+from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
+from scipy.special import betaincinv
 from scipy.stats import beta as beta_dist, binom, hypergeom, norm
 
 HERE = Path(__file__).resolve().parent
@@ -215,17 +217,27 @@ def run_spertus_stark_global(
 # 3. V21 Static Pilot-Planned Ranked Audit (Exact Hypergeometric Quota)
 # ---------------------------------------------------------------------------
 
+@lru_cache(maxsize=65536)
 def _v21_quota(L: int, m: int, b: int, alpha: float) -> int:
     if L - b <= m:
         return b
-    best_q = -1
-    for q in range(0, min(b, L - m - 1) + 1):
-        # Pr(Hyp(L, m + 1 + q, b) <= q) <= alpha
-        if float(hypergeom.cdf(q, L, m + 1 + q, b)) <= alpha + 1e-12:
-            best_q = q
+    if b <= 0:
+        return -1
+    if float(hypergeom.cdf(0, L, m + 1, b)) > alpha + 1e-12:
+        return -1
+    lo, hi = 0, min(b, L - m - 1)
+    while lo < hi:
+        mid = (lo + hi + 1) // 2
+        if float(hypergeom.cdf(mid, L, m + 1 + mid, b)) <= alpha + 1e-12:
+            lo = mid
         else:
-            break
-    return best_q
+            hi = mid - 1
+    return lo
+
+
+@lru_cache(maxsize=65536)
+def _beta_ucb(alpha: float, k_in: int, n_in: int) -> float:
+    return 1.0 if k_in >= n_in else float(betaincinv(k_in + 1, n_in - k_in, 1.0 - alpha))
 
 
 def run_v21_static_ranked(
@@ -509,7 +521,7 @@ def run_bargain_cascade(
         k_in = int(np.sum(s_diffs[in_s]))
         # Exact Clopper-Pearson (Beta) one-sided (1-alpha) UCB on unqueried error rate
         # (matches Zeighami et al. 2025 BARGAIN threshold search without simultaneous multi-threshold correction)
-        ucb_p = 1.0 if k_in >= n_in else float(beta_dist.ppf(1.0 - alpha, k_in + 1, n_in - k_in))
+        ucb_p = _beta_ucb(alpha, k_in, n_in)
         ucb_errors = ucb_p * u_in
         if ucb_errors <= m:
             chosen_lam = float(lam)

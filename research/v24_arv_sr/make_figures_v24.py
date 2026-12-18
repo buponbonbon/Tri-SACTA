@@ -3,14 +3,14 @@ research/v24_arv_sr/make_figures_v24.py
 
 Generates publication-grade vector PDF (+ 300 dpi PNG previews) figures for the TMLR manuscript:
   MAIN BODY (4 crisp figures):
-    1. fig1_arv_sr_pipeline.pdf       — Multi-modal top-to-bottom ARV-SR architecture schematic
-    2. fig2_two_stage_mechanism.pdf   — Two-panel technical zoom-in (Two-Stage Exact & Anytime DP)
-    3. fig3_pareto_shift_frontier.pdf — Clean vs. Distribution-Shift 8-method Pareto frontier
-    4. fig4_gpu_nlp_and_vlm.pdf       — Compact 2-panel real RTX 2050 GPU NLP + Multimodal VLM results
+    1. figure1.pdf — Multi-modal top-to-bottom ARV-SR statistical verification architecture
+    2. figure2.pdf — Two-panel technical zoom-in (Two-Stage Exact & Anytime Min-Plus DP)
+    3. figure3.pdf — Clean vs. Distribution-Shift 8-method Pareto frontier
+    4. figure4.pdf — Compact 2-panel real RTX 2050 GPU NLP + Multimodal VLM results
   SUPPLEMENTARY / APPENDIX (3 detailed figures):
-    5. figS1_operating_regime_heatmap.pdf — Theorem 1 sharp operating-regime phase diagram
-    6. figS2_gpu_nlp_full_phase.pdf       — Full 3-panel GPU NLP phase sweep (IMDB, Yelp, SST-2)
-    7. figS3_ablation_excess_and_costs.pdf— Expected-excess scaling, cost-aware gain & sensitivity
+    5. figureS1.pdf — Theorem 1 sharp operating-regime phase diagram
+    6. figureS2.pdf — Full 3-panel GPU NLP phase sweep (IMDB, Yelp, SST-2)
+    7. figureS3.pdf — Expected-excess scaling, cost-aware gain & sensitivity
 
 Outputs are written ONLY to the external manuscript scratch directory (NEVER inside git!).
 """
@@ -71,7 +71,7 @@ PAL = {
 LABELS = {
     "ARV_SR_Exact": "ARV-SR-Exact (Thm 3, Ours)",
     "ARV_SR_Anytime": "ARV-SR-Anytime (Thm 2, Ours)",
-    "V21_StaticRanked": "Static Ranked Pilot (V21)",
+    "V21_StaticRanked": "ARV-SR-Static (Single-Stage)",
     "SpertusStark_GlobalSM": "Spertus-Stark Global SM",
     "Uniform_PPR": "Uniform WoR PPR",
     "LTT_Calibration": "LTT (Calibration Split)",
@@ -191,50 +191,66 @@ def make_fig1_pipeline() -> None:
     ax.add_patch(FancyBboxPatch((3.35, 4.78), 1.65, 0.38, boxstyle="round,pad=0.04,rounding_size=0.08", fc="white", ec="#222222", lw=1.1, zorder=4))
     ax.text(4.175, 4.97, "Score Stratification", ha="center", va="center", fontsize=8.5, fontweight="bold", color="#1A1A1A", zorder=5)
 
-    # 4. Centerpiece ARV-SR Verification Engine (matching Reference Image 1's framed central engine!)
-    ax.add_patch(FancyBboxPatch((2.05, 2.18), 6.50, 2.16, boxstyle="round,pad=0.04,rounding_size=0.14", fc="white", ec="#1A1A1A", lw=1.6, zorder=3))
-    # Top title tab inside center box (generous padding)
-    ax.add_patch(Rectangle((2.35, 3.93), 5.90, 0.33, fc="white", ec="#222222", lw=0.95, zorder=4))
-    ax.text(5.30, 4.095, "ARV-SR Verification Engine (Distribution-Free Finite-Batch)", ha="center", va="center", fontsize=8.7, fontweight="bold", color="#111111", zorder=5)
+    # 4. Centerpiece ARV-SR Statistical Verification Engine (Clean Block Architecture — ZERO MLP!)
+    ax.add_patch(FancyBboxPatch((1.35, 2.16), 7.90, 2.20, boxstyle="round,pad=0.04,rounding_size=0.14", fc="white", ec="#1A1A1A", lw=1.6, zorder=3))
+    # Top title tab inside center box
+    ax.add_patch(Rectangle((1.65, 3.96), 7.30, 0.32, fc="#F4F6F7", ec="#222222", lw=0.95, zorder=4))
+    ax.text(5.30, 4.12, "ARV-SR Statistical Verification Engine (Distribution-Free Finite-Batch)", ha="center", va="center", fontsize=8.8, fontweight="bold", color="#111111", zorder=5)
 
-    # Left vertical slate input bar (Strata G_1..G_K)
-    ax.add_patch(FancyBboxPatch((2.35, 2.74), 0.42, 1.08, boxstyle="round,pad=0.02,rounding_size=0.06", fc="#DCDDDE", ec="#222222", lw=1.1, zorder=4))
-    # Right vertical deep-teal output bar (Certified Release)
-    ax.add_patch(FancyBboxPatch((7.83, 2.74), 0.42, 1.08, boxstyle="round,pad=0.02,rounding_size=0.06", fc="#1F5B78", ec="#1A1A1A", lw=1.1, zorder=4))
-
-    # Draw structured strata-to-certifier node graph inside the centerpiece!
-    layer_xs = [2.56, 3.45, 4.45, 5.45, 6.45, 7.25, 8.04]
-    layer_ys = [
-        [3.60, 3.28, 2.96],
-        [3.68, 3.42, 3.16, 2.90],
-        [3.68, 3.42, 3.16, 2.90],
-        [3.68, 3.42, 3.16, 2.90],
-        [3.68, 3.42, 3.16, 2.90],
-        [3.54, 3.02],
-        [3.54, 3.02],
+    # Left column: Pilot-defined Score Strata G_1 .. G_K
+    ax.add_patch(FancyBboxPatch((1.55, 2.34), 1.38, 1.48, boxstyle="round,pad=0.02,rounding_size=0.07", fc="#ECEDEE", ec="#222222", lw=1.05, zorder=4))
+    ax.text(2.24, 3.68, "Score Strata", ha="center", va="center", fontsize=7.6, fontweight="bold", color="#1A1A1A", zorder=5)
+    strata_specs = [
+        (3.32, "$G_1$ (high conf.)", "#FFFFFF", "#1E8449", "#145A32"),
+        (2.94, "$G_2$ (mid conf.)", "#FFFFFF", "#1F5B78", "#1F3A52"),
+        (2.56, "$G_K$ (shifted)", "#FDEDEC", "#A93226", "#78281F"),
     ]
-    for li in range(len(layer_xs) - 1):
-        for y1 in layer_ys[li]:
-            for y2 in layer_ys[li + 1]:
-                ax.plot([layer_xs[li], layer_xs[li + 1]], [y1, y2], color="#333333", lw=0.65, alpha=0.65, zorder=4)
-    for li, (lx, ys) in enumerate(zip(layer_xs, layer_ys)):
-        for yi, ly in enumerate(ys):
-            if li == 0:
-                fc = "#FFFFFF" if yi < 2 else "#FADBD8"
-            elif li == len(layer_xs) - 1:
-                fc = "#FFFFFF"
-            elif li == len(layer_xs) - 2:
-                fc = "#D4EFDF" if yi == 0 else "#FADBD8"
-            else:
-                fc = "#F4F6F7" if yi < 3 else "#FCEAE8"
-            ax.add_patch(Circle((lx, ly), 0.085, fc=fc, ec="#1A1A1A", lw=1.0, zorder=5))
+    for sy, slbl, sfc, sec, stc in strata_specs:
+        ax.add_patch(Rectangle((1.66, sy - 0.13), 1.16, 0.26, fc=sfc, ec=sec, lw=0.9, zorder=5))
+        ax.text(2.24, sy, slbl, ha="center", va="center", fontsize=6.8, fontweight="bold", color=stc, zorder=6)
 
-    ax.text(2.56, 2.66, "$G_1..G_K$", ha="center", va="top", fontsize=7.0, color="#333333", zorder=5)
-    ax.text(8.04, 2.66, "$S^*, S^c$", ha="center", va="top", fontsize=7.0, color="#1F5B78", fontweight="bold", zorder=5)
+    # Center-Top Track: ARV-SR-Exact (Theorem 3 — Conditional Two-Stage Hypergeometric Audit)
+    ax.add_patch(FancyBboxPatch((3.22, 3.16), 4.18, 0.66, boxstyle="round,pad=0.02,rounding_size=0.07", fc="#EBF5FB", ec="#0072B2", lw=1.1, zorder=4))
+    ax.text(5.31, 3.70, "Track A: ARV-SR-Exact (Theorem 3 — Fixed-Batch Exact)", ha="center", va="center", fontsize=7.2, fontweight="bold", color="#005587", zorder=5)
+    ex_boxes = [
+        (3.32, 1.16, "Stage 1 Scout\n$Q_1$ ($\\mathcal{F}_1$)"),
+        (4.70, 1.16, "Subset Select\n$A \\mid \\mathcal{F}_1$"),
+        (6.08, 1.22, "Stage 2 WoR\nHyp. Audit $Q_2$"),
+    ]
+    for bx, bw, btxt in ex_boxes:
+        ax.add_patch(Rectangle((bx, 3.22), bw, 0.38, fc="white", ec="#0072B2", lw=0.85, zorder=5))
+        ax.text(bx + bw / 2, 3.41, btxt, ha="center", va="center", fontsize=6.4, color="#111111", linespacing=1.15, zorder=6)
+    ax.annotate("", xy=(4.70, 3.41), xytext=(4.48, 3.41), arrowprops=dict(arrowstyle="-|>,head_length=0.32,head_width=0.16", lw=0.95, color="#0072B2"), zorder=6)
+    ax.annotate("", xy=(6.08, 3.41), xytext=(5.86, 3.41), arrowprops=dict(arrowstyle="-|>,head_length=0.32,head_width=0.16", lw=0.95, color="#0072B2"), zorder=6)
 
-    # Bottom caption pill inside center box (generous padding, zero overlap!)
-    ax.add_patch(Rectangle((2.50, 2.26), 5.60, 0.28, fc="white", ec="#222222", lw=0.90, zorder=4))
-    ax.text(5.30, 2.40, "ARV-SR-Exact (Theorem 3)   &   ARV-SR-Anytime (Theorem 2)", ha="center", va="center", fontsize=8.0, fontweight="bold", color="#1F5B78", zorder=5)
+    # Center-Bottom Track: ARV-SR-Anytime (Theorem 2 — Anytime WoR Supermartingale + Min-Plus DP)
+    ax.add_patch(FancyBboxPatch((3.22, 2.34), 4.18, 0.66, boxstyle="round,pad=0.02,rounding_size=0.07", fc="#EAFAF1", ec="#009E73", lw=1.1, zorder=4))
+    ax.text(5.31, 2.88, "Track B: ARV-SR-Anytime (Theorem 2 — Anytime Tail DP)", ha="center", va="center", fontsize=7.2, fontweight="bold", color="#006B4F", zorder=5)
+    an_boxes = [
+        (3.32, 1.80, "Per-Stratum WoR\nSupermartingales $\\phi_{g,t}$"),
+        (5.40, 1.90, "$O(|S|\\cdot m^2)$ Min-Plus DP\n$\\mathbb{E}[\\psi(R_\\tau)] \\leq \\beta$"),
+    ]
+    for bx, bw, btxt in an_boxes:
+        ax.add_patch(Rectangle((bx, 2.40), bw, 0.38, fc="white", ec="#009E73", lw=0.85, zorder=5))
+        ax.text(bx + bw / 2, 2.59, btxt, ha="center", va="center", fontsize=6.4, color="#111111", linespacing=1.15, zorder=6)
+    ax.annotate("", xy=(5.40, 2.59), xytext=(5.12, 2.59), arrowprops=dict(arrowstyle="-|>,head_length=0.32,head_width=0.16", lw=0.95, color="#009E73"), zorder=6)
+
+    # Right column: Certified Partition Output Bar
+    ax.add_patch(FancyBboxPatch((7.68, 2.34), 1.38, 1.48, boxstyle="round,pad=0.02,rounding_size=0.07", fc="#1F5B78", ec="#1A1A1A", lw=1.1, zorder=4))
+    ax.text(8.37, 3.63, "Certified\nPartition", ha="center", va="center", fontsize=7.6, fontweight="bold", color="white", linespacing=1.15, zorder=5)
+    out_pills = [
+        (3.22, "$Q$ (Audited)", "#EBF5FB", "#005587"),
+        (2.86, "$S^*$ (Released)", "#EAFAF1", "#145A32"),
+        (2.50, "$S^c$ (Escalated)", "#FDEDEC", "#78281F"),
+    ]
+    for oy, olbl, ofc, otc in out_pills:
+        ax.add_patch(Rectangle((7.78, oy - 0.12), 1.18, 0.24, fc=ofc, ec="#1A1A1A", lw=0.75, zorder=5))
+        ax.text(8.37, oy, olbl, ha="center", va="center", fontsize=6.6, fontweight="bold", color=otc, zorder=6)
+
+    # Clean connectors between Strata -> Tracks -> Certified Partition
+    for ty, col in [(3.48, "#0072B2"), (2.66, "#009E73")]:
+        ax.annotate("", xy=(3.22, ty), xytext=(2.94, ty), arrowprops=dict(arrowstyle="-|>,head_length=0.36,head_width=0.18", lw=1.2, color=col), zorder=6)
+        ax.annotate("", xy=(7.68, ty), xytext=(7.41, ty), arrowprops=dict(arrowstyle="-|>,head_length=0.36,head_width=0.18", lw=1.2, color=col), zorder=6)
 
     # 5. Three thick grey block arrows down + central pill ("3-Action Selective Output")
     action_xs = [1.85, 5.30, 8.75]
@@ -256,7 +272,7 @@ def make_fig1_pipeline() -> None:
         ax.text(x0 + 0.12, 0.64, body, ha="left", va="top", fontsize=7.3, color="#222222", linespacing=1.30, zorder=4)
         icon_fn(ax, x0 + bw - 0.34, 0.48, s=0.20, col=ec)
 
-    _save(fig, "fig1_arv_sr_pipeline")
+    _save(fig, "figure1")
 
 
 # ---------------------------------------------------------------------------
@@ -363,11 +379,11 @@ def make_fig2_mechanism_zoom() -> None:
     ax.text(10.35, 3.04, "Thm 2 Cert.", ha="center", va="center", fontsize=8.0, fontweight="bold", color="#006B4F")
     ax.text(10.42, 2.48, "$\\mathbb{E}[\\psi(R_\\tau)] \\leq \\beta$", ha="center", va="center", fontsize=8.5, color="#111111")
 
-    # Subtle grey callout leader lines (matching Reference Image 2's Net-Input / Activity / Output callouts!)
-    ax.plot([7.95, 8.20], [3.18, 3.63], color="#888888", lw=0.7, zorder=4)
-    ax.text(8.24, 3.66, "$O(K\\cdot m)$ Min-Plus DP", ha="left", va="center", fontsize=7.3, color="#333333")
-    ax.plot([8.72, 9.15], [2.98, 3.50], color="#888888", lw=0.7, zorder=4)
-    ax.text(9.55, 3.55, "Tail Cap $C$", ha="left", va="center", fontsize=7.1, color="#333333")
+    # Subtle grey callout leader lines (generous spacing, zero text collision!)
+    ax.plot([7.82, 7.55], [3.28, 3.63], color="#888888", lw=0.7, zorder=4)
+    ax.text(7.50, 3.66, "$O(|S|\\cdot m^2)$ Min-Plus DP", ha="center", va="center", fontsize=7.2, color="#333333")
+    ax.plot([8.72, 9.55], [2.98, 3.60], color="#888888", lw=0.7, zorder=4)
+    ax.text(9.62, 3.62, "Tail Cap $C$", ha="left", va="center", fontsize=7.2, color="#333333")
 
     # Subtle divider line between Thm 2 zoom-in and Thm 3 rank-crossing zoom-in
     ax.plot([5.88, 11.12], [1.94, 1.94], color="#CCCCCC", lw=0.9, ls=":", zorder=2)
@@ -403,7 +419,7 @@ def make_fig2_mechanism_zoom() -> None:
     ax.add_patch(FancyBboxPatch((5.92, 0.25), 3.35, 0.64, boxstyle="round,pad=0.04,rounding_size=0.06", fc="#F8F9FA", ec="#0072B2", lw=0.95, zorder=3))
     ax.text(7.595, 0.57, "$\\mathbb{P}_f(R_{\\mathrm{tot}} > m \\mid \\mathcal{F}_1) \\leq \\mathbb{P}(\\mathrm{Hyp}(L, m{+}1{+}q_2, b_2) \\leq q_2) \\leq \\alpha$", ha="center", va="center", fontsize=6.7, color="#111111", zorder=4)
 
-    _save(fig, "fig2_two_stage_mechanism")
+    _save(fig, "figure2")
 
 
 # ---------------------------------------------------------------------------
@@ -425,7 +441,7 @@ def make_fig3_pareto_shift(g4: dict) -> None:
     short_lbl = {
         "ARV_SR_Exact": "ARV-SR-Exact",
         "ARV_SR_Anytime": "ARV-SR-Anytime",
-        "V21_StaticRanked": "V21 Static",
+        "V21_StaticRanked": "ARV-SR-Static",
         "SpertusStark_GlobalSM": "Spertus-Stark",
         "Uniform_PPR": "PPR",
         "LTT_Calibration": "LTT",
@@ -433,28 +449,28 @@ def make_fig3_pareto_shift(g4: dict) -> None:
         "BARGAIN_Search": "BARGAIN",
     }
     pos_clean = {
-        "LTT_Calibration": (0.125, 51.5),
-        "V21_StaticRanked": (0.125, 46.5),
-        "ARV_SR_Exact": (0.125, 41.5),
-        "SUPG_IS": (0.125, 36.5),
-        "BARGAIN_Search": (0.125, 31.5),
-        "ARV_SR_Anytime": (0.125, 26.5),
-        "SpertusStark_GlobalSM": (0.125, 21.5),
-        "Uniform_PPR": (0.125, 16.5),
+        "LTT_Calibration": (0.125, 52.0),
+        "V21_StaticRanked": (0.125, 47.0),
+        "ARV_SR_Exact": (0.125, 42.0),
+        "SUPG_IS": (0.125, 37.0),
+        "BARGAIN_Search": (0.125, 32.0),
+        "ARV_SR_Anytime": (0.125, 27.0),
+        "SpertusStark_GlobalSM": (0.125, 22.0),
+        "Uniform_PPR": (0.125, 17.0),
     }
     pos_shift = {
         "LTT_Calibration": (0.60, 52.5),
-        "ARV_SR_Exact": (0.20, 29.0),
-        "V21_StaticRanked": (0.20, 23.0),
-        "SpertusStark_GlobalSM": (0.20, 18.0),
-        "ARV_SR_Anytime": (0.20, 13.0),
-        "Uniform_PPR": (0.20, 8.2),
+        "ARV_SR_Exact": (0.20, 29.5),
+        "ARV_SR_Anytime": (0.20, 22.5),
+        "V21_StaticRanked": (0.20, 16.5),
+        "SpertusStark_GlobalSM": (0.20, 11.5),
+        "Uniform_PPR": (0.20, 7.0),
         "SUPG_IS": (0.50, 9.5),
-        "BARGAIN_Search": (0.20, 3.2),
+        "BARGAIN_Search": (0.20, 2.8),
     }
     configs = [
-        (axes[0], g4["clean_macro"], "Clean Regime (16 Real Corpora, 800 Trials/Method)", 0.30, pos_clean, (0.056, 6.0)),
-        (axes[1], g4["shift_macro"], "Distribution-Shift Regime (10 Shifted Batches, 500 Trials/Method)", 0.90, pos_shift, (0.068, 43.0)),
+        (axes[0], g4["clean_macro"], "Clean Regime (16 Real Corpora)", 0.30, pos_clean, (0.056, 6.0)),
+        (axes[1], g4["shift_macro"], "Distribution-Shift Regime (10 Shifted Batches)", 0.90, pos_shift, (0.068, 43.0)),
     ]
     for ax, macro, title, xmax, pos_map, wall_xy in configs:
         ax.axvspan(0.0, 0.05, color="#D4EFDF", alpha=0.52, zorder=0, label="Valid Risk Zone (Breach $\\leq 0.05$)")
@@ -481,7 +497,7 @@ def make_fig3_pareto_shift(g4: dict) -> None:
     handles, labels = axes[0].get_legend_handles_labels()
     fig.legend(handles[1:], labels[1:], loc="lower center", ncol=4, bbox_to_anchor=(0.5, -0.10), frameon=True, fontsize=7.6)
     fig.tight_layout()
-    _save(fig, "fig3_pareto_shift_frontier")
+    _save(fig, "figure3")
 
 
 # ---------------------------------------------------------------------------
@@ -498,7 +514,7 @@ def make_fig4_gpu_nlp_and_vlm(g3: dict, g3b: dict) -> None:
     ax.plot(Ns, [r["ceiling_pct"] for r in rows], "--", color=PAL["Ceiling"], lw=1.6, marker="s", ms=3.5, label="Thm 1 Sharp Ceiling")
     ax.plot(Ns, [r["ARV_SR_Exact_calls"] for r in rows], "-", color=PAL["ARV_SR_Exact"], lw=2.0, marker="o", ms=4.5, label="ARV-SR-Exact (Oracle Calls)")
     ax.plot(Ns, [r["ARV_SR_Exact_wall"] for r in rows], "-", color=PAL["ARV_SR_Anytime"], lw=1.8, marker="^", ms=4.5, label="ARV-SR-Exact (Real GPU Wall-Time)")
-    ax.plot(Ns, [r["V21_Static_calls"] for r in rows], ":", color=PAL["V21_StaticRanked"], lw=1.6, marker="d", ms=3.5, label="Static Ranked (V21)")
+    ax.plot(Ns, [r["V21_Static_calls"] for r in rows], ":", color=PAL["V21_StaticRanked"], lw=1.6, marker="d", ms=3.5, label="ARV-SR-Static")
     ax.plot(Ns, [r["Uniform_PPR_calls"] for r in rows], "-.", color=PAL["Uniform_PPR"], lw=1.4, marker="v", ms=3.5, label="Uniform PPR")
     ax.axvspan(15, 38, color="#FADBD8", alpha=0.40)
     ax.text(24.5, 43, "$m = 0$\nCollapse", fontsize=7.4, ha="center", color="#922B21", fontweight="bold")
@@ -521,7 +537,7 @@ def make_fig4_gpu_nlp_and_vlm(g3: dict, g3b: dict) -> None:
     bars_spec = [
         ("ARV_SR_Exact", -2 * w, "ARV-SR-Exact (Valid)"),
         ("ARV_SR_Anytime", -1 * w, "ARV-SR-Anytime (0% Br.)"),
-        ("V21_StaticRanked", 0.0, "Static Ranked (V21)"),
+        ("V21_StaticRanked", 0.0, "ARV-SR-Static (Valid)"),
         ("SpertusStark_GlobalSM", 1 * w, "Spertus-Stark SM"),
         ("Uniform_PPR", 2 * w, "Uniform PPR"),
         ("LTT_Calibration", 3 * w, "LTT (100% Br. Art/Sketch)"),
@@ -543,7 +559,7 @@ def make_fig4_gpu_nlp_and_vlm(g3: dict, g3b: dict) -> None:
     ax2.legend(loc="upper center", ncol=3, bbox_to_anchor=(0.5, -0.19), frameon=True, fontsize=7.0)
 
     fig.tight_layout(w_pad=2.2)
-    _save(fig, "fig4_gpu_nlp_and_vlm")
+    _save(fig, "figure4")
 
 
 # ---------------------------------------------------------------------------
@@ -587,7 +603,7 @@ def make_figS1_heatmap(g4: dict) -> None:
     ax.set_title("Theorem 1 Distribution-Free Operating Regimes ($\\alpha = 0.05$)")
     ax.legend(loc="lower left", frameon=True, framealpha=0.92, fontsize=7.6)
     fig.tight_layout()
-    _save(fig, "figS1_operating_regime_heatmap")
+    _save(fig, "figureS1")
 
 
 def make_figS2_gpu_nlp_full(g3: dict) -> None:
@@ -600,7 +616,7 @@ def make_figS2_gpu_nlp_full(g3: dict) -> None:
         ax.plot(Ns, [r["ceiling_pct"] for r in rows], "--", color=PAL["Ceiling"], lw=1.6, marker="s", ms=3.5, label="Thm 1 Sharp Ceiling")
         ax.plot(Ns, [r["ARV_SR_Exact_calls"] for r in rows], "-", color=PAL["ARV_SR_Exact"], lw=2.0, marker="o", ms=4.5, label="ARV-SR-Exact (Oracle Calls)")
         ax.plot(Ns, [r["ARV_SR_Exact_wall"] for r in rows], "-", color=PAL["ARV_SR_Anytime"], lw=1.8, marker="^", ms=4.5, label="ARV-SR-Exact (Real GPU Wall-Time)")
-        ax.plot(Ns, [r["V21_Static_calls"] for r in rows], ":", color=PAL["V21_StaticRanked"], lw=1.6, marker="d", ms=3.5, label="Static Ranked (V21)")
+        ax.plot(Ns, [r["V21_Static_calls"] for r in rows], ":", color=PAL["V21_StaticRanked"], lw=1.6, marker="d", ms=3.5, label="ARV-SR-Static")
         ax.plot(Ns, [r["Uniform_PPR_calls"] for r in rows], "-.", color=PAL["Uniform_PPR"], lw=1.4, marker="v", ms=3.5, label="Uniform PPR")
         ax.axvspan(15, 38, color="#FADBD8", alpha=0.40)
         ax.text(24.5, 43 if idx == 0 else 76, "$m = 0$\nCollapse", fontsize=7.4, ha="center", color="#922B21", fontweight="bold")
@@ -624,8 +640,8 @@ def make_figS2_gpu_nlp_full(g3: dict) -> None:
     ltt_wall = [scen_map[k]["methods"]["LTT_Calibration"]["end2end_wall_sav_pct"] for k in order]
     ltt_br = [scen_map[k]["methods"]["LTT_Calibration"]["breach_rate"] for k in order]
     ax3.bar(x - w, arv_wall, w, color=PAL["ARV_SR_Exact"], label="ARV-SR-Exact (Valid)")
-    ax3.bar(x, v21_wall, w, color=PAL["V21_StaticRanked"], label="Static Ranked (Valid)")
-    ax3.bar(x + w, ltt_wall, w, color=PAL["LTT_Calibration"], alpha=0.88, label="LTT (100% Breach on SST-2)")
+    ax3.bar(x, v21_wall, w, color=PAL["V21_StaticRanked"], label="ARV-SR-Static (Valid)")
+    ax3.bar(x + w, ltt_wall, w, color=PAL["LTT_Calibration"], alpha=0.88, label="LTT (Calibration Split)")
     for i, br in enumerate(ltt_br):
         if br > 0.05:
             ax3.text(x[i] + w, max(ltt_wall[i], 0) + 2.0, f"BR={br:.0%}", ha="center", va="bottom", fontsize=7.2, fontweight="bold", color="#A93226")
@@ -637,7 +653,7 @@ def make_figS2_gpu_nlp_full(g3: dict) -> None:
     ax3.set_title("RTX 2050 NLP & Cross-Domain Shift")
     ax3.legend(loc="upper left", frameon=True, framealpha=0.94, fontsize=6.9)
     fig.tight_layout()
-    _save(fig, "figS2_gpu_nlp_full_phase")
+    _save(fig, "figureS2")
 
 
 def make_figS3_ablations(abl: dict) -> None:
@@ -661,7 +677,7 @@ def make_figS3_ablations(abl: dict) -> None:
     w = 0.28
     ax.bar(x - w, [r["ARV_CostAware_cost_pct"] for r in rows_b], w, color=PAL["ARV_SR_Exact"], label="ARV-SR Cost-Aware")
     ax.bar(x, [r["ARV_CostBlind_cost_pct"] for r in rows_b], w, color=PAL["ARV_SR_Anytime"], alpha=0.85, label="ARV-SR Cost-Blind")
-    ax.bar(x + w, [r["V21_cost_pct"] for r in rows_b], w, color=PAL["V21_StaticRanked"], label="V21 Static")
+    ax.bar(x + w, [r["V21_cost_pct"] for r in rows_b], w, color=PAL["V21_StaticRanked"], label="ARV-SR-Static")
     ax.set_xticks(x)
     ax.set_xticklabels([r["dataset"].replace("_1", "") for r in rows_b], rotation=22, ha="right", fontsize=7.6)
     ax.set_ylabel("Verified Oracle Cost Savings (%)")
@@ -686,7 +702,7 @@ def make_figS3_ablations(abl: dict) -> None:
     ax.set_title("(c) Sensitivity Across $(\\varepsilon, \\alpha)$")
     ax.legend(loc="upper left", frameon=True, fontsize=7.0)
     fig.tight_layout()
-    _save(fig, "figS3_ablation_excess_and_costs")
+    _save(fig, "figureS3")
 
 
 def main():

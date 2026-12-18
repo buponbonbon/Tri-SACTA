@@ -47,24 +47,24 @@
       "pass": true,
       "issues": [],
       "gpu_name": "NVIDIA GeForce RTX 2050",
-      "max_wall_sav_pct_N_ge_1000": 36.0,
+      "max_wall_sav_pct_N_ge_1000": 36.35,
       "n_scenarios": 5
     },
     "G3b_vlm_multimodal": {
       "pass": true,
       "issues": [],
       "gpu_name": "NVIDIA GeForce RTX 2050",
-      "arv_exact_macro_wall_pct": 66.17,
+      "arv_exact_macro_wall_pct": 65.85,
       "ppr_macro_wall_pct": 28.42,
-      "spertus_stark_macro_wall_pct": 37.61,
-      "arv_exact_macro_breach": 0.045
+      "spertus_stark_macro_wall_pct": 37.81,
+      "arv_exact_macro_breach": 0.029
     },
     "G4_sota_showdown": {
       "pass": true,
       "issues": [],
-      "clean_arv_exact_pct": 42.92,
-      "shift_arv_exact_pct": 21.14,
-      "shift_best_df_comp_pct": 14.56,
+      "clean_arv_exact_pct": 42.49,
+      "shift_arv_exact_pct": 21.61,
+      "shift_best_df_comp_pct": 14.25,
       "exp4a_macro_excess": 0.0,
       "exp4b_mean_cost_gain_pp": 0.72
     },

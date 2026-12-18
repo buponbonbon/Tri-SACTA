@@ -64,7 +64,8 @@ ALL_METHODS = [
 
 
 def _eval_full_sota_batch(args: tuple[dict, float, float, int, int]) -> dict:
-    batch, eps, alpha, n_trials, K = args
+    batch, eps, alpha, n_trials_seq, K = args
+    n_trials_fast = max(n_trials_seq, 500)
     N = len(batch["target_diffs"])
     m = int(math.floor(eps * N))
     ceil_pct = sharp_ceiling_pct(N, m, alpha)
@@ -78,24 +79,25 @@ def _eval_full_sota_batch(args: tuple[dict, float, float, int, int]) -> dict:
         min_stratum_size=max(25, N // 15),
     )
 
+    seq_methods = {"Uniform_PPR", "SpertusStark_GlobalSM", "ARV_SR_Anytime"}
     acc = {k: {"saved": [], "breach": [], "excess": [], "audit": [], "ms": []} for k in ALL_METHODS}
+    runners = {
+        "Uniform_PPR": lambda r: run_uniform_ppr(batch["target_diffs"], batch["pilot_diff_rate"], m, alpha, rng=r, batch_step=bstep),
+        "SpertusStark_GlobalSM": lambda r: run_spertus_stark_global(batch["target_diffs"], s_ids, p_rates, m, alpha, rng=r, batch_step=bstep),
+        "V21_StaticRanked": lambda r: run_v21_static_ranked(batch["pilot_scores"], batch["pilot_diffs"], batch["target_scores"], batch["target_diffs"], m, alpha, rng=r),
+        "LTT_Calibration": lambda r: run_ltt_calibration(batch["pilot_scores"], batch["pilot_diffs"], batch["target_scores"], batch["target_diffs"], m, alpha),
+        "SUPG_IS": lambda r: run_supg_cascade(batch["target_scores"], batch["target_diffs"], m, alpha, rng=r),
+        "BARGAIN_Search": lambda r: run_bargain_cascade(batch["target_scores"], batch["target_diffs"], m, alpha, rng=r),
+        "ARV_SR_Anytime": lambda r: run_arv_sr(batch["target_diffs"], s_ids, p_rates, m, alpha, mode="sim", rng=r, batch_step=bstep),
+        "ARV_SR_Exact": lambda r: run_arv_sr_exact(batch["target_scores"], batch["target_diffs"], batch["pilot_scores"], batch["pilot_diffs"], m, alpha, max_strata=10, rng=r),
+    }
 
-    for tr in range(n_trials):
-        rng_b = np.random.default_rng(40000 + tr * 43)
-        runners = [
-            ("Uniform_PPR", lambda r: run_uniform_ppr(batch["target_diffs"], batch["pilot_diff_rate"], m, alpha, rng=r, batch_step=bstep)),
-            ("SpertusStark_GlobalSM", lambda r: run_spertus_stark_global(batch["target_diffs"], s_ids, p_rates, m, alpha, rng=r, batch_step=bstep)),
-            ("V21_StaticRanked", lambda r: run_v21_static_ranked(batch["pilot_scores"], batch["pilot_diffs"], batch["target_scores"], batch["target_diffs"], m, alpha, rng=r)),
-            ("LTT_Calibration", lambda r: run_ltt_calibration(batch["pilot_scores"], batch["pilot_diffs"], batch["target_scores"], batch["target_diffs"], m, alpha)),
-            ("SUPG_IS", lambda r: run_supg_cascade(batch["target_scores"], batch["target_diffs"], m, alpha, rng=r)),
-            ("BARGAIN_Search", lambda r: run_bargain_cascade(batch["target_scores"], batch["target_diffs"], m, alpha, rng=r)),
-            ("ARV_SR_Anytime", lambda r: run_arv_sr(batch["target_diffs"], s_ids, p_rates, m, alpha, mode="sim", rng=r, batch_step=bstep)),
-            ("ARV_SR_Exact", lambda r: run_arv_sr_exact(batch["target_scores"], batch["target_diffs"], batch["pilot_scores"], batch["pilot_diffs"], m, alpha, max_strata=10, rng=r)),
-        ]
-        for key, fn in runners:
-            sub_r = np.random.default_rng(int(rng_b.integers(1e9)))
+    for key in ALL_METHODS:
+        nt = n_trials_seq if key in seq_methods else (1 if key == "LTT_Calibration" else n_trials_fast)
+        for tr in range(nt):
+            sub_r = np.random.default_rng(40000 + tr * 43 + (abs(hash(key)) % 997))
             t0 = time.perf_counter()
-            res = fn(sub_r)
+            res = runners[key](sub_r)
             ms = (time.perf_counter() - t0) * 1000.0
             acc[key]["saved"].append(res.saved_calls_pct)
             acc[key]["breach"].append(1.0 if res.breached else 0.0)
@@ -110,6 +112,8 @@ def _eval_full_sota_batch(args: tuple[dict, float, float, int, int]) -> dict:
         "m": m,
         "eps": eps,
         "alpha": alpha,
+        "n_trials_fast": n_trials_fast,
+        "n_trials_seq": n_trials_seq,
         "pilot_diff_rate": round(batch["pilot_diff_rate"], 4),
         "target_diff_rate": round(batch["target_diff_rate"], 4),
         "ceiling_pct": round(ceil_pct, 2),
@@ -123,6 +127,7 @@ def _eval_full_sota_batch(args: tuple[dict, float, float, int, int]) -> dict:
             "mean_excess": round(float(np.mean(acc[key]["excess"])), 4),
             "audit_pct": round(float(np.mean(acc[key]["audit"])), 2),
             "runtime_ms": round(float(np.mean(acc[key]["ms"])), 2),
+            "n_trials": len(acc[key]["breach"]),
         }
     return summary
 
@@ -237,14 +242,46 @@ def run_exp4c_sensitivity_sweep(batches: list[dict], n_trials: int = 30) -> list
     return results
 
 
+def run_exp4d_budget_sensitivity(batches: list[dict], eps: float = 0.02, alpha: float = 0.05, n_trials: int = 200) -> list[dict]:
+    """Exp 4D: Budget-fraction sensitivity (5%, 10%, 15%) for SUPG and BARGAIN across clean & shifted suites."""
+    shift_targets = [b for b in batches if b["name"] in ("DryBean", "Occupancy_1", "AReM_1", "Spambase", "PageBlocks")]
+    shift_batches = [_make_shift_batch(b, st) for b in shift_targets for st in ("mid_stratum_corrupt", "adversarial_top_poison")]
+    rows = []
+    for regime, blist in [("clean_16", batches), ("shift_10", shift_batches)]:
+        for frac in (0.05, 0.10, 0.15):
+            supg_sav, supg_br, bar_sav, bar_br = [], [], [], []
+            for b in blist:
+                N = len(b["target_diffs"]); m = int(math.floor(eps * N))
+                s_s, s_b, b_s, b_b = [], [], [], []
+                for tr in range(n_trials):
+                    r1 = run_supg_cascade(b["target_scores"], b["target_diffs"], m, alpha, rng=np.random.default_rng(11000 + tr), sample_frac=frac)
+                    r2 = run_bargain_cascade(b["target_scores"], b["target_diffs"], m, alpha, rng=np.random.default_rng(22000 + tr), sample_frac=frac)
+                    s_s.append(r1.saved_calls_pct); s_b.append(1.0 if r1.breached else 0.0)
+                    b_s.append(r2.saved_calls_pct); b_b.append(1.0 if r2.breached else 0.0)
+                supg_sav.append(float(np.mean(s_s))); supg_br.append(float(np.mean(s_b)))
+                bar_sav.append(float(np.mean(b_s))); bar_br.append(float(np.mean(b_b)))
+            rows.append({
+                "regime": regime,
+                "sample_frac": frac,
+                "SUPG_saved_pct": round(float(np.mean(supg_sav)), 2),
+                "SUPG_mean_breach": round(float(np.mean(supg_br)), 4),
+                "SUPG_max_breach": round(float(np.max(supg_br)), 4),
+                "BARGAIN_saved_pct": round(float(np.mean(bar_sav)), 2),
+                "BARGAIN_mean_breach": round(float(np.mean(bar_br)), 4),
+                "BARGAIN_max_breach": round(float(np.max(bar_br)), 4),
+            })
+    return rows
+
+
 def main():
     t0 = time.time()
     batches = build_all_benchmarks(DATA_CACHE)
     out_sota = HERE / "results_g4_sota_showdown.json"
+    out_abl = HERE / "results_g4_excess_and_ablation.json"
     if "--ablations-only" in sys.argv and out_sota.exists():
         print(f"Skipping main SOTA showdown (using existing {out_sota.name}); running ablations on {N_WORKERS} workers...", flush=True)
     else:
-        print(f"=== G4: FULL 8-METHOD SOTA SHOWDOWN ({len(batches)} clean + 10 shift batches, 50 trials, {N_WORKERS} workers) ===", flush=True)
+        print(f"=== G4: FULL 8-METHOD SOTA SHOWDOWN (500 fast / 50 seq trials, {N_WORKERS} workers) ===", flush=True)
         clean_tasks = [(b, 0.02, 0.05, 50, 6) for b in batches]
         with ProcessPoolExecutor(max_workers=N_WORKERS) as ex:
             clean_res = list(ex.map(_eval_full_sota_batch, clean_tasks))
@@ -255,7 +292,7 @@ def main():
         with ProcessPoolExecutor(max_workers=N_WORKERS) as ex:
             shift_res = list(ex.map(_eval_full_sota_batch, shift_tasks))
 
-        print("\n--- CLEAN MACRO SUMMARY (16 real corpora, 800 trials/method) ---", flush=True)
+        print("\n--- CLEAN MACRO SUMMARY (16 real corpora, 500 fast / 50 seq trials) ---", flush=True)
         clean_macro = {}
         for k in ALL_METHODS:
             msav = float(np.mean([r["methods"][k]["saved_pct"] for r in clean_res]))
@@ -265,7 +302,7 @@ def main():
             clean_macro[k] = {"mean_saved_pct": round(msav, 2), "mean_breach": round(mbr, 4), "max_breach": round(mxbr, 4), "mean_excess": round(mexc, 4)}
             print(f"  {k:22s} | saved={msav:6.2f}% | mean_br={mbr:.4f} | max_br={mxbr:.4f} | mean_exc={mexc:.4f}", flush=True)
 
-        print("\n--- SHIFT STRESS MACRO SUMMARY (10 shifted batches, 500 trials/method) ---", flush=True)
+        print("\n--- SHIFT STRESS MACRO SUMMARY (10 shifted batches, 500 fast / 50 seq trials) ---", flush=True)
         shift_macro = {}
         for k in ALL_METHODS:
             msav = float(np.mean([r["methods"][k]["saved_pct"] for r in shift_res]))
@@ -281,12 +318,24 @@ def main():
                 "shift": shift_res,
                 "clean_macro": clean_macro,
                 "shift_macro": shift_macro,
-                "n_trials": 50,
+                "n_trials_fast": 500,
+                "n_trials_seq": 50,
                 "elapsed_s": round(time.time() - t0, 2),
             }, indent=2),
             encoding="utf-8",
         )
         print(f"\nSaved {out_sota} ({time.time()-t0:.1f}s)", flush=True)
+
+    if "--sota-and-4d" in sys.argv and out_abl.exists():
+        print("\n=== EXP 4D: SUPG & BARGAIN SAMPLE-FRACTION SENSITIVITY (5% / 10% / 15%) ===", flush=True)
+        exp4d = run_exp4d_budget_sensitivity(batches, n_trials=200)
+        for row in exp4d:
+            print(f"  {row['regime']:8s} frac={row['sample_frac']:.2f} | SUPG={row['SUPG_saved_pct']:5.2f}% (br={row['SUPG_mean_breach']:.4f}, max={row['SUPG_max_breach']:.3f}) | BARGAIN={row['BARGAIN_saved_pct']:5.2f}% (br={row['BARGAIN_mean_breach']:.4f})", flush=True)
+        d_abl = json.loads(out_abl.read_text(encoding="utf-8"))
+        d_abl["exp4d_budget_sensitivity"] = exp4d
+        out_abl.write_text(json.dumps(d_abl, indent=2), encoding="utf-8")
+        print(f"Updated {out_abl} with exp4d_budget_sensitivity.", flush=True)
+        return
 
     # 3. Exp 4A (Expected Excess), 4B (Heterogeneous Cost), 4C (Sensitivity Sweep)
     t1 = time.time()

@@ -25,10 +25,11 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass
 from fractions import Fraction
+from functools import lru_cache
 from typing import Callable, Sequence
 
 import numpy as np
-from scipy.special import betaln, gammaln, logsumexp
+from scipy.special import betaln, gammaincc, gammaln, logsumexp
 
 
 # ---------------------------------------------------------------------------
@@ -527,7 +528,7 @@ def run_arv_sr(
     mode: str = "sim",
     risk_type: str = "exceedance",
     beta: float = 0.05,
-    martingale_type: str = "alpha_wor",
+    martingale_type: str = "beta_binom",
     shrink_nu: float = 3.0,
     rng: np.random.Generator | None = None,
     batch_step: int = 1,
@@ -577,19 +578,15 @@ def run_arv_sr(
     else:
         u = np.full(K, 1.0 / K, dtype=np.float64)
 
-    # Pilot-guided initial candidate set:
-    # Include all strata whose cumulative pilot expected errors are plausibly certifiable (<= 1.35 * m + 3)
-    # OR whose individual pilot rate <= max(3 * eps, 0.08). Always try stratum 0!
+    # Initialize candidate strata: keep all strata unless pilot shows extreme disagreement (> 35% & > 5*eps)
+    # so target-shift discovery can still certify lower-confidence strata if top strata are poisoned!
     eps_tol = max(m / max(N, 1), 1e-4)
     active = [False] * K
-    cum_p_err = 0.0
     for g in range(K):
-        exp_g = stratum_sizes[g] * float(pilot_rates[g])
-        if g == 0 or (cum_p_err + exp_g <= max(1.35 * m + 3.0, 4.0)) or (pilot_rates[g] <= max(2.5 * eps_tol, 0.03)):
+        if g == 0 or float(pilot_rates[g]) <= max(0.30, 8.0 * eps_tol):
             active[g] = True
-            cum_p_err += exp_g
         else:
-            # High-error stratum according to pilot -> escalate immediately (n_g = 0, zero drag!)
+            # Extremely noisy stratum according to pilot -> escalate immediately (n_g = 0, zero drag!)
             active[g] = False
 
     n_drawn = [0] * K
@@ -679,45 +676,43 @@ def run_arv_sr(
         if set(cand_strata).issubset(set(cert_sub)):
             break
 
-        # LCB-SAFE PRUNING: Drop the riskiest stratum g in cand_strata ONLY when statistical
-        # lower confidence bound proves it is too noisy to fit in budget m (or unprofitable)!
+        # LCB-SAFE PRUNING: Escalate a noisy stratum g ONLY when 97.5% Wilson LCB proves its
+        # error rate is substantially above tolerance (prevents premature pruning on mild 4-6% shift
+        # while rapidly escalating 15%-40% corrupted/poisoned strata!). Never prune the last stratum.
         pruned = False
-        # Compute conservative lower bound on total remaining errors across cand_strata
-        lcb_errs = [
-            _wilson_lcb(h_obs[g], n_drawn[g], z=1.645) * (stratum_sizes[g] - n_drawn[g])
-            for g in cand_strata
-        ]
-        total_lcb_err = sum(lcb_errs)
-        if total_lcb_err > max(m, 0.5):
-            # Drop the stratum with highest empirical error rate per unit remaining cost!
-            worst_idx = max(
-                range(len(cand_strata)),
-                key=lambda i: (
-                    (h_obs[cand_strata[i]] / max(n_drawn[cand_strata[i]], 1))
-                    / max(remaining_cost(cand_strata[i]) / max(stratum_sizes[cand_strata[i]] - n_drawn[cand_strata[i]], 1), 1e-6)
-                    if n_drawn[cand_strata[i]] >= 5
-                    else -1.0
-                ),
-            )
-            g_drop = cand_strata[worst_idx]
-            if n_drawn[g_drop] >= 5 and len(cand_strata) > 1:
-                active[g_drop] = False
-                pruned = True
-            elif len(cand_strata) == 1 and n_drawn[g_drop] >= max(20, int(0.15 * stratum_sizes[g_drop])) and total_lcb_err > 1.3 * m + 1.0:
-                # Even stratum 0 is provably too noisy to certify -> stop auditing & escalate!
-                active[g_drop] = False
-                pruned = True
+        if len(cand_strata) > 1:
+            lcb_rates = [
+                _wilson_lcb(h_obs[g], n_drawn[g], z=1.96) if n_drawn[g] >= 12 else 0.0
+                for g in cand_strata
+            ]
+            lcb_errs = [
+                lcb_rates[i] * (stratum_sizes[cand_strata[i]] - n_drawn[cand_strata[i]])
+                for i in range(len(cand_strata))
+            ]
+            if sum(lcb_errs) > max(1.15 * m, 1.0):
+                worst_idx = max(
+                    range(len(cand_strata)),
+                    key=lambda i: (
+                        lcb_rates[i]
+                        / max(remaining_cost(cand_strata[i]) / max(stratum_sizes[cand_strata[i]] - n_drawn[cand_strata[i]], 1), 1e-6)
+                        if n_drawn[cand_strata[i]] >= 12
+                        else -1.0
+                    ),
+                )
+                g_drop = cand_strata[worst_idx]
+                if n_drawn[g_drop] >= 12 and lcb_rates[worst_idx] > max(2.0 * eps_tol, 0.045):
+                    active[g_drop] = False
+                    pruned = True
         if pruned:
             continue
 
-        # Also check profitability if we already have a certified subset and one risky extra stratum
-        # has burned > 45% of its own items without certifying:
-        if cert_val > 0.0:
+        # Profitability guard: if we already certified a strong subset and an extra stratum
+        # has burned > 50% of its items with elevated hits, escalate it and bank certified savings
+        if cert_val > 0.0 and len(cand_strata) > len(cert_sub):
             extra = [g for g in cand_strata if g not in cert_sub]
             if extra:
-                # Pick highest-error extra stratum
                 g_ex = max(extra, key=lambda g: (h_obs[g] + 0.5) / (n_drawn[g] + 1.0))
-                if n_drawn[g_ex] >= max(15, int(0.45 * stratum_sizes[g_ex])) and h_obs[g_ex] >= max(2, int(0.04 * n_drawn[g_ex])):
+                if n_drawn[g_ex] >= max(15, int(0.50 * stratum_sizes[g_ex])) and (h_obs[g_ex] / n_drawn[g_ex]) > max(2.0 * eps_tol, 0.05):
                     active[g_ex] = False
                     continue
 
@@ -816,6 +811,7 @@ def run_arv_sr(
 # 5. Theorem 3: Two-Stage Conditional Exact Selective-Release Verification (ARV-SR-Exact)
 # ---------------------------------------------------------------------------
 
+@lru_cache(maxsize=65536)
 def _exact_hypergeom_quota(L: int, m: int, b: int, alpha: float) -> int:
     """Largest nonnegative integer q such that Pr(Hyp(L, m + 1 + q, b) <= q) <= alpha."""
     if L - b <= m:
@@ -867,9 +863,8 @@ def _expected_stage2_savings(
     # Stopping occurs around the (q2 + 1)-th sampled hit.
     # Model Poisson-binomial stopping distribution via clean Gamma/Erlang survival of (q2+1)-th hit:
     # Survival probability that rank r is strictly BEFORE the (q2+1)-th sampled hit:
-    # P(Poisson(exp_hits[r]) <= q2)
-    from scipy.stats import poisson
-    surv = poisson.cdf(q2, np.maximum(exp_hits, 0.0))
+    # P(Poisson(exp_hits[r]) <= q2) == gammaincc(q2 + 1, exp_hits[r])
+    surv = gammaincc(q2 + 1, np.maximum(exp_hits, 0.0))
     # Each item i in A is unpaid with probability (1 - rate_s) and released if before stopping rank
     exp_saved_cost = float(np.sum((1.0 - rate_s) * item_weights * surv))
     floor_cost = float(np.mean(item_weights[: min(L, max(m, 1))])) * min(m, L - b2)

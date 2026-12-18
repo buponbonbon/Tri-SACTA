@@ -86,10 +86,12 @@ def check_zero_leakage_and_git_boundary() -> dict:
     if "target_diffs" in sig or "target_labels" in sig:
         issues.append(f"build_pilot_strata signature contains target labels: {sig}")
 
-    # 2. Verify G3 separates predicted weights (w_hat from pilot) from eval_weights (t_w)
+    # 2. Verify G3 separates predicted weights (w_hat from pilot) from eval_weights (t_w) and enforces SST-2 val-only
     g3_src = (HERE / "g3_gpu_transformer_cascade.py").read_text(encoding="utf-8")
     if "eval_weights=t_w" not in g3_src or "weights=w_hat" not in g3_src:
         issues.append("g3_gpu_transformer_cascade.py does not strictly separate pilot-predicted weights from realized eval_weights")
+    if "_sst2_validation_only" not in g3_src:
+        issues.append("g3_gpu_transformer_cascade.py missing strict unseen SST-2 validation-only slice")
 
     # 3. Verify zero .tex or .pdf manuscript files inside research/v24_arv_sr
     bad_ext = [str(p.relative_to(HERE)) for p in HERE.rglob("*") if p.suffix.lower() in {".tex", ".pdf", ".aux", ".bbl", ".log"}]
@@ -172,13 +174,19 @@ def check_g3_results() -> dict:
     if max_wall_sav < 30.0:
         issues.append(f"G3 max end-to-end GPU wall-time savings at N>=1000 is {max_wall_sav:.2f}% < 30.0%")
 
-    # Check ARV-SR validity across all 5 GPU scenarios (80 trials/scenario)
-    mc_ub = _binom_mc_upper(80, 0.05, 0.999)
+    # Check strict unseen SST-2 validation split (N=600 from 872 validation-only items)
+    sst_scens = [s for s in scens if s["scenario"] == "SST2_InDomain"]
+    if sst_scens and sst_scens[0]["N"] != 600:
+        issues.append(f"G3 SST2_InDomain N={sst_scens[0]['N']} != 600 (expected strict unseen validation-only slice)")
+
+    # Check ARV-SR validity across all 5 GPU scenarios using exact per-method trial count
     for s in scens:
         for mname in ["ARV_SR_Anytime", "ARV_SR_Exact"]:
+            nt = int(s["methods"][mname].get("n_trials", 80))
+            mc_ub = _binom_mc_upper(nt, 0.05, 0.999)
             br = s["methods"][mname]["breach_rate"]
             if br > mc_ub:
-                issues.append(f"G3 {s['scenario']} {mname} breach={br:.4f} > {mc_ub:.4f}")
+                issues.append(f"G3 {s['scenario']} {mname} breach={br:.4f} > 99.9% MC envelope {mc_ub:.4f} (n={nt})")
 
     return {
         "pass": len(issues) == 0,
@@ -201,20 +209,25 @@ def check_g3b_vlm_results() -> dict:
     if len(scens) != 5:
         issues.append(f"Expected 5 VLM scenarios, got {len(scens)}")
 
-    mc_ub = _binom_mc_upper(80, 0.05, 0.999)
     for mname in ["ARV_SR_Anytime", "ARV_SR_Exact"]:
         mbr = float(np.mean([s["methods"][mname]["breach_rate"] for s in scens]))
-        mxbr = float(np.max([s["methods"][mname]["breach_rate"] for s in scens]))
         if mbr > 0.052:
             issues.append(f"G3b {mname} macro mean_breach={mbr:.4f} > 0.052")
-        if mxbr > mc_ub:
-            issues.append(f"G3b {mname} max_breach={mxbr:.4f} > 99.9% MC envelope {mc_ub:.4f}")
+        for s in scens:
+            nt = int(s["methods"][mname].get("n_trials", 80))
+            mc_ub = _binom_mc_upper(nt, 0.05, 0.999)
+            br = s["methods"][mname]["breach_rate"]
+            if br > mc_ub:
+                issues.append(f"G3b {s['scenario']} {mname} breach={br:.4f} > 99.9% MC envelope {mc_ub:.4f} (n={nt})")
 
     mean_wall = float(np.mean([s["methods"]["ARV_SR_Exact"]["end2end_wall_sav_pct"] for s in scens]))
+    any_wall = float(np.mean([s["methods"]["ARV_SR_Anytime"]["end2end_wall_sav_pct"] for s in scens]))
     ppr_wall = float(np.mean([s["methods"]["Uniform_PPR"]["end2end_wall_sav_pct"] for s in scens]))
     ss_wall = float(np.mean([s["methods"]["SpertusStark_GlobalSM"]["end2end_wall_sav_pct"] for s in scens]))
     if mean_wall < 55.0:
         issues.append(f"G3b ARV_SR_Exact mean wall savings={mean_wall:.2f}% < 55%")
+    if any_wall <= ss_wall:
+        issues.append(f"G3b ARV_SR_Anytime ({any_wall:.2f}%) did not beat SpertusStark ({ss_wall:.2f}%)")
 
     return {
         "pass": len(issues) == 0,
@@ -258,6 +271,16 @@ def check_g4_results() -> dict:
     best_df_sh = max(sota["shift_macro"][c]["mean_saved_pct"] for c in df_comps)
     if arv_sh <= best_df_sh:
         issues.append(f"G4 shift ARV_SR_Exact ({arv_sh}%) did not beat best distribution-free comparator ({best_df_sh}%)")
+
+    # Check ARV_SR_Anytime beats Spertus-Stark Global SM on BOTH clean and shift regimes
+    for tag in ("clean_macro", "shift_macro"):
+        an_sav = sota[tag]["ARV_SR_Anytime"]["mean_saved_pct"]
+        ss_sav = sota[tag]["SpertusStark_GlobalSM"]["mean_saved_pct"]
+        if an_sav <= ss_sav:
+            issues.append(f"G4 {tag} ARV_SR_Anytime ({an_sav}%) did not beat SpertusStark ({ss_sav}%)")
+
+    if "exp4d_budget_sensitivity" not in abl:
+        issues.append("Exp 4D budget sensitivity ablation missing from results_g4_excess_and_ablation.json")
 
     # Check Exp 4A Expected Excess macro <= 0.05
     exc_rows = abl["exp4a_expected_excess"]

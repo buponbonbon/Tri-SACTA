@@ -17,9 +17,10 @@ HERE = Path(__file__).resolve().parent
 TAB_DIR = Path(r"C:\Users\ASUS\.gemini\antigravity\brain\4ab14ebf-5f3d-4351-8940-1fe736ce0927\scratch\v24_tmlr_manuscript\tables")
 
 
-def _fmt_br(val: float, alpha: float = 0.05) -> str:
+def _fmt_br(val: float, limit: float = 0.065) -> str:
+    """Formats empirical breach rate; highlights in bold red when exceeding exact finite-trial upper bound."""
     s = f"{val:.3f}"
-    if val > alpha + 0.015:
+    if val > limit:
         return f"\\textbf{{\\color{{red!75!black}}{s}}}"
     return s
 
@@ -35,7 +36,7 @@ def export_all() -> None:
     order = [
         ("Uniform_PPR", "Uniform WoR PPR (Waudby-Smith \\& Ramdas)", "Finite-Batch"),
         ("SpertusStark_GlobalSM", "Spertus--Stark Global Product-SM", "Finite-Batch"),
-        ("V21_StaticRanked", "Static Pilot Ranked Audit (V21)", "Finite-Batch"),
+        ("V21_StaticRanked", "ARV-SR-Static (Pilot-Planned Ablation)", "Finite-Batch"),
         ("LTT_Calibration", "Learn Then Test (LTT, Angelopoulos et al.)", "i.i.d. Calib."),
         ("SUPG_IS", "SUPG Importance-Sampled Threshold", "i.i.d. Approx."),
         ("BARGAIN_Search", "BARGAIN Rectifying Threshold Search", "i.i.d. Approx."),
@@ -45,7 +46,7 @@ def export_all() -> None:
     lines = [
         "\\begin{table}[t]",
         "\\centering",
-        "\\caption{Macro comparison across 16 real tabular/sensor/vision corpora (800 trials/method) and 10 distribution-shifted batches (500 trials/method) at $\\varepsilon = 0.02$, $\\alpha = 0.05$. Bold red entries violate the $\\alpha = 0.05$ finite-batch risk cap.}",
+        "\\caption{Macro comparison across 16 real tabular/sensor/vision corpora (500 trials/corpus for single/two-stage methods; 50 trials/corpus for anytime martingales) and 10 distribution-shifted batches at $\\varepsilon = 0.02$, $\\alpha = 0.05$. Bold red entries exceed the exact 99\\% upper binomial envelope under true risk $\\alpha = 0.05$.}",
         "\\label{tab:sota_macro}",
         "\\resizebox{\\textwidth}{!}{%",
         "\\begin{tabular}{@{}l l rrr rrr@{}}",
@@ -65,32 +66,32 @@ def export_all() -> None:
         c_sav = f"\\textbf{{{c['mean_saved_pct']:.2f}}}" if key == "ARV_SR_Exact" else f"{c['mean_saved_pct']:.2f}"
         s_sav = f"\\textbf{{{s['mean_saved_pct']:.2f}}}" if key == "ARV_SR_Exact" else f"{s['mean_saved_pct']:.2f}"
         lines.append(
-            f"{label} & {guar} & {c_sav} & {_fmt_br(c['mean_breach'])} & {_fmt_br(c['max_breach'], 0.14)} & "
-            f"{s_sav} & {_fmt_br(s['mean_breach'])} & {_fmt_br(s['max_breach'], 0.14)} \\\\"
+            f"{label} & {guar} & {c_sav} & {_fmt_br(c['mean_breach'], 0.055)} & {_fmt_br(c['max_breach'], 0.075)} & "
+            f"{s_sav} & {_fmt_br(s['mean_breach'], 0.055)} & {_fmt_br(s['max_breach'], 0.075)} \\\\"
         )
     lines += ["\\bottomrule", "\\end{tabular}}", "\\end{table}"]
     (TAB_DIR / "tab1_sota_macro.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
-    # --- Table 2: Real GPU Transformer Cascade (RTX 2050 Measured Wall-Time) ---
+    # --- Table 2: Real GPU Transformer Cascade (RTX 2050 — ALL comparators incl. ARV-SR-Static!) ---
     lines = [
         "\\begin{table}[t]",
         "\\centering",
-        "\\caption{Real GPU Transformer cascade (\\texttt{DistilBERT-SST2} 66M $\\rightarrow$ \\texttt{RoBERTa-Large} 355M) profiled on NVIDIA GeForce RTX 2050 FP16 ($\\varepsilon = 0.02$, $\\alpha = 0.05$, 80 trials). \\emph{Wall (\\%)} reports true end-to-end GPU runtime reduction including batched proxy inference on all $N$ items, oracle inference on audited/escalated items, and controller overhead.}",
+        "\\caption{Real GPU Transformer NLP cascade (\\texttt{DistilBERT-SST2} 66M $\\rightarrow$ \\texttt{RoBERTa-Large} 355M) on NVIDIA GeForce RTX 2050 FP16 ($\\varepsilon = 0.02$, $\\alpha = 0.05$; 1,000 trials for one/two-stage methods, 80 trials for anytime martingales; \\texttt{SST-2} uses strictly unseen validation items only). \\emph{Wall (\\%)} reports true end-to-end GPU runtime reduction.}",
         "\\label{tab:gpu_cascade}",
         "\\resizebox{\\textwidth}{!}{%",
-        "\\begin{tabular}{@{}l r r rr rr rr rr rr@{}}",
+        "\\begin{tabular}{@{}l r r rr rr rr rr rr rr@{}}",
         "\\toprule",
-        " & & & \\multicolumn{2}{c}{\\textbf{ARV-SR-Exact}} & \\multicolumn{2}{c}{\\textbf{ARV-SR-Anytime}} & \\multicolumn{2}{c}{\\textbf{Spertus--Stark}} & \\multicolumn{2}{c}{\\textbf{Uniform PPR}} & \\multicolumn{2}{c}{\\textbf{LTT (i.i.d.)}} \\\\",
-        "\\cmidrule(lr){4-5} \\cmidrule(lr){6-7} \\cmidrule(lr){8-9} \\cmidrule(lr){10-11} \\cmidrule(lr){12-13}",
-        "Scenario (Proxy/Oracle ms) & $N$ & Diff & Wall (\\%) & Br. & Wall (\\%) & Br. & Wall (\\%) & Br. & Wall (\\%) & Br. & Wall (\\%) & Br. \\\\",
+        " & & & \\multicolumn{2}{c}{\\textbf{ARV-SR-Exact}} & \\multicolumn{2}{c}{\\textbf{ARV-SR-Anytime}} & \\multicolumn{2}{c}{\\textbf{ARV-SR-Static}} & \\multicolumn{2}{c}{\\textbf{Spertus--Stark}} & \\multicolumn{2}{c}{\\textbf{Uniform PPR}} & \\multicolumn{2}{c}{\\textbf{LTT (i.i.d.)}} \\\\",
+        "\\cmidrule(lr){4-5} \\cmidrule(lr){6-7} \\cmidrule(lr){8-9} \\cmidrule(lr){10-11} \\cmidrule(lr){12-13} \\cmidrule(lr){14-15}",
+        "Scenario (Proxy/Oracle ms) & $N$ & Diff & Wall (\\%) & Br. & Wall (\\%) & Br. & Wall (\\%) & Br. & Wall (\\%) & Br. & Wall (\\%) & Br. & Wall (\\%) & Br. \\\\",
         "\\midrule",
     ]
     pretty_scen = {
         "IMDB_InDomain": "IMDB (In-Domain)",
         "Yelp_InDomain": "Yelp (In-Domain)",
-        "SST2_InDomain": "SST-2 (In-Domain)",
-        "CrossDomain_SST2_to_IMDB": "SST-2 $\\to$ IMDB (Shift)",
-        "CrossDomain_SST2_to_Yelp": "SST-2 $\\to$ Yelp (Shift)",
+        "SST2_InDomain": "SST-2 Val (In-Domain)",
+        "CrossDomain_SST2_to_IMDB": "SST-2 Val $\\to$ IMDB (Shift)",
+        "CrossDomain_SST2_to_Yelp": "SST-2 Val $\\to$ Yelp (Shift)",
     }
     for s in g3["scenarios"]:
         m = s["methods"]
@@ -98,11 +99,12 @@ def export_all() -> None:
         rat = f" ({s.get('proxy_ms_batched_mean', s['proxy_ms_mean']):.1f}/{s['oracle_ms_mean']:.1f})"
         lines.append(
             f"{nm}{rat} & {s['N']} & {s['target_diff_rate']:.3f} & "
-            f"\\textbf{{{m['ARV_SR_Exact']['end2end_wall_sav_pct']:.1f}}} & {_fmt_br(m['ARV_SR_Exact']['breach_rate'], 0.12)} & "
+            f"\\textbf{{{m['ARV_SR_Exact']['end2end_wall_sav_pct']:.1f}}} & {_fmt_br(m['ARV_SR_Exact']['breach_rate'], 0.068)} & "
             f"{m['ARV_SR_Anytime']['end2end_wall_sav_pct']:.1f} & {_fmt_br(m['ARV_SR_Anytime']['breach_rate'], 0.12)} & "
+            f"{m['V21_StaticRanked']['end2end_wall_sav_pct']:.1f} & {_fmt_br(m['V21_StaticRanked']['breach_rate'], 0.068)} & "
             f"{m['SpertusStark_GlobalSM']['end2end_wall_sav_pct']:.1f} & {_fmt_br(m['SpertusStark_GlobalSM']['breach_rate'], 0.12)} & "
             f"{m['Uniform_PPR']['end2end_wall_sav_pct']:.1f} & {_fmt_br(m['Uniform_PPR']['breach_rate'], 0.12)} & "
-            f"{m['LTT_Calibration']['end2end_wall_sav_pct']:.1f} & {_fmt_br(m['LTT_Calibration']['breach_rate'], 0.12)} \\\\"
+            f"{m['LTT_Calibration']['end2end_wall_sav_pct']:.1f} & {_fmt_br(m['LTT_Calibration']['breach_rate'], 0.055)} \\\\"
         )
     lines += ["\\bottomrule", "\\end{tabular}}", "\\end{table}"]
     (TAB_DIR / "tab2_gpu_cascade.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
@@ -111,12 +113,12 @@ def export_all() -> None:
     lines = [
         "\\begin{table}[t]",
         "\\centering",
-        "\\caption{Per-corpus verified oracle call savings (\\%) and empirical breach rates across all 16 real tabular, sensor, and vision batches ($\\varepsilon = 0.02$, $\\alpha = 0.05$, 50 trials/batch).}",
+        "\\caption{Per-corpus verified oracle call savings (\\%) and empirical breach rates across all 16 real tabular, sensor, and vision batches ($\\varepsilon = 0.02$, $\\alpha = 0.05$; 500 trials/batch for one/two-stage methods, 50 trials/batch for anytime martingales).}",
         "\\label{tab:per_corpus_clean}",
         "\\resizebox{\\textwidth}{!}{%",
         "\\begin{tabular}{@{}l r r r rrrrrrr r@{}}",
         "\\toprule",
-        "Corpus & $N$ & Diff & Ceil. & PPR & SS-Glb & V21 & LTT & SUPG & BARGAIN & ARV-An & \\textbf{ARV-Ex} (Br.) \\\\",
+        "Corpus & $N$ & Diff & Ceil. & PPR & SS-Glb & Static & LTT & SUPG & BARGAIN & ARV-An & \\textbf{ARV-Ex} (Br.) \\\\",
         "\\midrule",
     ]
     for r in g4["clean"]:
@@ -146,12 +148,12 @@ def export_all() -> None:
     lines = [
         "\\begin{table}[t]",
         "\\centering",
-        "\\caption{Distribution-shift stress suite (10 corrupted batches: mid-confidence stratum corruption \\& adversarial top-stratum poisoning; $\\varepsilon = 0.02$, $\\alpha = 0.05$, 50 trials/batch). Entries report Saved (\\%) / Breach Rate.}",
+        "\\caption{Distribution-shift stress suite (10 corrupted batches: mid-confidence stratum corruption \\& adversarial top-stratum poisoning; $\\varepsilon = 0.02$, $\\alpha = 0.05$; 500 trials/batch for one/two-stage methods, 50 trials/batch for anytime martingales). Entries report Saved (\\%) / Breach Rate.}",
         "\\label{tab:per_corpus_shift}",
         "\\resizebox{\\textwidth}{!}{%",
         "\\begin{tabular}{@{}l r rrrrr@{}}",
         "\\toprule",
-        "Shifted Batch & Diff & V21 Static & LTT (i.i.d.) & BARGAIN & ARV-SR-Anytime & \\textbf{ARV-SR-Exact} \\\\",
+        "Shifted Batch & Diff & ARV-SR-Static & LTT (i.i.d.) & BARGAIN & ARV-SR-Anytime & \\textbf{ARV-SR-Exact} \\\\",
         "\\midrule",
     ]
     for r in g4["shift"]:
@@ -159,11 +161,11 @@ def export_all() -> None:
         nm = r["name"].replace("__mid_stratum_corrupt", " (Mid-Corrupt)").replace("__adversarial_top_poison", " (Top-Poison)").replace("_", "\\_")
         lines.append(
             f"{nm} & {r['target_diff_rate']:.3f} & "
-            f"{m['V21_StaticRanked']['saved_pct']:.1f} / {_fmt_br(m['V21_StaticRanked']['breach_rate'], 0.14)} & "
-            f"{m['LTT_Calibration']['saved_pct']:.1f} / {_fmt_br(m['LTT_Calibration']['breach_rate'], 0.14)} & "
-            f"{m['BARGAIN_Search']['saved_pct']:.1f} / {_fmt_br(m['BARGAIN_Search']['breach_rate'], 0.14)} & "
+            f"{m['V21_StaticRanked']['saved_pct']:.1f} / {_fmt_br(m['V21_StaticRanked']['breach_rate'], 0.075)} & "
+            f"{m['LTT_Calibration']['saved_pct']:.1f} / {_fmt_br(m['LTT_Calibration']['breach_rate'], 0.075)} & "
+            f"{m['BARGAIN_Search']['saved_pct']:.1f} / {_fmt_br(m['BARGAIN_Search']['breach_rate'], 0.075)} & "
             f"{m['ARV_SR_Anytime']['saved_pct']:.1f} / {_fmt_br(m['ARV_SR_Anytime']['breach_rate'], 0.14)} & "
-            f"\\textbf{{{m['ARV_SR_Exact']['saved_pct']:.1f}}} / {_fmt_br(m['ARV_SR_Exact']['breach_rate'], 0.14)} \\\\"
+            f"\\textbf{{{m['ARV_SR_Exact']['saved_pct']:.1f}}} / {_fmt_br(m['ARV_SR_Exact']['breach_rate'], 0.075)} \\\\"
         )
     lines += [
         "\\midrule",
@@ -188,7 +190,7 @@ def export_all() -> None:
         "\\resizebox{\\textwidth}{!}{%",
         "\\begin{tabular}{@{}l r rrrrr@{}}",
         "\\toprule",
-        "Corpus & $N$ & PPR Cost (\\%) & V21 Cost (\\%) & Cost-Blind (\\%) & \\textbf{Cost-Aware (\\%)} & Gain (pp) / Br. \\\\",
+        "Corpus & $N$ & PPR Cost (\\%) & ARV-SR-Static (\\%) & Cost-Blind (\\%) & \\textbf{Cost-Aware (\\%)} & Gain (pp) / Br. \\\\",
         "\\midrule",
     ]
     for r in abl["exp4b_heterogeneous_cost"]:
@@ -216,12 +218,12 @@ def export_all() -> None:
     lines = [
         "\\begin{table}[t]",
         "\\centering",
-        "\\caption{Real multimodal Vision-Language cascade (\\texttt{SigLIP-Base-224} 203M $\\rightarrow$ \\texttt{SigLIP-Large-384} 652M, $4.4$ vs.\\ $41.9$ ms/img, $9.5\\times$ ratio) on NVIDIA GeForce RTX 2050 FP16 ($\\varepsilon = 0.02$, $\\alpha = 0.05$, 80 trials). \\emph{Wall (\\%)} reports true end-to-end GPU runtime reduction.}",
+        "\\caption{Real multimodal Vision-Language cascade (\\texttt{SigLIP-Base-224} 203M $\\rightarrow$ \\texttt{SigLIP-Large-384} 652M, $4.4$ vs.\\ $41.9$ ms/img, $9.5\\times$ ratio) on NVIDIA GeForce RTX 2050 FP16 ($\\varepsilon = 0.02$, $\\alpha = 0.05$; 1,000 trials for one/two-stage methods, 80 trials for anytime martingales). \\emph{Wall (\\%)} reports true end-to-end GPU runtime reduction.}",
         "\\label{tab:vlm_cascade}",
         "\\resizebox{\\textwidth}{!}{%",
         "\\begin{tabular}{@{}l r r rr rr rr rr rr rr@{}}",
         "\\toprule",
-        " & & & \\multicolumn{2}{c}{\\textbf{ARV-SR-Exact}} & \\multicolumn{2}{c}{\\textbf{ARV-SR-Anytime}} & \\multicolumn{2}{c}{\\textbf{V21 Static}} & \\multicolumn{2}{c}{\\textbf{Spertus--Stark}} & \\multicolumn{2}{c}{\\textbf{Uniform PPR}} & \\multicolumn{2}{c}{\\textbf{LTT (i.i.d.)}} \\\\",
+        " & & & \\multicolumn{2}{c}{\\textbf{ARV-SR-Exact}} & \\multicolumn{2}{c}{\\textbf{ARV-SR-Anytime}} & \\multicolumn{2}{c}{\\textbf{ARV-SR-Static}} & \\multicolumn{2}{c}{\\textbf{Spertus--Stark}} & \\multicolumn{2}{c}{\\textbf{Uniform PPR}} & \\multicolumn{2}{c}{\\textbf{LTT (i.i.d.)}} \\\\",
         "\\cmidrule(lr){4-5} \\cmidrule(lr){6-7} \\cmidrule(lr){8-9} \\cmidrule(lr){10-11} \\cmidrule(lr){12-13} \\cmidrule(lr){14-15}",
         "Multimodal Scenario & $N$ & Diff & Wall (\\%) & Br. & Wall (\\%) & Br. & Wall (\\%) & Br. & Wall (\\%) & Br. & Wall (\\%) & Br. & Wall (\\%) & Br. \\\\",
         "\\midrule",
@@ -238,12 +240,12 @@ def export_all() -> None:
         nm = pretty_vlm.get(s["scenario"], s["scenario"].replace("_", "\\_"))
         lines.append(
             f"{nm} & {s['N']} & {s['target_diff_rate']:.3f} & "
-            f"\\textbf{{{m['ARV_SR_Exact']['end2end_wall_sav_pct']:.1f}}} & {_fmt_br(m['ARV_SR_Exact']['breach_rate'], 0.14)} & "
-            f"{m['ARV_SR_Anytime']['end2end_wall_sav_pct']:.1f} & {_fmt_br(m['ARV_SR_Anytime']['breach_rate'], 0.14)} & "
-            f"{m['V21_StaticRanked']['end2end_wall_sav_pct']:.1f} & {_fmt_br(m['V21_StaticRanked']['breach_rate'], 0.14)} & "
-            f"{m['SpertusStark_GlobalSM']['end2end_wall_sav_pct']:.1f} & {_fmt_br(m['SpertusStark_GlobalSM']['breach_rate'], 0.14)} & "
-            f"{m['Uniform_PPR']['end2end_wall_sav_pct']:.1f} & {_fmt_br(m['Uniform_PPR']['breach_rate'], 0.14)} & "
-            f"{m['LTT_Calibration']['end2end_wall_sav_pct']:.1f} & {_fmt_br(m['LTT_Calibration']['breach_rate'], 0.14)} \\\\"
+            f"\\textbf{{{m['ARV_SR_Exact']['end2end_wall_sav_pct']:.1f}}} & {_fmt_br(m['ARV_SR_Exact']['breach_rate'], 0.068)} & "
+            f"{m['ARV_SR_Anytime']['end2end_wall_sav_pct']:.1f} & {_fmt_br(m['ARV_SR_Anytime']['breach_rate'], 0.12)} & "
+            f"{m['V21_StaticRanked']['end2end_wall_sav_pct']:.1f} & {_fmt_br(m['V21_StaticRanked']['breach_rate'], 0.068)} & "
+            f"{m['SpertusStark_GlobalSM']['end2end_wall_sav_pct']:.1f} & {_fmt_br(m['SpertusStark_GlobalSM']['breach_rate'], 0.12)} & "
+            f"{m['Uniform_PPR']['end2end_wall_sav_pct']:.1f} & {_fmt_br(m['Uniform_PPR']['breach_rate'], 0.12)} & "
+            f"{m['LTT_Calibration']['end2end_wall_sav_pct']:.1f} & {_fmt_br(m['LTT_Calibration']['breach_rate'], 0.055)} \\\\"
         )
     # Macro row across all 5 VLM scenarios
     def _vmean(mk, fk):
@@ -263,7 +265,48 @@ def export_all() -> None:
     ]
     (TAB_DIR / "tab6_vlm_multimodal.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
-    print(f"Exported 6 exact LaTeX tables to {TAB_DIR}")
+    # --- Supplementary Table S3: SUPG & BARGAIN Budget Sensitivity (5%, 10%, 15%) ---
+    if "exp4d_budget_sensitivity" in abl:
+        lines = [
+            "\\begin{table}[t]",
+            "\\centering",
+            "\\caption{Sampling-budget sensitivity ablation for \\texttt{SUPG} and \\texttt{BARGAIN} across $5\\%, 10\\%, 15\\%$ fixed audit budgets vs.\\ \\textbf{ARV-SR-Exact} ($\\varepsilon = 0.02$, $\\alpha = 0.05$, 200 trials/batch across 16 clean corpora and 10 shifted batches).}",
+            "\\label{tab:budget_sensitivity}",
+            "\\resizebox{\\textwidth}{!}{%",
+            "\\begin{tabular}{@{}l rrr rrr@{}}",
+            "\\toprule",
+            " & \\multicolumn{3}{c}{\\textbf{Clean Regime (16 Corpora)}} & \\multicolumn{3}{c}{\\textbf{Distribution Shift (10 Batches)}} \\\\",
+            "\\cmidrule(lr){2-4} \\cmidrule(lr){5-7}",
+            "Method (Budget) & Saved (\\%) & Mean Br. & Max Br. & Saved (\\%) & Mean Br. & Max Br. \\\\",
+            "\\midrule",
+        ]
+        bd = {(r["regime"], round(float(r["sample_frac"]), 2)): r for r in abl["exp4d_budget_sensitivity"]}
+        for frac, label_pct in [(0.05, "5\\%"), (0.10, "10\\%"), (0.15, "15\\%")]:
+            c_row = bd[("clean_16", frac)]
+            s_row = bd[("shift_10", frac)]
+            lines.append(
+                f"SUPG ({label_pct} budget) & {c_row['SUPG_saved_pct']:.2f} & {_fmt_br(c_row['SUPG_mean_breach'], 0.055)} & {_fmt_br(c_row['SUPG_max_breach'], 0.085)} & "
+                f"{s_row['SUPG_saved_pct']:.2f} & {_fmt_br(s_row['SUPG_mean_breach'], 0.055)} & {_fmt_br(s_row['SUPG_max_breach'], 0.085)} \\\\"
+            )
+        lines.append("\\midrule")
+        for frac, label_pct in [(0.05, "5\\%"), (0.10, "10\\%"), (0.15, "15\\%")]:
+            c_row = bd[("clean_16", frac)]
+            s_row = bd[("shift_10", frac)]
+            lines.append(
+                f"BARGAIN ({label_pct} budget) & {c_row['BARGAIN_saved_pct']:.2f} & {_fmt_br(c_row['BARGAIN_mean_breach'], 0.055)} & {_fmt_br(c_row['BARGAIN_max_breach'], 0.085)} & "
+                f"{s_row['BARGAIN_saved_pct']:.2f} & {_fmt_br(s_row['BARGAIN_mean_breach'], 0.055)} & {_fmt_br(s_row['BARGAIN_max_breach'], 0.085)} \\\\"
+            )
+        lines += [
+            "\\midrule",
+            f"\\textbf{{ARV-SR-Exact (Adaptive)}} & \\textbf{{{cm['ARV_SR_Exact']['mean_saved_pct']:.2f}}} & {_fmt_br(cm['ARV_SR_Exact']['mean_breach'], 0.055)} & {_fmt_br(cm['ARV_SR_Exact']['max_breach'], 0.075)} & "
+            f"\\textbf{{{sm['ARV_SR_Exact']['mean_saved_pct']:.2f}}} & {_fmt_br(sm['ARV_SR_Exact']['mean_breach'], 0.055)} & {_fmt_br(sm['ARV_SR_Exact']['max_breach'], 0.075)} \\\\",
+            "\\bottomrule",
+            "\\end{tabular}}",
+            "\\end{table}",
+        ]
+        (TAB_DIR / "tabS3_budget_sensitivity.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+    print(f"Exported exact LaTeX tables to {TAB_DIR}")
 
 
 if __name__ == "__main__":

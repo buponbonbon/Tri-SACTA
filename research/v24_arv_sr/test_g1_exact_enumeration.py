@@ -188,7 +188,7 @@ class TestG1ExactMathematicalVerification(unittest.TestCase):
                 self.assertAlmostEqual(closed, explicit, places=12)
 
     def test_2_dp_certifier_matches_bruteforce_exact(self):
-        """Verify O(K*U) discrete DP matches brute-force Cartesian enumeration across 200 random states."""
+        """Verify O(|S|*C^2) discrete min-plus DP matches brute-force Cartesian enumeration across 200 random states."""
         rng = np.random.default_rng(2026)
         for _ in range(200):
             K = int(rng.integers(2, 5))
@@ -254,9 +254,9 @@ class TestG1ExactMathematicalVerification(unittest.TestCase):
 
     def test_5_naive_unweighted_ascending_fixed_sequence_counterexample(self):
         """
-        Constructive counterexample proving why Theorem 2's weighting / simultaneous set is NECESSARY:
-        Under dynamic rectification, testing S_1 at full alpha AND then (after rectifying S_1's error)
-        testing S_2 at full alpha WITHOUT weighting CAN exceed alpha!
+        Constructive counterexample (Proposition 1) proving why simultaneous control or disjoint splitting is NECESSARY:
+        Under dynamic rectification, testing P_1={1} at full alpha AND then (after rectifying P_1's hit)
+        continuing to test P_2={1,2} at full alpha WITHOUT simultaneous control violates alpha (0.75 > 0.50).
         """
         # Construct N1=2, N2=2, m=0, alpha=0.50, D1=1, D2=1:
         # At t=1 draw 1 from G1 (prob 0.5 hit, prob 0.5 miss):

@@ -219,13 +219,12 @@ def _slice_dict(d: dict, a: int, b: int) -> dict:
 
 
 def _eval_vlm_scenario(args: tuple) -> dict:
-    name, pilot_data, target_data, eps, alpha, n_trials, K = args
+    name, pilot_data, target_data, eps, alpha, n_fast, n_seq, K = args
     p_scores = confidence_score(pilot_data["probs_proxy"])
     p_diffs = (pilot_data["preds_proxy"] != pilot_data["preds_oracle"]).astype(np.int8)
     t_scores = confidence_score(target_data["probs_proxy"])
     t_diffs = (target_data["preds_proxy"] != target_data["preds_oracle"]).astype(np.int8)
 
-    # Constant fixed-resolution visual encoder latency per image (zero timing leakage: mean pilot cost passed as decision weight)
     t_w = target_data["lat_oracle_ms"].astype(np.float64)
     w_hat = np.full(len(t_diffs), float(np.mean(pilot_data["lat_oracle_ms"])), dtype=np.float64)
     proxy_ms_total = float(np.sum(target_data["lat_proxy_ms"]))
@@ -236,24 +235,27 @@ def _eval_vlm_scenario(args: tuple) -> dict:
     bstep = max(1, N // 150)
 
     s_ids, p_rates, _ = build_pilot_strata(p_scores, p_diffs, t_scores, max_strata=K, min_stratum_size=max(20, N // 15))
+    seq_methods = {"Uniform_PPR", "SpertusStark_GlobalSM", "ARV_SR_Anytime"}
     methods = ["Uniform_PPR", "SpertusStark_GlobalSM", "V21_StaticRanked", "LTT_Calibration", "SUPG_IS", "BARGAIN_Search", "ARV_SR_Anytime", "ARV_SR_Exact"]
     acc = {k: {"call_sav": [], "cost_sav": [], "wall_sav": [], "breach": [], "excess": [], "ctrl_ms": []} for k in methods}
 
-    for tr in range(n_trials):
-        rng_b = np.random.default_rng(50000 + tr * 41)
-        for fn, runner in [
-            ("Uniform_PPR", lambda r: run_uniform_ppr(t_diffs, float(np.mean(p_diffs)), m, alpha, weights=t_w, rng=r, batch_step=bstep)),
-            ("SpertusStark_GlobalSM", lambda r: run_spertus_stark_global(t_diffs, s_ids, p_rates, m, alpha, weights=t_w, rng=r, batch_step=bstep)),
-            ("V21_StaticRanked", lambda r: run_v21_static_ranked(p_scores, p_diffs, t_scores, t_diffs, m, alpha, weights=t_w, rng=r)),
-            ("LTT_Calibration", lambda r: run_ltt_calibration(p_scores, p_diffs, t_scores, t_diffs, m, alpha, weights=t_w)),
-            ("SUPG_IS", lambda r: run_supg_cascade(t_scores, t_diffs, m, alpha, weights=t_w, rng=r)),
-            ("BARGAIN_Search", lambda r: run_bargain_cascade(t_scores, t_diffs, m, alpha, weights=t_w, rng=r)),
-            ("ARV_SR_Anytime", lambda r: run_arv_sr(t_diffs, s_ids, p_rates, m, alpha, weights=w_hat, eval_weights=t_w, mode="sim", rng=r, batch_step=bstep)),
-            ("ARV_SR_Exact", lambda r: run_arv_sr_exact(t_scores, t_diffs, p_scores, p_diffs, m, alpha, weights=w_hat, eval_weights=t_w, rng=r)),
-        ]:
-            sub_rng = np.random.default_rng(int(rng_b.integers(1e9)))
+    runners = {
+        "Uniform_PPR": lambda r: run_uniform_ppr(t_diffs, float(np.mean(p_diffs)), m, alpha, weights=t_w, rng=r, batch_step=bstep),
+        "SpertusStark_GlobalSM": lambda r: run_spertus_stark_global(t_diffs, s_ids, p_rates, m, alpha, weights=t_w, rng=r, batch_step=bstep),
+        "V21_StaticRanked": lambda r: run_v21_static_ranked(p_scores, p_diffs, t_scores, t_diffs, m, alpha, weights=t_w, rng=r),
+        "LTT_Calibration": lambda r: run_ltt_calibration(p_scores, p_diffs, t_scores, t_diffs, m, alpha, weights=t_w),
+        "SUPG_IS": lambda r: run_supg_cascade(t_scores, t_diffs, m, alpha, weights=t_w, rng=r),
+        "BARGAIN_Search": lambda r: run_bargain_cascade(t_scores, t_diffs, m, alpha, weights=t_w, rng=r),
+        "ARV_SR_Anytime": lambda r: run_arv_sr(t_diffs, s_ids, p_rates, m, alpha, weights=w_hat, eval_weights=t_w, mode="sim", rng=r, batch_step=bstep),
+        "ARV_SR_Exact": lambda r: run_arv_sr_exact(t_scores, t_diffs, p_scores, p_diffs, m, alpha, weights=w_hat, eval_weights=t_w, rng=r),
+    }
+
+    for fn in methods:
+        nt = n_seq if fn in seq_methods else (1 if fn == "LTT_Calibration" else n_fast)
+        for tr in range(nt):
+            sub_rng = np.random.default_rng(50000 + tr * 41 + (abs(hash(fn)) % 997))
             tc0 = time.perf_counter()
-            res = runner(sub_rng)
+            res = runners[fn](sub_rng)
             ctrl_ms = (time.perf_counter() - tc0) * 1000.0
             end2end_ms = proxy_ms_total + (oracle_ms_total - res.saved_cost) + ctrl_ms
             wall_sav_pct = 100.0 * (oracle_ms_total - end2end_ms) / oracle_ms_total
@@ -268,6 +270,8 @@ def _eval_vlm_scenario(args: tuple) -> dict:
         "scenario": name,
         "N": N,
         "m": m,
+        "n_trials_fast": n_fast,
+        "n_trials_seq": n_seq,
         "pilot_diff_rate": round(float(np.mean(p_diffs)), 4),
         "target_diff_rate": round(float(np.mean(t_diffs)), 4),
         "proxy_acc": round(float(np.mean(target_data["preds_proxy"] == target_data["labels"])), 4),
@@ -286,6 +290,7 @@ def _eval_vlm_scenario(args: tuple) -> dict:
             "breach_rate": round(float(np.mean(acc[fn]["breach"])), 4),
             "mean_excess": round(float(np.mean(acc[fn]["excess"])), 4),
             "controller_ms": round(float(np.mean(acc[fn]["ctrl_ms"])), 2),
+            "n_trials": len(acc[fn]["breach"]),
         }
     return out
 
@@ -297,14 +302,14 @@ def main():
 
     pacs_pilot = _slice_dict(data["PACS_photo"], 0, 500)
     scenarios = [
-        ("OxfordPets_37cls_InDomain", _slice_dict(data["OxfordPets"], 0, 500), _slice_dict(data["OxfordPets"], 500, 2000), 0.02, 0.05, 80, 6),
-        ("PACS_Photo_InDomain", pacs_pilot, _slice_dict(data["PACS_photo"], 500, len(data["PACS_photo"]["labels"])), 0.02, 0.05, 80, 6),
-        ("PACS_Photo_to_Art", pacs_pilot, data["PACS_art_painting"], 0.02, 0.05, 80, 6),
-        ("PACS_Photo_to_Cartoon", pacs_pilot, data["PACS_cartoon"], 0.02, 0.05, 80, 6),
-        ("PACS_Photo_to_Sketch", pacs_pilot, data["PACS_sketch"], 0.02, 0.05, 80, 6),
+        ("OxfordPets_37cls_InDomain", _slice_dict(data["OxfordPets"], 0, 500), _slice_dict(data["OxfordPets"], 500, 2000), 0.02, 0.05, 1000, 80, 6),
+        ("PACS_Photo_InDomain", pacs_pilot, _slice_dict(data["PACS_photo"], 500, len(data["PACS_photo"]["labels"])), 0.02, 0.05, 1000, 80, 6),
+        ("PACS_Photo_to_Art", pacs_pilot, data["PACS_art_painting"], 0.02, 0.05, 1000, 80, 6),
+        ("PACS_Photo_to_Cartoon", pacs_pilot, data["PACS_cartoon"], 0.02, 0.05, 1000, 80, 6),
+        ("PACS_Photo_to_Sketch", pacs_pilot, data["PACS_sketch"], 0.02, 0.05, 1000, 80, 6),
     ]
 
-    print(f"\n=== G3b: REAL MULTIMODAL VLM CASCADE (SigLIP-Base-224 -> SigLIP-Large-384, 80 TRIALS, {N_WORKERS} WORKERS) ===", flush=True)
+    print(f"\n=== G3b: REAL MULTIMODAL VLM CASCADE (1000 FAST / 80 SEQ TRIALS, {N_WORKERS} WORKERS) ===", flush=True)
     with ProcessPoolExecutor(max_workers=min(5, N_WORKERS)) as ex:
         scen_results = list(ex.map(_eval_vlm_scenario, scenarios))
 

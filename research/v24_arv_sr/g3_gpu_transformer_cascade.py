@@ -252,7 +252,8 @@ def _eval_gpu_scenario(
     batched_proxy_ms_item: float,
     eps: float = 0.02,
     alpha: float = 0.05,
-    n_trials: int = 80,
+    n_trials_fast: int = 1000,
+    n_trials_seq: int = 80,
     K: int = 6,
 ) -> dict:
     p_scores = confidence_score(pilot_data["probs_proxy"])
@@ -278,29 +279,31 @@ def _eval_gpu_scenario(
 
     s_ids, p_rates, _ = build_pilot_strata(p_scores, p_diffs, t_scores, max_strata=K, min_stratum_size=max(20, N // 15))
 
+    seq_methods = ["Uniform_PPR", "SpertusStark_GlobalSM", "ARV_SR_Anytime"]
+    fast_methods = ["V21_StaticRanked", "LTT_Calibration", "SUPG_IS", "BARGAIN_Search", "ARV_SR_Exact"]
     methods = ["Uniform_PPR", "SpertusStark_GlobalSM", "V21_StaticRanked", "LTT_Calibration", "SUPG_IS", "BARGAIN_Search", "ARV_SR_Anytime", "ARV_SR_Exact"]
     acc = {k: {"call_sav": [], "cost_sav": [], "wall_sav": [], "wall_bs1": [], "breach": [], "excess": [], "ctrl_ms": []} for k in methods}
 
-    for tr in range(n_trials):
-        rng_b = np.random.default_rng(30000 + tr * 37)
-        for fn, args in [
-            ("Uniform_PPR", lambda r: run_uniform_ppr(t_diffs, float(np.mean(p_diffs)), m, alpha, weights=t_w, rng=r, batch_step=bstep)),
-            ("SpertusStark_GlobalSM", lambda r: run_spertus_stark_global(t_diffs, s_ids, p_rates, m, alpha, weights=t_w, rng=r, batch_step=bstep)),
-            ("V21_StaticRanked", lambda r: run_v21_static_ranked(p_scores, p_diffs, t_scores, t_diffs, m, alpha, weights=t_w, rng=r)),
-            ("LTT_Calibration", lambda r: run_ltt_calibration(p_scores, p_diffs, t_scores, t_diffs, m, alpha, weights=t_w)),
-            ("SUPG_IS", lambda r: run_supg_cascade(t_scores, t_diffs, m, alpha, weights=t_w, rng=r)),
-            ("BARGAIN_Search", lambda r: run_bargain_cascade(t_scores, t_diffs, m, alpha, weights=t_w, rng=r)),
-            ("ARV_SR_Anytime", lambda r: run_arv_sr(t_diffs, s_ids, p_rates, m, alpha, weights=w_hat, eval_weights=t_w, mode="sim", rng=r, batch_step=bstep)),
-            ("ARV_SR_Exact", lambda r: run_arv_sr_exact(t_scores, t_diffs, p_scores, p_diffs, m, alpha, weights=w_hat, eval_weights=t_w, rng=r)),
-        ]:
-            sub_rng = np.random.default_rng(int(rng_b.integers(1e9)))
+    runners = {
+        "Uniform_PPR": lambda r: run_uniform_ppr(t_diffs, float(np.mean(p_diffs)), m, alpha, weights=t_w, rng=r, batch_step=bstep),
+        "SpertusStark_GlobalSM": lambda r: run_spertus_stark_global(t_diffs, s_ids, p_rates, m, alpha, weights=t_w, rng=r, batch_step=bstep),
+        "V21_StaticRanked": lambda r: run_v21_static_ranked(p_scores, p_diffs, t_scores, t_diffs, m, alpha, weights=t_w, rng=r),
+        "LTT_Calibration": lambda r: run_ltt_calibration(p_scores, p_diffs, t_scores, t_diffs, m, alpha, weights=t_w),
+        "SUPG_IS": lambda r: run_supg_cascade(t_scores, t_diffs, m, alpha, weights=t_w, rng=r),
+        "BARGAIN_Search": lambda r: run_bargain_cascade(t_scores, t_diffs, m, alpha, weights=t_w, rng=r),
+        "ARV_SR_Anytime": lambda r: run_arv_sr(t_diffs, s_ids, p_rates, m, alpha, weights=w_hat, eval_weights=t_w, mode="sim", rng=r, batch_step=bstep),
+        "ARV_SR_Exact": lambda r: run_arv_sr_exact(t_scores, t_diffs, p_scores, p_diffs, m, alpha, weights=w_hat, eval_weights=t_w, rng=r),
+    }
+
+    for fn in methods:
+        nt = n_trials_seq if fn in seq_methods else (1 if fn == "LTT_Calibration" else n_trials_fast)
+        for tr in range(nt):
+            sub_rng = np.random.default_rng(30000 + tr * 37 + (abs(hash(fn)) % 997))
             tc0 = time.perf_counter()
-            res = args(sub_rng)
+            res = runners[fn](sub_rng)
             ctrl_ms = (time.perf_counter() - tc0) * 1000.0
-            # Real end-to-end wall-time (batched bs=32 proxy pass + oracle pass on audited/escalated + controller CPU ms)
             end2end_batched_ms = proxy_ms_batched_total + (oracle_ms_total - res.saved_cost) + ctrl_ms
             wall_sav_pct = 100.0 * (oracle_ms_total - end2end_batched_ms) / oracle_ms_total
-            # Also track conservative bs=1 proxy serving wall-time
             end2end_bs1_ms = proxy_ms_bs1_total + (oracle_ms_total - res.saved_cost) + ctrl_ms
             wall_bs1_pct = 100.0 * (oracle_ms_total - end2end_bs1_ms) / oracle_ms_total
             acc[fn]["call_sav"].append(res.saved_calls_pct)
@@ -315,6 +318,8 @@ def _eval_gpu_scenario(
         "scenario": name,
         "N": N,
         "m": m,
+        "n_trials_fast": n_trials_fast,
+        "n_trials_seq": n_trials_seq,
         "pilot_diff_rate": round(float(np.mean(p_diffs)), 4),
         "target_diff_rate": round(float(np.mean(t_diffs)), 4),
         "proxy_acc": round(float(np.mean(target_data["preds_proxy"] == target_data["labels"])), 4),
@@ -336,6 +341,7 @@ def _eval_gpu_scenario(
             "breach_rate": round(float(np.mean(acc[fn]["breach"])), 4),
             "mean_excess": round(float(np.mean(acc[fn]["excess"])), 4),
             "controller_ms": round(float(np.mean(acc[fn]["ctrl_ms"])), 2),
+            "n_trials": len(acc[fn]["breach"]),
         }
     return out
 
@@ -344,9 +350,32 @@ def _slice_dict(d: dict, a: int, b: int) -> dict:
     return {k: v[a:b] for k, v in d.items()}
 
 
+def _filter_dict(d: dict, mask: np.ndarray) -> dict:
+    return {k: v[mask] for k, v in d.items()}
+
+
+def _sst2_validation_only(sst2_dict: dict) -> dict:
+    """
+    Strictly extracts ONLY the 872 unseen glue/sst2 validation items (zero train-set leakage
+    into DistilBERT-SST2 calibration or evaluation!).
+    """
+    rng = np.random.default_rng(24042)
+    for nm in ("imdb", "yelp_polarity"):
+        ds = load_dataset(nm, split="test")
+        ip = np.where(np.array(ds["label"]) == 1)[0]
+        ineg = np.where(np.array(ds["label"]) == 0)[0]
+        sel = np.concatenate([rng.choice(ip, 1250, replace=False), rng.choice(ineg, 1250, replace=False)])
+        rng.shuffle(sel)
+    ds_sst_tr = load_dataset("glue", "sst2", split="train")
+    _ = rng.choice(len(ds_sst_tr), 628, replace=False)
+    perm_s = rng.permutation(1500)
+    is_val = perm_s < 872
+    return _filter_dict(sst2_dict, is_val)
+
+
 def _eval_gpu_worker(args: tuple) -> dict:
-    sname, p_d, t_d, bp_ms, eps, alpha, n_trials, K = args
-    return _eval_gpu_scenario(sname, p_d, t_d, bp_ms, eps=eps, alpha=alpha, n_trials=n_trials, K=K)
+    sname, p_d, t_d, bp_ms, eps, alpha, n_fast, n_seq, K = args
+    return _eval_gpu_scenario(sname, p_d, t_d, bp_ms, eps=eps, alpha=alpha, n_trials_fast=n_fast, n_trials_seq=n_seq, K=K)
 
 
 def main():
@@ -355,25 +384,29 @@ def main():
     data = bundle["data"]
     bp = bundle["meta"]["batched_proxy_ms_per_item"]
 
+    # Strictly unseen SST-2 validation split only (872 items -> zero DistilBERT train overlap!)
+    sst2_val = _sst2_validation_only(data["SST2"])
+    print(f"SST-2 strict validation-only slice: n={len(sst2_val['labels'])} (zero train leakage)", flush=True)
+
     scenarios = [
-        ("IMDB_InDomain", _slice_dict(data["IMDB"], 0, 500), _slice_dict(data["IMDB"], 500, 2500), bp["IMDB"], 0.02, 0.05, 80, 6),
-        ("Yelp_InDomain", _slice_dict(data["Yelp"], 0, 500), _slice_dict(data["Yelp"], 500, 2500), bp["Yelp"], 0.02, 0.05, 80, 6),
-        ("SST2_InDomain", _slice_dict(data["SST2"], 0, 500), _slice_dict(data["SST2"], 500, 1500), bp["SST2"], 0.02, 0.05, 80, 6),
-        ("CrossDomain_SST2_to_IMDB", _slice_dict(data["SST2"], 0, 500), _slice_dict(data["IMDB"], 500, 2500), bp["IMDB"], 0.02, 0.05, 80, 6),
-        ("CrossDomain_SST2_to_Yelp", _slice_dict(data["SST2"], 0, 500), _slice_dict(data["Yelp"], 500, 2500), bp["Yelp"], 0.02, 0.05, 80, 6),
+        ("IMDB_InDomain", _slice_dict(data["IMDB"], 0, 500), _slice_dict(data["IMDB"], 500, 2500), bp["IMDB"], 0.02, 0.05, 1000, 80, 6),
+        ("Yelp_InDomain", _slice_dict(data["Yelp"], 0, 500), _slice_dict(data["Yelp"], 500, 2500), bp["Yelp"], 0.02, 0.05, 1000, 80, 6),
+        ("SST2_InDomain", _slice_dict(sst2_val, 0, 272), _slice_dict(sst2_val, 272, 872), bp["SST2"], 0.02, 0.05, 1000, 80, 6),
+        ("CrossDomain_SST2_to_IMDB", _slice_dict(sst2_val, 0, 500), _slice_dict(data["IMDB"], 500, 2500), bp["IMDB"], 0.02, 0.05, 1000, 80, 6),
+        ("CrossDomain_SST2_to_Yelp", _slice_dict(sst2_val, 0, 500), _slice_dict(data["Yelp"], 500, 2500), bp["Yelp"], 0.02, 0.05, 1000, 80, 6),
     ]
 
-    print("\n=== G3: REAL GPU TRANSFORMER CASCADE (RTX 2050 MEASURED LATENCY, 80 TRIALS) ===", flush=True)
+    print("\n=== G3: REAL GPU TRANSFORMER CASCADE (1000 FAST / 80 SEQ TRIALS, ZERO SST-2 LEAKAGE) ===", flush=True)
     with ProcessPoolExecutor(max_workers=5) as ex:
         scen_results = list(ex.map(_eval_gpu_worker, scenarios))
     for res in scen_results:
         sname = res["scenario"]
-        print(f"\n[{sname}] N={res['N']} m={res['m']} | diff: pil={res['pilot_diff_rate']:.3f} tgt={res['target_diff_rate']:.3f} | proxy(bs32)={res['proxy_ms_batched_mean']:.2f}ms vs oracle={res['oracle_ms_mean']:.2f}ms ({res['speedup_ratio_batched']}x)", flush=True)
+        print(f"\n[{sname}] N={res['N']} m={res['m']} | acc: prx={res['proxy_acc']:.3f} orc={res['oracle_acc']:.3f} | diff: pil={res['pilot_diff_rate']:.3f} tgt={res['target_diff_rate']:.3f}", flush=True)
         for mk, mv in res["methods"].items():
-            print(f"  {mk:22s} | calls={mv['saved_calls_pct']:6.2f}% | oracle_ms={mv['saved_oracle_ms_pct']:6.2f}% | wall(bs32)={mv['end2end_wall_sav_pct']:6.2f}% | breach={mv['breach_rate']:.3f} | ctrl={mv['controller_ms']:.1f}ms", flush=True)
+            print(f"  {mk:22s} | calls={mv['saved_calls_pct']:6.2f}% | wall(bs32)={mv['end2end_wall_sav_pct']:6.2f}% | breach={mv['breach_rate']:.4f} (n={mv['n_trials']})", flush=True)
 
-    # Phase Transition Sweep across N in {20, 50, 100, 200, 500, 1000, 2000} on IMDB & Yelp
-    print("\n=== G3.2: REAL GPU BATCH-SIZE PHASE TRANSITION (N = 20 -> 2000, 80 TRIALS) ===", flush=True)
+    # Phase Transition Sweep across N in {20, 50, 100, 200, 500, 1000, 2000} on IMDB & Yelp (300 fast / 60 seq trials)
+    print("\n=== G3.2: REAL GPU BATCH-SIZE PHASE TRANSITION (N = 20 -> 2000) ===", flush=True)
     phase_tasks = []
     phase_meta = []
     for ds_name in ("IMDB", "Yelp"):
@@ -382,10 +415,10 @@ def main():
         for N_sub in [20, 50, 100, 200, 500, 1000, 2000]:
             sub_d = _slice_dict(tgt_full, 0, N_sub)
             K_sub = min(6, max(1, N_sub // 40))
-            phase_tasks.append((f"{ds_name}_N{N_sub}", pil_d, sub_d, bp[ds_name], 0.02, 0.05, 80, K_sub))
+            phase_tasks.append((f"{ds_name}_N{N_sub}", pil_d, sub_d, bp[ds_name], 0.02, 0.05, 300, 60, K_sub))
             phase_meta.append((ds_name, N_sub))
 
-    with ProcessPoolExecutor(max_workers=6) as ex:
+    with ProcessPoolExecutor(max_workers=8) as ex:
         phase_raw = list(ex.map(_eval_gpu_worker, phase_tasks))
 
     phase_rows = []
