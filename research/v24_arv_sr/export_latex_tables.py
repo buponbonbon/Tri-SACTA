@@ -27,6 +27,7 @@ def _fmt_br(val: float, alpha: float = 0.05) -> str:
 def export_all() -> None:
     TAB_DIR.mkdir(parents=True, exist_ok=True)
     g3 = json.loads((HERE / "results_g3_gpu_transformer.json").read_text(encoding="utf-8"))
+    g3b = json.loads((HERE / "results_g3b_vlm_multimodal.json").read_text(encoding="utf-8"))
     g4 = json.loads((HERE / "results_g4_sota_showdown.json").read_text(encoding="utf-8"))
     abl = json.loads((HERE / "results_g4_excess_and_ablation.json").read_text(encoding="utf-8"))
 
@@ -211,7 +212,58 @@ def export_all() -> None:
     ]
     (TAB_DIR / "tab5_hetero_cost.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
-    print(f"Exported 5 exact LaTeX tables to {TAB_DIR}")
+    # --- Table 6: Real Multimodal VLM Cascade (SigLIP-Base-224 -> SigLIP-Large-384) ---
+    lines = [
+        "\\begin{table}[t]",
+        "\\centering",
+        "\\caption{Real multimodal Vision-Language cascade (\\texttt{SigLIP-Base-224} 203M $\\rightarrow$ \\texttt{SigLIP-Large-384} 652M, $4.4$ vs.\\ $41.9$ ms/img, $9.5\\times$ ratio) on NVIDIA GeForce RTX 2050 FP16 ($\\varepsilon = 0.02$, $\\alpha = 0.05$, 80 trials). \\emph{Wall (\\%)} reports true end-to-end GPU runtime reduction.}",
+        "\\label{tab:vlm_cascade}",
+        "\\resizebox{\\textwidth}{!}{%",
+        "\\begin{tabular}{@{}l r r rr rr rr rr rr rr@{}}",
+        "\\toprule",
+        " & & & \\multicolumn{2}{c}{\\textbf{ARV-SR-Exact}} & \\multicolumn{2}{c}{\\textbf{ARV-SR-Anytime}} & \\multicolumn{2}{c}{\\textbf{V21 Static}} & \\multicolumn{2}{c}{\\textbf{Spertus--Stark}} & \\multicolumn{2}{c}{\\textbf{Uniform PPR}} & \\multicolumn{2}{c}{\\textbf{LTT (i.i.d.)}} \\\\",
+        "\\cmidrule(lr){4-5} \\cmidrule(lr){6-7} \\cmidrule(lr){8-9} \\cmidrule(lr){10-11} \\cmidrule(lr){12-13} \\cmidrule(lr){14-15}",
+        "Multimodal Scenario & $N$ & Diff & Wall (\\%) & Br. & Wall (\\%) & Br. & Wall (\\%) & Br. & Wall (\\%) & Br. & Wall (\\%) & Br. & Wall (\\%) & Br. \\\\",
+        "\\midrule",
+    ]
+    pretty_vlm = {
+        "OxfordPets_37cls_InDomain": "OxfordPets (37-cls)",
+        "PACS_Photo_InDomain": "PACS Photo (In-Domain)",
+        "PACS_Photo_to_Art": "PACS Photo $\\to$ Art (Shift)",
+        "PACS_Photo_to_Cartoon": "PACS Photo $\\to$ Cartoon",
+        "PACS_Photo_to_Sketch": "PACS Photo $\\to$ Sketch (Shift)",
+    }
+    for s in g3b["scenarios"]:
+        m = s["methods"]
+        nm = pretty_vlm.get(s["scenario"], s["scenario"].replace("_", "\\_"))
+        lines.append(
+            f"{nm} & {s['N']} & {s['target_diff_rate']:.3f} & "
+            f"\\textbf{{{m['ARV_SR_Exact']['end2end_wall_sav_pct']:.1f}}} & {_fmt_br(m['ARV_SR_Exact']['breach_rate'], 0.14)} & "
+            f"{m['ARV_SR_Anytime']['end2end_wall_sav_pct']:.1f} & {_fmt_br(m['ARV_SR_Anytime']['breach_rate'], 0.14)} & "
+            f"{m['V21_StaticRanked']['end2end_wall_sav_pct']:.1f} & {_fmt_br(m['V21_StaticRanked']['breach_rate'], 0.14)} & "
+            f"{m['SpertusStark_GlobalSM']['end2end_wall_sav_pct']:.1f} & {_fmt_br(m['SpertusStark_GlobalSM']['breach_rate'], 0.14)} & "
+            f"{m['Uniform_PPR']['end2end_wall_sav_pct']:.1f} & {_fmt_br(m['Uniform_PPR']['breach_rate'], 0.14)} & "
+            f"{m['LTT_Calibration']['end2end_wall_sav_pct']:.1f} & {_fmt_br(m['LTT_Calibration']['breach_rate'], 0.14)} \\\\"
+        )
+    # Macro row across all 5 VLM scenarios
+    def _vmean(mk, fk):
+        return float(np.mean([s["methods"][mk][fk] for s in g3b["scenarios"]]))
+    lines += [
+        "\\midrule",
+        f"\\textbf{{VLM Macro Mean (5)}} & --- & --- & "
+        f"\\textbf{{{_vmean('ARV_SR_Exact','end2end_wall_sav_pct'):.1f}}} & {_fmt_br(_vmean('ARV_SR_Exact','breach_rate'))} & "
+        f"{_vmean('ARV_SR_Anytime','end2end_wall_sav_pct'):.1f} & {_fmt_br(_vmean('ARV_SR_Anytime','breach_rate'))} & "
+        f"{_vmean('V21_StaticRanked','end2end_wall_sav_pct'):.1f} & {_fmt_br(_vmean('V21_StaticRanked','breach_rate'))} & "
+        f"{_vmean('SpertusStark_GlobalSM','end2end_wall_sav_pct'):.1f} & {_fmt_br(_vmean('SpertusStark_GlobalSM','breach_rate'))} & "
+        f"{_vmean('Uniform_PPR','end2end_wall_sav_pct'):.1f} & {_fmt_br(_vmean('Uniform_PPR','breach_rate'))} & "
+        f"{_vmean('LTT_Calibration','end2end_wall_sav_pct'):.1f} & {_fmt_br(_vmean('LTT_Calibration','breach_rate'))} \\\\",
+        "\\bottomrule",
+        "\\end{tabular}}",
+        "\\end{table}",
+    ]
+    (TAB_DIR / "tab6_vlm_multimodal.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+    print(f"Exported 6 exact LaTeX tables to {TAB_DIR}")
 
 
 if __name__ == "__main__":

@@ -2,7 +2,7 @@
 
 Reproducible implementation, exact mathematical verification suite, real GPU Transformer cascade benchmarks, SOTA comparison scripts, and strict independent verifier for:
 
-> **Adaptive Rectifying Verification with Selective Release: Exact Finite-Batch Guarantees and Phase Transitions for Model Cascades** *(Target Venue: TMLR)*
+> **Selective-Release Verification for Model Cascades Under Distribution Shift** *(Target Venue: TMLR)*
 
 > **Storage Policy:** This git branch (`research/v24-tmlr-arv-sr`) contains **only** code, locked protocols, exact proofs/tests, verification harnesses, and verified JSON benchmark outputs. All manuscript LaTeX/PDF files and vector figures are stored externally on Google Drive (`Tri-SACTA_Manuscripts/v24_TMLR_ARV_SR/`).
 
@@ -18,6 +18,7 @@ Reproducible implementation, exact mathematical verification suite, real GPU Tra
 | **RTX 2050 GPU Yelp** ($N=2000$, Real Wall-Time %) | 4.95 | 17.31 | 43.29 | 51.97 | 47.36 (br 0.087) | 36.04 | 27.67 | **35.20** (br 0.050) |
 | **RTX 2050 SST-2 → IMDB Shift** (Real Wall-Time %) | 1.90 | 16.86 | 41.58 | 26.32 | 45.91 (br 0.062) | 34.84 | 23.17 | **31.56** (br 0.050) |
 | **RTX 2050 SST-2 → Yelp Shift** (Real Wall-Time %) | 4.95 | 18.35 | 43.28 | 34.31 | 47.36 (br 0.087) | 36.04 | 29.58 | **34.04** (br 0.025) |
+| **RTX 2050 Multimodal VLM Macro (5)** (`SigLIP-Base → Large`, Wall-Time %) | 28.42 | 37.61 | 65.74 | 83.20 (**br 0.400**, **1.00** Art/Sketch) | 70.31 (br 0.025) | 52.06 | 37.99 (br 0.000) | **66.17 (br 0.045)** |
 
 ---
 
@@ -34,8 +35,8 @@ Reproducible implementation, exact mathematical verification suite, real GPU Tra
 - **Benchmarks & Comparators:**
   - `datasets_v24.py` — Deterministic SHA-256 verified loader for all 16 tabular/sensor/vision corpora.
   - `baselines_v24.py` — Zero-strawman implementations of `Uniform_PPR`, `SpertusStark_GlobalSM`, `V21_StaticRanked`, `LTT_Calibration`, `SUPG_IS`, and `BARGAIN_Search`.
-  - `g2_benchmark.py`, `g3_gpu_transformer_cascade.py`, `g4_sota_showdown.py` — Full reproducible benchmark runners.
-  - `results_g2_algorithm_strength.json`, `results_g3_gpu_transformer.json`, `results_g4_sota_showdown.json`, `results_g4_excess_and_ablation.json` — Locked verified outputs.
+  - `g2_benchmark.py`, `g3_gpu_transformer_cascade.py`, `g3b_vlm_multimodal_cascade.py`, `g4_sota_showdown.py` — Full reproducible benchmark runners (tabular/sensor, GPU NLP Transformer, GPU Multimodal Vision-Language SigLIP).
+  - `results_g2_algorithm_strength.json`, `results_g3_gpu_transformer.json`, `results_g3b_vlm_multimodal.json`, `results_g4_sota_showdown.json`, `results_g4_excess_and_ablation.json` — Locked verified outputs.
 - **Independent Verification & Manuscript Exporters:**
   - `verify_v24.py` — Strict independent verifier (`--strict` -> `v24_verification_report.json`).
   - `make_figures_v24.py` & `export_latex_tables.py` — Programmatic figure and LaTeX table exporters writing solely to the external manuscript directory.

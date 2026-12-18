@@ -409,8 +409,61 @@ def make_fig5_ablations(abl: dict) -> None:
     _save(fig, "fig5_ablation_excess_and_costs")
 
 
+def make_fig6_vlm_multimodal(g3b: dict) -> None:
+    """Fig 6: Real Multimodal Vision-Language GPU Cascade (SigLIP-Base-224 -> SigLIP-Large-384)."""
+    scens = g3b["scenarios"]
+    scen_map = {s["scenario"]: s for s in scens}
+    order = [
+        "OxfordPets_37cls_InDomain",
+        "PACS_Photo_InDomain",
+        "PACS_Photo_to_Art",
+        "PACS_Photo_to_Cartoon",
+        "PACS_Photo_to_Sketch",
+    ]
+    short = [
+        "OxfordPets\n(37-cls)",
+        "PACS Photo\n(In-Domain)",
+        "Photo$\\to$Art\n(36$\\times$ Shift)",
+        "Photo$\\to$Cartoon\n(Shift)",
+        "Photo$\\to$Sketch\n(21$\\times$ Shift)",
+    ]
+    x = np.arange(len(order))
+    w = 0.16
+
+    fig, ax = plt.subplots(figsize=(10.2, 3.75))
+    bars_spec = [
+        ("ARV_SR_Exact", -2 * w, "ARV-SR-Exact (Thm 3, Valid)"),
+        ("ARV_SR_Anytime", -1 * w, "ARV-SR-Anytime (Thm 2, 0% Br.)"),
+        ("V21_StaticRanked", 0.0, "Static Ranked (V21)"),
+        ("SpertusStark_GlobalSM", 1 * w, "Spertus-Stark Global SM"),
+        ("Uniform_PPR", 2 * w, "Uniform WoR PPR"),
+        ("LTT_Calibration", 3 * w, "LTT (100% Breach on Art & Sketch)"),
+    ]
+
+    for mkey, dx, lbl in bars_spec:
+        vals = [scen_map[k]["methods"][mkey]["end2end_wall_sav_pct"] for k in order]
+        alpha_v = 0.90 if mkey == "LTT_Calibration" else 1.0
+        hatch_v = "///" if mkey == "LTT_Calibration" else None
+        ax.bar(x + dx, vals, w, color=PAL[mkey], alpha=alpha_v, hatch=hatch_v, edgecolor="#222222" if mkey == "LTT_Calibration" else "none", linewidth=0.5, label=lbl)
+        if mkey == "LTT_Calibration":
+            for i, k in enumerate(order):
+                br = scen_map[k]["methods"][mkey]["breach_rate"]
+                if br > 0.05:
+                    ax.text(x[i] + dx, vals[i] + 2.0, f"BR={br:.0%}", ha="center", va="bottom", fontsize=7.4, fontweight="bold", color="#A93226")
+
+    ax.set_xticks(x + 0.5 * w)
+    ax.set_xticklabels(short, fontsize=8.4)
+    ax.set_ylim(0, 106)
+    ax.set_ylabel("Real End-to-End GPU Wall-Time Savings (%)")
+    ax.set_title("Real Multimodal Vision-Language Cascade on RTX 2050 (SigLIP-Base-224 $\\rightarrow$ SigLIP-Large-384, 9.5$\\times$ Latency Ratio)")
+    ax.legend(loc="upper center", ncol=3, bbox_to_anchor=(0.5, -0.17), frameon=True, fontsize=7.8)
+    fig.tight_layout()
+    _save(fig, "fig6_vlm_multimodal_gpu")
+
+
 def main():
     g3 = json.loads((HERE / "results_g3_gpu_transformer.json").read_text(encoding="utf-8"))
+    g3b = json.loads((HERE / "results_g3b_vlm_multimodal.json").read_text(encoding="utf-8"))
     g4 = json.loads((HERE / "results_g4_sota_showdown.json").read_text(encoding="utf-8"))
     abl = json.loads((HERE / "results_g4_excess_and_ablation.json").read_text(encoding="utf-8"))
 
@@ -419,7 +472,8 @@ def main():
     make_fig3_pareto_shift(g4)
     make_fig4_operating_regime_heatmap(g4, g3)
     make_fig5_ablations(abl)
-    print(f"All 5 figures generated successfully in {OUT_DIR}")
+    make_fig6_vlm_multimodal(g3b)
+    print(f"All 6 figures generated successfully in {OUT_DIR}")
 
 
 if __name__ == "__main__":

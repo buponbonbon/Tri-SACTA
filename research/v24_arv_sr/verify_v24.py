@@ -189,6 +189,44 @@ def check_g3_results() -> dict:
     }
 
 
+def check_g3b_vlm_results() -> dict:
+    p = HERE / "results_g3b_vlm_multimodal.json"
+    if not p.exists():
+        return {"pass": False, "error": f"{p.name} missing"}
+    d = json.loads(p.read_text(encoding="utf-8"))
+    issues = []
+    if d["meta"].get("device") != "cuda":
+        issues.append(f"G3b VLM device is not cuda: {d['meta'].get('device')}")
+    scens = d["scenarios"]
+    if len(scens) != 5:
+        issues.append(f"Expected 5 VLM scenarios, got {len(scens)}")
+
+    mc_ub = _binom_mc_upper(80, 0.05, 0.999)
+    for mname in ["ARV_SR_Anytime", "ARV_SR_Exact"]:
+        mbr = float(np.mean([s["methods"][mname]["breach_rate"] for s in scens]))
+        mxbr = float(np.max([s["methods"][mname]["breach_rate"] for s in scens]))
+        if mbr > 0.052:
+            issues.append(f"G3b {mname} macro mean_breach={mbr:.4f} > 0.052")
+        if mxbr > mc_ub:
+            issues.append(f"G3b {mname} max_breach={mxbr:.4f} > 99.9% MC envelope {mc_ub:.4f}")
+
+    mean_wall = float(np.mean([s["methods"]["ARV_SR_Exact"]["end2end_wall_sav_pct"] for s in scens]))
+    ppr_wall = float(np.mean([s["methods"]["Uniform_PPR"]["end2end_wall_sav_pct"] for s in scens]))
+    ss_wall = float(np.mean([s["methods"]["SpertusStark_GlobalSM"]["end2end_wall_sav_pct"] for s in scens]))
+    if mean_wall < 55.0:
+        issues.append(f"G3b ARV_SR_Exact mean wall savings={mean_wall:.2f}% < 55%")
+
+    return {
+        "pass": len(issues) == 0,
+        "issues": issues,
+        "gpu_name": d["meta"].get("gpu_name"),
+        "arv_exact_macro_wall_pct": round(mean_wall, 2),
+        "ppr_macro_wall_pct": round(ppr_wall, 2),
+        "spertus_stark_macro_wall_pct": round(ss_wall, 2),
+        "arv_exact_macro_breach": round(float(np.mean([s["methods"]["ARV_SR_Exact"]["breach_rate"] for s in scens])), 4),
+    }
+
+
 def check_g4_results() -> dict:
     p_sota = HERE / "results_g4_sota_showdown.json"
     p_abl = HERE / "results_g4_excess_and_ablation.json"
@@ -274,6 +312,7 @@ def main():
         "zero_leakage_and_git_boundary": check_zero_leakage_and_git_boundary(),
         "G2_algorithm_strength": check_g2_results(),
         "G3_gpu_transformer": check_g3_results(),
+        "G3b_vlm_multimodal": check_g3b_vlm_results(),
         "G4_sota_showdown": check_g4_results(),
         "deterministic_replay": check_deterministic_replay(),
     }
