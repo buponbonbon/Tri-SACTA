@@ -33,7 +33,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from arv_sr import sharp_ceiling_pct
 
-OUT_DIR = Path(r"C:\Users\ASUS\.gemini\antigravity\brain\4ab14ebf-5f3d-4351-8940-1fe736ce0927\scratch\v24_tmlr_manuscript\figures")
+OUT_DIR = Path(r"C:\Users\ASUS\.gemini\antigravity\brain\4ab14ebf-5f3d-4351-8940-1fe736ce0927\scratch\v24_apin_manuscript")
 
 plt.rcParams.update({
     "font.family": "serif",
@@ -172,14 +172,14 @@ def make_fig1_pipeline() -> None:
 
     # 1. Top dark-grey banner ("Incoming Batch...")
     ax.add_patch(Rectangle((0.35, 6.28), 9.90, 0.52, fc="#A6A8AB", ec="none", zorder=2))
-    ax.text(5.30, 6.54, "Incoming Finite Batch  ($N$ Items,  Arbitrary Shift,  No i.i.d. Assumption)", ha="center", va="center", fontsize=11.0, fontweight="bold", color="white", zorder=3)
+    ax.text(5.30, 6.54, "Incoming Finite Batch  ($N$ Items,  Arbitrary Shift,  Binary $\\{0,1\\}$ or Continuous $[0,1]$ Loss)", ha="center", va="center", fontsize=10.4, fontweight="bold", color="white", zorder=3)
 
     # 2. Four crisp top modality/input cards with minimalist vector icons
     top_cards = [
         (0.35, 2.28, "Text & NLP\nDistilBERT $\\to$ RoBERTa", _draw_doc_icon),
         (2.87, 2.34, "Vision-Language\nSigLIP-B $\\to$ SigLIP-L", _draw_img_icon),
-        (5.45, 2.30, "Tabular & Sensor\n16 Real Corpora", _draw_sensor_icon),
-        (7.99, 2.26, "Observable Meta\nScore $s_i$,  Cost $w_i$", _draw_meta_icon),
+        (5.45, 2.30, "Generative LLM\nFlan-T5-S $\\to$ L ($1\\!-\\!\\mathrm{F1}$)", _draw_meta_icon),
+        (7.99, 2.26, "Tabular & Sensor\n16 Real UCI Corpora", _draw_sensor_icon),
     ]
     for x0, bw, txt, icon_fn in top_cards:
         ax.add_patch(Rectangle((x0, 5.42), bw, 0.68, fc="white", ec="#333333", lw=0.95, zorder=3))
@@ -209,13 +209,13 @@ def make_fig1_pipeline() -> None:
         ax.add_patch(Rectangle((1.66, sy - 0.13), 1.16, 0.26, fc=sfc, ec=sec, lw=0.9, zorder=5))
         ax.text(2.24, sy, slbl, ha="center", va="center", fontsize=6.8, fontweight="bold", color=stc, zorder=6)
 
-    # Center-Top Track: ARV-SR-Exact (Theorem 3 — Conditional Two-Stage Hypergeometric Audit)
+    # Center-Top Track: ARV-SR-Exact (Theorems 3 & 5 — Conditional Two-Stage Exact Audit)
     ax.add_patch(FancyBboxPatch((3.22, 3.16), 4.18, 0.66, boxstyle="round,pad=0.02,rounding_size=0.07", fc="#EBF5FB", ec="#0072B2", lw=1.1, zorder=4))
-    ax.text(5.31, 3.70, "Track A: ARV-SR-Exact (Theorem 3 — Fixed-Batch Exact)", ha="center", va="center", fontsize=7.2, fontweight="bold", color="#005587", zorder=5)
+    ax.text(5.31, 3.70, "Track A: ARV-SR-Exact (Thms 3 & 5 — Fixed-Batch Exact)", ha="center", va="center", fontsize=7.0, fontweight="bold", color="#005587", zorder=5)
     ex_boxes = [
         (3.32, 1.16, "Stage 1 Scout\n$Q_1$ ($\\mathcal{F}_1$)"),
         (4.70, 1.16, "Subset Select\n$A \\mid \\mathcal{F}_1$"),
-        (6.08, 1.22, "Stage 2 WoR\nHyp. Audit $Q_2$"),
+        (6.08, 1.22, "Stage 2 WoR\nHyp./Hinge $Q_2$"),
     ]
     for bx, bw, btxt in ex_boxes:
         ax.add_patch(Rectangle((bx, 3.22), bw, 0.38, fc="white", ec="#0072B2", lw=0.85, zorder=5))
@@ -223,12 +223,12 @@ def make_fig1_pipeline() -> None:
     ax.annotate("", xy=(4.70, 3.41), xytext=(4.48, 3.41), arrowprops=dict(arrowstyle="-|>,head_length=0.32,head_width=0.16", lw=0.95, color="#0072B2"), zorder=6)
     ax.annotate("", xy=(6.08, 3.41), xytext=(5.86, 3.41), arrowprops=dict(arrowstyle="-|>,head_length=0.32,head_width=0.16", lw=0.95, color="#0072B2"), zorder=6)
 
-    # Center-Bottom Track: ARV-SR-Anytime (Theorem 2 — Anytime WoR Supermartingale + Min-Plus DP)
+    # Center-Bottom Track: ARV-SR-Anytime (Theorems 2 & 4 — Anytime WoR Supermartingale + Min-Plus DP)
     ax.add_patch(FancyBboxPatch((3.22, 2.34), 4.18, 0.66, boxstyle="round,pad=0.02,rounding_size=0.07", fc="#EAFAF1", ec="#009E73", lw=1.1, zorder=4))
-    ax.text(5.31, 2.88, "Track B: ARV-SR-Anytime (Theorem 2 — Anytime Tail DP)", ha="center", va="center", fontsize=7.2, fontweight="bold", color="#006B4F", zorder=5)
+    ax.text(5.31, 2.88, "Track B: ARV-SR-Anytime (Thms 2 & 4 — Anytime Tail DP)", ha="center", va="center", fontsize=7.0, fontweight="bold", color="#006B4F", zorder=5)
     an_boxes = [
-        (3.32, 1.80, "Per-Stratum WoR\nSupermartingales $\\phi_{g,t}$"),
-        (5.40, 1.90, "$O(|S|\\cdot m^2)$ Min-Plus DP\n$\\mathbb{E}[\\psi(R_\\tau)] \\leq \\beta$"),
+        (3.32, 1.80, "Per-Stratum WoR\nMartingales $\\phi_{g,t}$ ($[0,1]$)"),
+        (5.40, 1.90, "Interval-Env. Min-Plus DP\n$\\mathbb{E}[\\psi(L_\\tau)] \\leq \\beta$"),
     ]
     for bx, bw, btxt in an_boxes:
         ax.add_patch(Rectangle((bx, 2.40), bw, 0.38, fc="white", ec="#009E73", lw=0.85, zorder=5))
@@ -562,6 +562,113 @@ def make_fig4_gpu_nlp_and_vlm(g3: dict, g3b: dict) -> None:
     _save(fig, "figure4")
 
 
+def make_fig5_generative_llm(g3c: dict) -> None:
+    """
+    Main Figure 5: Continuous-Loss Generative LLM Cascade (Theorems 4 & 5)
+      (a) Real GPU Flan-T5-Small (77M) -> Flan-T5-Large (783M) continuous 1-F1 loss across 4 scenarios
+      (b) Exact Hinge-Hypergeometric continuous quota tightness vs Binary Exact & Chernoff bounds
+    """
+    from scipy.stats import hypergeom
+    from scipy.optimize import minimize_scalar
+    from arv_sr_continuous import exact_continuous_quota
+
+    scens = {s["scenario"]: s for s in g3c["scenarios"]}
+    order = ["SQuAD_InDomain", "SQuAD_MidHallucination", "SQuAD_TopHallucination", "SQuAD_to_AdversarialQA"]
+    short = ["SQuAD\n(In-Domain)", "SQuAD\n(Mid-Shift)", "SQuAD\n(Top-Halluc.)", "SQuAD$\\to$AdvQA\n(5$\\times$ Shift)"]
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.6, 3.65), gridspec_kw={"width_ratios": [1.38, 1.0]})
+
+    x = np.arange(len(order))
+    w = 0.135
+    bars = [
+        ("ARV_SR_Exact_Cont", "ARV-SR-Exact-Cont (Thm 5)", PAL["ARV_SR_Exact"], None, -2.5 * w),
+        ("ARV_SR_Anytime_Cont", "ARV-SR-Anytime-Cont (Thm 4)", PAL["ARV_SR_Anytime"], None, -1.5 * w),
+        ("ARV_SR_Static_Cont", "ARV-SR-Static-Cont", PAL["V21_StaticRanked"], None, -0.5 * w),
+        ("Binary_Naive_ARV_Exact", "Binary Naive ($\\mathbf{1}\\{\\ell_i>0\\}$)", "#7F8C8D", "//", 0.5 * w),
+        ("Cont_SpertusStark_Global", "Cont. Spertus-Stark SM", PAL["SpertusStark_GlobalSM"], None, 1.5 * w),
+        ("Cont_LTT_Calib", "Cont. LTT (100% Br. Shift)", PAL["LTT_Calibration"], "xx", 2.5 * w),
+    ]
+    for mkey, lbl, col, hatch, dx in bars:
+        vals = [scens[k]["methods"][mkey]["saved_calls_pct"] for k in order]
+        kw = {"hatch": hatch, "edgecolor": "#111111", "linewidth": 0.6} if hatch else {}
+        ax1.bar(x + dx, vals, w, color=col, label=lbl, **kw)
+        if mkey == "Cont_LTT_Calib":
+            for i, k in enumerate(order):
+                br = scens[k]["methods"][mkey]["breach_rate"]
+                if br > 0.05:
+                    ax1.text(x[i] + dx, vals[i] + 1.0, f"BR={br:.0%}", ha="center", va="bottom", fontsize=6.6, fontweight="bold", color="#A93226")
+    ax1.set_xticks(x)
+    ax1.set_xticklabels(short, fontsize=7.6)
+    ax1.set_ylim(0, 46)
+    ax1.set_ylabel("Verified Oracle Call Savings (%)")
+    ax1.set_title("(a) Real GPU Generative QA Cascade (Flan-T5-S $\\to$ L, $1\\!-\\!\\mathrm{F1}$)", fontsize=9.2)
+    ax1.legend(loc="upper center", ncol=3, bbox_to_anchor=(0.5, -0.20), frameon=True, fontsize=6.8)
+
+    # Panel (b): Quota tightness comparison at L=1500, B=75 (eps=5%), alpha=0.05
+    L_ref, B_ref, alpha_ref = 1500, 75.0, 0.05
+    fracs = np.array([0.08, 0.10, 0.12, 0.15, 0.18, 0.20, 0.25])
+    q_bin, q_hinge, q_chern = [], [], []
+
+    def _chernoff_hyp(L, K, b, tau):
+        xs = np.arange(max(0, b - (L - K)), min(b, K) + 1)
+        pmf = hypergeom.pmf(xs, L, K, b)
+        if b * K / L <= tau:
+            return 1.0
+        def obj(th):
+            z = th * (tau - xs)
+            m = np.max(z)
+            return m + np.log(np.sum(pmf * np.exp(z - m)))
+        res = minimize_scalar(obj, bounds=(1e-6, 40.0), method="bounded")
+        return float(min(1.0, np.exp(res.fun)))
+
+    for fr in fracs:
+        b = int(round(fr * L_ref))
+        qb = 0
+        for q in range(b + 1):
+            if hypergeom.cdf(q, L_ref, int(B_ref) + 1 + q, b) <= alpha_ref:
+                qb = q + 1
+            else:
+                break
+        q_bin.append(qb)
+        cs = exact_continuous_quota(L_ref, B_ref, b, alpha_ref, tol=0.01)
+        q_hinge.append(cs + 1.0 if cs > 0 else (0.0 if cs < 0 else 0.0))
+        # Chernoff c* + 1
+        lo, hi = 0.0, float(b)
+        if _chernoff_hyp(L_ref, int(B_ref), b, 1.0) > alpha_ref:
+            q_chern.append(0.0)
+        else:
+            for _ in range(20):
+                mid = 0.5 * (lo + hi)
+                if _chernoff_hyp(L_ref, int(B_ref + mid), b, mid + 1.0) <= alpha_ref:
+                    lo = mid
+                else:
+                    hi = mid
+            q_chern.append(lo + 1.0)
+
+    ax2.plot(fracs * 100, q_bin, "--s", color=PAL["Ceiling"], lw=1.6, ms=4.2, label="Binary Exact $q_2+1$ (Thm 3, $\\{0,1\\}$ only)")
+    ax2.plot(fracs * 100, q_hinge, "-o", color=PAL["ARV_SR_Exact"], lw=2.1, ms=4.8, label="Hinge-Hyp. $c^*\\!+\\!1$ (Thm 5, all $[0,1]^N$)")
+    ax2.plot(fracs * 100, q_chern, ":^", color=PAL["LTT_Calibration"], lw=1.6, ms=4.5, label="Chernoff-Hyp. Bound (all $[0,1]^N$)")
+    ax2.fill_between(fracs * 100, q_chern, q_hinge, color="#D6EAF8", alpha=0.45)
+    ax2.annotate(
+        "Hinge Convex-Order\nTightness Gain",
+        xy=(19.2, 8.6),
+        xytext=(20.4, 3.6),
+        fontsize=7.1,
+        color="#005587",
+        fontweight="bold",
+        ha="center",
+        va="center",
+        arrowprops=dict(arrowstyle="-|>,head_length=0.35,head_width=0.18", lw=1.0, color="#005587"),
+    )
+    ax2.set_xlabel("Stage-2 Audit Fraction $b_2 / L$ (%)")
+    ax2.set_ylabel("Valid Stopping Threshold ($c^*+1$)")
+    ax2.set_title("(b) Thm 5 Continuous Quota Tightness ($L=1500, \\varepsilon=5\\%$)", fontsize=9.2)
+    ax2.legend(loc="upper left", frameon=True, framealpha=0.94, fontsize=6.8)
+
+    fig.tight_layout(w_pad=2.0)
+    _save(fig, "figure5")
+
+
 # ---------------------------------------------------------------------------
 # SUPPLEMENTARY / APPENDIX FIGURES (S1, S2, S3)
 # ---------------------------------------------------------------------------
@@ -706,27 +813,24 @@ def make_figS3_ablations(abl: dict) -> None:
 
 
 def main():
-    # Clean old deprecated figure names so zip stays spotless
-    if OUT_DIR.exists():
-        for old in OUT_DIR.glob("fig*"):
-            old.unlink()
-
     g3 = json.loads((HERE / "results_g3_gpu_transformer.json").read_text(encoding="utf-8"))
     g3b = json.loads((HERE / "results_g3b_vlm_multimodal.json").read_text(encoding="utf-8"))
+    g3c = json.loads((HERE / "results_g3c_generative_llm.json").read_text(encoding="utf-8"))
     g4 = json.loads((HERE / "results_g4_sota_showdown.json").read_text(encoding="utf-8"))
     abl = json.loads((HERE / "results_g4_excess_and_ablation.json").read_text(encoding="utf-8"))
 
-    # 4 Main Body Figures
+    # 5 Main Body Figures
     make_fig1_pipeline()
     make_fig2_mechanism_zoom()
     make_fig3_pareto_shift(g4)
     make_fig4_gpu_nlp_and_vlm(g3, g3b)
+    make_fig5_generative_llm(g3c)
 
     # 3 Supplementary / Appendix Figures
     make_figS1_heatmap(g4)
     make_figS2_gpu_nlp_full(g3)
     make_figS3_ablations(abl)
-    print(f"All 4 main + 3 supplementary figures generated in {OUT_DIR}")
+    print(f"All 5 main + 3 supplementary figures generated in {OUT_DIR}")
 
 
 if __name__ == "__main__":

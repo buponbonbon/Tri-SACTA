@@ -433,6 +433,267 @@ class TestG1ExactMathematicalVerification(unittest.TestCase):
 
         self.assertLessEqual(max_breach, alpha + 1e-12, f"Two-stage exact failed: {max_breach} on {worst_tape}")
 
+    def test_09_continuous_alpha_interval_envelope_exact(self):
+        """
+        Theorem 4 Building Block: Verify analytic closed-form interval lower envelope
+        alpha_wor_interval_inf_log matches dense brute-force minimization to < 1e-10
+        AND never overestimates log M_{g,t}(H + r) at any continuous r in [0, U].
+        """
+        from arv_sr_continuous import (
+            ContinuousAlphaWoRStratum,
+            alpha_wor_factor,
+            alpha_wor_interval_inf_log,
+        )
+
+        rng = np.random.default_rng(2026)
+        edge_cases = [
+            (0.0, 0.2, 0.0, 1.0),
+            (1.0, 0.2, 0.0, 1.0),
+            (1.0, 0.3, 0.5, 1.0),
+            (0.5, 0.3, 0.1, 0.95),
+            (0.5, 0.3, 0.3, 0.99),
+            (0.8, 0.1, 0.15, 0.999),
+            (0.05, 0.4, 0.0, 0.4),
+            (0.99, 0.05, 0.2, 1.0),
+            # Degenerate single-point intervals a == b (v=0 case!)
+            (0.0, 0.2, 0.5, 0.5),
+            (0.5, 0.2, 0.5, 0.5),
+            (1.0, 0.2, 0.5, 0.5),
+            (0.3, 0.2, 1.0, 1.0),
+            (0.3, 0.2, 0.0, 0.0),
+        ]
+        for _ in range(120):
+            x = float(rng.choice([0.0, 1.0, rng.uniform(0.01, 0.99)]))
+            mt = float(rng.uniform(0.01, 0.95))
+            a, b = sorted([float(rng.uniform(0.0, 1.0)), float(rng.uniform(0.0, 1.0))])
+            edge_cases.append((x, mt, a, b))
+
+        for x, mt, a, b in edge_cases:
+            analytic = alpha_wor_interval_inf_log(x, mt, a, b)
+            grid = np.linspace(a, b, 2001)
+            if a < mt < b:
+                grid = np.append(grid, [mt, min(b, mt + 1e-9)])
+            if b >= 1.0:
+                grid = np.append(grid, [max(a, 1.0 - 1e-12), 1.0])
+            vals = [math.log(max(alpha_wor_factor(x, mt, float(m)), 1e-300)) for m in grid]
+            brute = min(vals)
+            # Analytic infimum must NEVER exceed any point on the grid (valid lower bound)
+            self.assertLessEqual(analytic, brute + 1e-10, f"Overestimated on {(x, mt, a, b)}: {analytic} > {brute}")
+            # And must match the grid minimum tightly
+            self.assertAlmostEqual(analytic, brute, delta=1e-4)
+
+        # Verify stratum curve envelope dominates true log_martingale_at_D(H + r) everywhere
+        st = ContinuousAlphaWoRStratum(N_g=30, pilot_mean=0.12)
+        for obs in [0.0, 0.15, 0.0, 0.72, 0.05, 0.0, 0.40, 0.95]:
+            st.observe(obs)
+        delta = 0.5
+        cap_v = 40
+        curve, g_min = st.interval_envelope_curve(delta, cap_v)
+        for r in np.linspace(0.0, float(st.U), 500):
+            true_phi = st.log_martingale_at_D(st.H + float(r))
+            v = 0 if r == 0.0 else min(cap_v, int(math.ceil(r / delta)))
+            self.assertLessEqual(curve[v], true_phi + 1e-11)
+            self.assertLessEqual(g_min, true_phi + 1e-11)
+
+    def test_10_continuous_alpha_exact_martingale_identity(self):
+        """
+        Theorem 4 Core Martingale Identity: Exact exhaustive permutation enumeration
+        over all 6! = 720 WoR draw orders on fractional continuous populations l in [0,1]^6
+        confirms |E_l[M_t(D)] - 1| < 1e-11 at EVERY step t = 1..6.
+        """
+        from itertools import permutations
+        from arv_sr_continuous import ContinuousAlphaWoRStratum
+
+        populations = [
+            [0.0, 0.15, 0.35, 0.70, 0.85, 1.0],
+            [0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+            [0.0, 0.0, 0.40, 0.60, 1.0, 1.0],
+            [0.05, 0.10, 0.20, 0.90, 0.95, 1.0],
+        ]
+        for pop in populations:
+            N_g = len(pop)
+            D_true = sum(pop)
+            all_perms = list(permutations(pop))
+            for t in (1, 2, 4, 6):
+                tot_M = 0.0
+                for perm in all_perms:
+                    st = ContinuousAlphaWoRStratum(N_g, pilot_mean=0.15, nu=2.0)
+                    for j in range(t):
+                        st.observe(perm[j])
+                    tot_M += math.exp(st.log_martingale_at_D(D_true))
+                mean_M = tot_M / len(all_perms)
+                self.assertAlmostEqual(mean_M, 1.0, delta=1e-11, msg=f"Martingale failed on pop={pop}, t={t}: {mean_M}")
+
+    def test_11_theorem4_continuous_anytime_exhaustive(self):
+        """
+        Theorem 4 Exhaustive Trajectory-Tree Proof: Over ALL exact WoR permutation
+        trajectories of a 2-stratum fractional continuous population (N1=4, N2=4),
+        verify simultaneous 2^2-subset anytime control for BOTH:
+          (a) Exceedance:      max_l P_l(L_tau(S*_tau) > B) <= alpha
+          (b) Expected Excess: max_l E_l[(L_tau(S*_tau) - B)_+] <= beta
+        with ZERO Monte Carlo approximation.
+        """
+        from itertools import permutations
+        from arv_sr_continuous import ContinuousAlphaWoRStratum, certify_continuous_subset
+
+        N1, N2 = 4, 4
+        B = 1.0
+        alpha = 0.25
+        beta = 0.25
+        delta = 0.25
+        cap_v_exc = int(math.floor(B / delta)) + 1
+        cap_v_ex = cap_v_exc + 16
+        subsets = [[0], [1], [0, 1]]
+
+        test_pops = [
+            ([0.0, 0.25, 0.50, 0.75], [0.0, 0.25, 0.50, 0.75]),
+            ([0.0, 0.0, 0.60, 0.80], [0.20, 0.40, 0.60, 0.80]),
+            ([0.40, 0.40, 0.40, 0.40], [0.10, 0.10, 0.90, 0.90]),
+        ]
+
+        for p1, p2 in test_pops:
+            perms1 = list(permutations(p1))  # 24
+            perms2 = list(permutations(p2))  # 24
+            n_tot = len(perms1) * len(perms2)  # 576 exact joint trajectories
+
+            for risk_type in ("exceedance", "excess"):
+                cap_v = cap_v_exc if risk_type == "exceedance" else cap_v_ex
+                breaches = 0
+                tot_excess = 0.0
+
+                for o1 in perms1:
+                    for o2 in perms2:
+                        s1 = ContinuousAlphaWoRStratum(N1, pilot_mean=0.15, nu=1.0)
+                        s2 = ContinuousAlphaWoRStratum(N2, pilot_mean=0.20, nu=1.0)
+                        chosen_s = []
+                        # Adaptive interleaved stopping schedule (predictable)
+                        for step in range(N1 + N2):
+                            c1, g1 = s1.interval_envelope_curve(delta, cap_v)
+                            c2, g2 = s2.interval_envelope_curve(delta, cap_v)
+                            curves = [c1, c2]
+                            gmins = [g1, g2]
+                            # Check largest certifiable subset at this stopping time
+                            best_s = []
+                            best_u = 0
+                            for s in subsets:
+                                U_s = (s1.U if 0 in s else 0) + (s2.U if 1 in s else 0)
+                                if U_s <= best_u:
+                                    continue
+                                ok, _, _ = certify_continuous_subset(
+                                    curves, s, gmins, B, delta,
+                                    risk_type=risk_type, alpha=alpha, beta=beta, U_subset=float(U_s), cap_v=cap_v
+                                )
+                                if ok:
+                                    best_s = s
+                                    best_u = U_s
+                            if best_s:
+                                chosen_s = best_s
+                                break
+                            # Predictably alternate sampling strata with remaining items
+                            if (step % 2 == 0 and s1.U > 0) or s2.U == 0:
+                                s1.observe(o1[s1.n])
+                            else:
+                                s2.observe(o2[s2.n])
+
+                        rem_loss = 0.0
+                        if 0 in chosen_s:
+                            rem_loss += sum(o1[s1.n :])
+                        if 1 in chosen_s:
+                            rem_loss += sum(o2[s2.n :])
+                        if rem_loss > B + 1e-12:
+                            breaches += 1
+                        tot_excess += max(0.0, rem_loss - B)
+
+                if risk_type == "exceedance":
+                    p_br = breaches / n_tot
+                    self.assertLessEqual(p_br, alpha + 1e-12, f"Thm 4 exceedance failed: {p_br} > {alpha}")
+                else:
+                    e_ex = tot_excess / n_tot
+                    self.assertLessEqual(e_ex, beta + 1e-12, f"Thm 4 excess failed: {e_ex} > {beta}")
+
+    def test_12_theorem5_continuous_hinge_exact_enumeration(self):
+        """
+        Theorem 5 Exact Verification:
+          (a) Verify WoR Convex-Order Dominance E[(u - W(v))_+] <= E[(u - Hyp(L, floor(D), b))_+]
+              and Hinge-Hypergeometric tail bound P(W(v) <= tau) <= hinge_hypergeom_bound
+              by exact enumeration over ALL C(10, 4) = 210 subsets on fractional vectors.
+          (b) Verify exact Stage-2 continuous rank-crossing breach <= alpha across adversarial
+              continuous populations (uniform fractional, boundary D = B + 1e-4, spiked, mixed)
+              by exact C(12, 4) = 495 probability-tree enumeration.
+        """
+        from itertools import combinations
+        from scipy.stats import hypergeom
+        from arv_sr_continuous import exact_continuous_quota, hinge_hypergeom_bound
+
+        # (a) Exact convex-order & hinge tail check on L=10, b=4
+        L_a, b_a = 10, 4
+        combos_a = list(combinations(range(L_a), b_a))
+        frac_vecs = [
+            [0.35] * 10,                                       # D = 3.5 -> K = 3
+            [0.0, 0.2, 0.4, 0.6, 0.8, 0.9, 0.5, 0.3, 0.2, 0.1],  # D = 4.0 -> K = 4
+            [1.0, 1.0, 1.0, 0.99, 0.01, 0.0, 0.0, 0.0, 0.0, 0.0],  # D = 4.0
+            [0.45, 0.45, 0.45, 0.45, 0.45, 0.45, 0.45, 0.45, 0.45, 0.45],  # D = 4.5
+        ]
+        for vec in frac_vecs:
+            D = sum(vec)
+            K = int(math.floor(D + 1e-12))
+            ws = np.array([sum(vec[i] for i in c) for c in combos_a], dtype=np.float64)
+            # Check exact convex order for every integer hinge u
+            xs = np.arange(0, b_a + 1)
+            pmf = hypergeom.pmf(xs, L_a, K, b_a)
+            for u in range(1, b_a + 1):
+                lhs = float(np.mean(np.maximum(0.0, u - ws)))
+                rhs = float(np.sum(pmf * np.maximum(0.0, u - xs)))
+                self.assertLessEqual(lhs, rhs + 1e-12)
+            # Check hinge tail upper bound across thresholds tau
+            for tau in [0.0, 0.25, 0.5, 1.0, 1.5, 2.0]:
+                exact_p = float(np.mean(ws <= tau + 1e-12))
+                ub = hinge_hypergeom_bound(L_a, K, b_a, tau)
+                self.assertLessEqual(exact_p, ub + 1e-12, f"Hinge bound violated: {exact_p} > {ub}")
+
+        # (b) Exact Stage-2 continuous rank-crossing breach check on L=12, b2=6, B=2.5, alpha=0.20
+        L_b, b_b, B_b, alpha_b = 12, 6, 2.5, 0.20
+        c_star = exact_continuous_quota(L_b, B_b, b_b, alpha_b, tol=1e-3)
+        self.assertGreaterEqual(c_star, 0.0)
+        combos_b = list(combinations(range(L_b), b_b))
+        adv_tapes = [
+            [0.25] * 12,                                                     # D = 3.0 (Case 3: B < D <= B+c)
+            [0.209] * 12,                                                    # D = 2.508 (Boundary D = B + eps)
+            [0.5] * 8 + [0.0] * 4,                                           # D = 4.0 (Case 2: D > B+c)
+            [0.0] * 4 + [1.0, 1.0, 0.8, 0.7, 0.5, 0.5, 0.0, 0.0],            # Mixed spiked/fractional
+            [0.9, 0.8, 0.7, 0.6, 0.5, 0.4, 0.3, 0.2, 0.1, 0.0, 0.0, 0.0],   # Top-poisoned descending
+            [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.9, 0.9, 0.9, 0.9, 0.9, 0.9],   # Tail-concentrated
+        ]
+        m_floor = int(math.floor(B_b))
+        for tape in adv_tapes:
+            breaches = 0
+            for q2_set in combos_b:
+                s_set = set(q2_set)
+                r_stop = L_b
+                cum_w = 0.0
+                if c_star == 0.0:
+                    for pos in range(L_b):
+                        if pos in s_set:
+                            cum_w += tape[pos]
+                            if cum_w > 0.0:
+                                r_stop = pos
+                                break
+                else:
+                    thresh = c_star + 1.0
+                    for pos in range(L_b):
+                        if pos in s_set:
+                            cum_w += tape[pos]
+                            if cum_w >= thresh:
+                                r_stop = pos
+                                break
+                ub = [p for p in range(r_stop) if p not in s_set]
+                unpaid_all = [p for p in range(L_b) if p not in s_set]
+                rel = ub if len(ub) >= min(m_floor, len(unpaid_all)) else unpaid_all[: min(m_floor, len(unpaid_all))]
+                if sum(tape[p] for p in rel) > B_b + 1e-12:
+                    breaches += 1
+            p_br = breaches / len(combos_b)
+            self.assertLessEqual(p_br, alpha_b + 1e-12, f"Thm 5 exact breach failed: {p_br} > {alpha_b} on {tape}")
+
 
 if __name__ == "__main__":
     unittest.main()

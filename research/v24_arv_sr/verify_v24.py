@@ -71,7 +71,7 @@ def check_g1_exact_math() -> dict:
     runner = unittest.TextTestRunner(verbosity=0)
     res = runner.run(suite)
     return {
-        "pass": res.wasSuccessful() and res.testsRun >= 8,
+        "pass": res.wasSuccessful() and res.testsRun >= 12,
         "tests_run": res.testsRun,
         "failures": len(res.failures),
         "errors": len(res.errors),
@@ -240,6 +240,50 @@ def check_g3b_vlm_results() -> dict:
     }
 
 
+def check_g3c_generative_llm_results() -> dict:
+    p = HERE / "results_g3c_generative_llm.json"
+    if not p.exists():
+        return {"pass": False, "error": f"{p.name} missing"}
+    d = json.loads(p.read_text(encoding="utf-8"))
+    issues = []
+    if d["meta"].get("device") != "cuda":
+        issues.append(f"G3c device is not cuda: {d['meta'].get('device')}")
+    scens = d["scenarios"]
+    if len(scens) < 4:
+        issues.append(f"Expected >=4 G3c scenarios, got {len(scens)}")
+
+    for s in scens:
+        for mname in ("ARV_SR_Anytime_Cont", "ARV_SR_Exact_Cont"):
+            nt = int(s["methods"][mname]["n_trials"])
+            mc_ub = _binom_mc_upper(nt, 0.05, 0.999)
+            br = s["methods"][mname]["breach_rate"]
+            if br > mc_ub:
+                issues.append(f"G3c {s['scenario']} {mname} breach={br:.4f} > 99.9% MC envelope {mc_ub:.4f}")
+        ex = s["theorem4_expected_excess_beta010"]
+        if ex["mean_excess"] > ex["beta"] + 1e-9:
+            issues.append(f"G3c {s['scenario']} Thm 4 excess={ex['mean_excess']} > beta={ex['beta']}")
+
+    # Check continuous ARV-SR-Exact-Cont beats Binary_Naive and Cont_SpertusStark on macro calls
+    m_ex = float(np.mean([s["methods"]["ARV_SR_Exact_Cont"]["saved_calls_pct"] for s in scens]))
+    m_bin = float(np.mean([s["methods"]["Binary_Naive_ARV_Exact"]["saved_calls_pct"] for s in scens]))
+    m_an = float(np.mean([s["methods"]["ARV_SR_Anytime_Cont"]["saved_calls_pct"] for s in scens]))
+    m_ss = float(np.mean([s["methods"]["Cont_SpertusStark_Global"]["saved_calls_pct"] for s in scens]))
+    if m_ex <= m_bin:
+        issues.append(f"G3c ARV_SR_Exact_Cont ({m_ex:.2f}%) did not beat Binary_Naive ({m_bin:.2f}%)")
+    if m_an <= m_ss:
+        issues.append(f"G3c ARV_SR_Anytime_Cont ({m_an:.2f}%) did not beat Cont_SpertusStark ({m_ss:.2f}%)")
+
+    return {
+        "pass": len(issues) == 0,
+        "issues": issues,
+        "gpu_name": d["meta"].get("gpu_name"),
+        "macro_exact_cont_calls_pct": round(m_ex, 2),
+        "macro_binary_naive_calls_pct": round(m_bin, 2),
+        "macro_anytime_cont_calls_pct": round(m_an, 2),
+        "macro_spertus_stark_cont_calls_pct": round(m_ss, 2),
+    }
+
+
 def check_g4_results() -> dict:
     p_sota = HERE / "results_g4_sota_showdown.json"
     p_abl = HERE / "results_g4_excess_and_ablation.json"
@@ -336,6 +380,7 @@ def main():
         "G2_algorithm_strength": check_g2_results(),
         "G3_gpu_transformer": check_g3_results(),
         "G3b_vlm_multimodal": check_g3b_vlm_results(),
+        "G3c_generative_llm_continuous": check_g3c_generative_llm_results(),
         "G4_sota_showdown": check_g4_results(),
         "deterministic_replay": check_deterministic_replay(),
     }

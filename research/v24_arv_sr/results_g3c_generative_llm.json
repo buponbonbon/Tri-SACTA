@@ -1,0 +1,346 @@
+{
+  "meta": {
+    "device": "cuda",
+    "gpu_name": "NVIDIA GeForce RTX 2050",
+    "proxy_model": "google/flan-t5-small",
+    "oracle_model": "google/flan-t5-large",
+    "dtype": "bfloat16",
+    "proxy_bs": 32,
+    "oracle_bs": 16,
+    "max_length": 512,
+    "max_new_tokens": 24
+  },
+  "eps": 0.05,
+  "alpha": 0.05,
+  "scenarios": [
+    {
+      "scenario": "SQuAD_InDomain",
+      "N": 1000,
+      "eps": 0.05,
+      "B": 50.0,
+      "alpha": 0.05,
+      "pilot_mean_loss": 0.2156,
+      "target_mean_loss": 0.2224,
+      "target_frac_pos_loss": 0.327,
+      "target_frac_partial_loss": 0.185,
+      "proxy_gold_f1": 0.8123,
+      "oracle_gold_f1": 0.9354,
+      "mean_proxy_ms": 27.36,
+      "mean_oracle_ms": 184.14,
+      "latency_ratio": 6.73,
+      "methods": {
+        "Binary_Naive_ARV_Exact": {
+          "saved_calls_pct": 24.32,
+          "end2end_wall_sav_pct": 11.0,
+          "breach_rate": 0.036,
+          "mean_excess": 0.294,
+          "ctrl_ms": 26.83,
+          "n_trials": 1000
+        },
+        "Cont_Uniform_ALPHA": {
+          "saved_calls_pct": 12.72,
+          "end2end_wall_sav_pct": -2.46,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "ctrl_ms": 379.9,
+          "n_trials": 80
+        },
+        "Cont_SpertusStark_Global": {
+          "saved_calls_pct": 15.28,
+          "end2end_wall_sav_pct": -0.01,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "ctrl_ms": 233.7,
+          "n_trials": 80
+        },
+        "Cont_LTT_Calib": {
+          "saved_calls_pct": 38.6,
+          "end2end_wall_sav_pct": 23.13,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "ctrl_ms": 1.62,
+          "n_trials": 1
+        },
+        "ARV_SR_Static_Cont": {
+          "saved_calls_pct": 31.51,
+          "end2end_wall_sav_pct": 18.23,
+          "breach_rate": 0.005,
+          "mean_excess": 0.0101,
+          "ctrl_ms": 11.28,
+          "n_trials": 1000
+        },
+        "ARV_SR_Anytime_Cont": {
+          "saved_calls_pct": 18.55,
+          "end2end_wall_sav_pct": 3.42,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "ctrl_ms": 137.36,
+          "n_trials": 80
+        },
+        "ARV_SR_Exact_Cont": {
+          "saved_calls_pct": 27.95,
+          "end2end_wall_sav_pct": 14.7,
+          "breach_rate": 0.006,
+          "mean_excess": 0.033,
+          "ctrl_ms": 12.31,
+          "n_trials": 1000
+        }
+      },
+      "theorem4_expected_excess_beta010": {
+        "beta": 0.1,
+        "n_trials": 40,
+        "saved_calls_pct": 18.78,
+        "mean_excess": 0.0,
+        "breach_rate": 0.0,
+        "ctrl_ms": 181.02
+      }
+    },
+    {
+      "scenario": "SQuAD_to_AdversarialQA",
+      "N": 1000,
+      "eps": 0.05,
+      "B": 50.0,
+      "alpha": 0.05,
+      "pilot_mean_loss": 0.2156,
+      "target_mean_loss": 0.5877,
+      "target_frac_pos_loss": 0.683,
+      "target_frac_partial_loss": 0.202,
+      "proxy_gold_f1": 0.3459,
+      "oracle_gold_f1": 0.6501,
+      "mean_proxy_ms": 26.8,
+      "mean_oracle_ms": 158.77,
+      "latency_ratio": 5.93,
+      "methods": {
+        "Binary_Naive_ARV_Exact": {
+          "saved_calls_pct": 5.99,
+          "end2end_wall_sav_pct": -9.7,
+          "breach_rate": 0.048,
+          "mean_excess": 0.2,
+          "ctrl_ms": 30.41,
+          "n_trials": 1000
+        },
+        "Cont_Uniform_ALPHA": {
+          "saved_calls_pct": 5.0,
+          "end2end_wall_sav_pct": -12.12,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "ctrl_ms": 429.18,
+          "n_trials": 80
+        },
+        "Cont_SpertusStark_Global": {
+          "saved_calls_pct": 4.8,
+          "end2end_wall_sav_pct": -12.25,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "ctrl_ms": 246.0,
+          "n_trials": 80
+        },
+        "Cont_LTT_Calib": {
+          "saved_calls_pct": 12.3,
+          "end2end_wall_sav_pct": -4.4,
+          "breach_rate": 1.0,
+          "mean_excess": 5.7468,
+          "ctrl_ms": 1.71,
+          "n_trials": 1
+        },
+        "ARV_SR_Static_Cont": {
+          "saved_calls_pct": 6.61,
+          "end2end_wall_sav_pct": -9.41,
+          "breach_rate": 0.009,
+          "mean_excess": 0.0293,
+          "ctrl_ms": 12.27,
+          "n_trials": 1000
+        },
+        "ARV_SR_Anytime_Cont": {
+          "saved_calls_pct": 4.99,
+          "end2end_wall_sav_pct": -11.6,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "ctrl_ms": 93.77,
+          "n_trials": 80
+        },
+        "ARV_SR_Exact_Cont": {
+          "saved_calls_pct": 6.08,
+          "end2end_wall_sav_pct": -9.68,
+          "breach_rate": 0.011,
+          "mean_excess": 0.0222,
+          "ctrl_ms": 13.93,
+          "n_trials": 1000
+        }
+      },
+      "theorem4_expected_excess_beta010": {
+        "beta": 0.1,
+        "n_trials": 40,
+        "saved_calls_pct": 5.11,
+        "mean_excess": 0.0,
+        "breach_rate": 0.0,
+        "ctrl_ms": 145.27
+      }
+    },
+    {
+      "scenario": "SQuAD_MidHallucination",
+      "N": 1000,
+      "eps": 0.05,
+      "B": 50.0,
+      "alpha": 0.05,
+      "pilot_mean_loss": 0.2156,
+      "target_mean_loss": 0.297,
+      "target_frac_pos_loss": 0.448,
+      "target_frac_partial_loss": 0.306,
+      "proxy_gold_f1": 0.8123,
+      "oracle_gold_f1": 0.9354,
+      "mean_proxy_ms": 27.36,
+      "mean_oracle_ms": 184.14,
+      "latency_ratio": 6.73,
+      "methods": {
+        "Binary_Naive_ARV_Exact": {
+          "saved_calls_pct": 22.07,
+          "end2end_wall_sav_pct": 7.71,
+          "breach_rate": 0.034,
+          "mean_excess": 0.28,
+          "ctrl_ms": 30.41,
+          "n_trials": 1000
+        },
+        "Cont_Uniform_ALPHA": {
+          "saved_calls_pct": 10.0,
+          "end2end_wall_sav_pct": -4.98,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "ctrl_ms": 404.01,
+          "n_trials": 80
+        },
+        "Cont_SpertusStark_Global": {
+          "saved_calls_pct": 12.28,
+          "end2end_wall_sav_pct": -3.01,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "ctrl_ms": 231.78,
+          "n_trials": 80
+        },
+        "Cont_LTT_Calib": {
+          "saved_calls_pct": 38.6,
+          "end2end_wall_sav_pct": 23.13,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "ctrl_ms": 1.51,
+          "n_trials": 1
+        },
+        "ARV_SR_Static_Cont": {
+          "saved_calls_pct": 25.18,
+          "end2end_wall_sav_pct": 12.29,
+          "breach_rate": 0.005,
+          "mean_excess": 0.0068,
+          "ctrl_ms": 10.54,
+          "n_trials": 1000
+        },
+        "ARV_SR_Anytime_Cont": {
+          "saved_calls_pct": 16.31,
+          "end2end_wall_sav_pct": 1.15,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "ctrl_ms": 148.27,
+          "n_trials": 80
+        },
+        "ARV_SR_Exact_Cont": {
+          "saved_calls_pct": 24.34,
+          "end2end_wall_sav_pct": 10.4,
+          "breach_rate": 0.004,
+          "mean_excess": 0.009,
+          "ctrl_ms": 12.21,
+          "n_trials": 1000
+        }
+      },
+      "theorem4_expected_excess_beta010": {
+        "beta": 0.1,
+        "n_trials": 40,
+        "saved_calls_pct": 15.98,
+        "mean_excess": 0.0,
+        "breach_rate": 0.0,
+        "ctrl_ms": 201.88
+      }
+    },
+    {
+      "scenario": "SQuAD_TopHallucination",
+      "N": 1000,
+      "eps": 0.05,
+      "B": 50.0,
+      "alpha": 0.05,
+      "pilot_mean_loss": 0.2156,
+      "target_mean_loss": 0.2737,
+      "target_frac_pos_loss": 0.419,
+      "target_frac_partial_loss": 0.277,
+      "proxy_gold_f1": 0.8123,
+      "oracle_gold_f1": 0.9354,
+      "mean_proxy_ms": 27.36,
+      "mean_oracle_ms": 184.14,
+      "latency_ratio": 6.73,
+      "methods": {
+        "Binary_Naive_ARV_Exact": {
+          "saved_calls_pct": 11.2,
+          "end2end_wall_sav_pct": -2.13,
+          "breach_rate": 0.043,
+          "mean_excess": 0.239,
+          "ctrl_ms": 30.68,
+          "n_trials": 1000
+        },
+        "Cont_Uniform_ALPHA": {
+          "saved_calls_pct": 10.75,
+          "end2end_wall_sav_pct": -4.33,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "ctrl_ms": 375.3,
+          "n_trials": 80
+        },
+        "Cont_SpertusStark_Global": {
+          "saved_calls_pct": 7.96,
+          "end2end_wall_sav_pct": -7.18,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "ctrl_ms": 267.67,
+          "n_trials": 80
+        },
+        "Cont_LTT_Calib": {
+          "saved_calls_pct": 38.6,
+          "end2end_wall_sav_pct": 23.13,
+          "breach_rate": 1.0,
+          "mean_excess": 27.7335,
+          "ctrl_ms": 1.79,
+          "n_trials": 1
+        },
+        "ARV_SR_Static_Cont": {
+          "saved_calls_pct": 9.34,
+          "end2end_wall_sav_pct": -4.75,
+          "breach_rate": 0.004,
+          "mean_excess": 0.0146,
+          "ctrl_ms": 11.06,
+          "n_trials": 1000
+        },
+        "ARV_SR_Anytime_Cont": {
+          "saved_calls_pct": 13.45,
+          "end2end_wall_sav_pct": -1.58,
+          "breach_rate": 0.0,
+          "mean_excess": 0.0,
+          "ctrl_ms": 179.93,
+          "n_trials": 80
+        },
+        "ARV_SR_Exact_Cont": {
+          "saved_calls_pct": 15.59,
+          "end2end_wall_sav_pct": 2.12,
+          "breach_rate": 0.006,
+          "mean_excess": 0.0087,
+          "ctrl_ms": 13.9,
+          "n_trials": 1000
+        }
+      },
+      "theorem4_expected_excess_beta010": {
+        "beta": 0.1,
+        "n_trials": 40,
+        "saved_calls_pct": 13.69,
+        "mean_excess": 0.0,
+        "breach_rate": 0.0,
+        "ctrl_ms": 258.52
+      }
+    }
+  ],
+  "elapsed_s": 217.33
+}
